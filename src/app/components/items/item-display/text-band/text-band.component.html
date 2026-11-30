@@ -693,22 +693,19 @@
 
       <div class="target_kpi" (click)="itemClick($event)" [ngStyle]="textband.display_setting_str" (contextmenu)="onRightClick($event)">
         <div class="target_kpi_inner">
-          <!-- <ng-container *ngIf="val.length > 0 ">
-           <p title="{{val[0]}}">{{val[0]}}</p>
-          <div class="kpi-count">
-            <h4>{{val[1]}}</h4>
+          @if(baseImg){
+            <div class="target_img">
+            <img [src]="baseImg"  > 
           </div>
-          <p title="{{val[0]}}">{{val[2]}}{{val[2]}}</p>
-        </ng-container> -->
-          <!-- <ng-container *ngIf="!textband.value"> -->
+          } 
           <p title="{{textband.tool_tip ? textband.tool_tip : textband.prompt_name}}">{{textband.prompt_name}}</p>
-          <!-- </ng-container> -->
           <ng-container *ngIf="textband.val && textband.val.length > 0 ;else elsetag">
 
             <div class="target_kpi-count">
-               @if(baseImg){
-              <img [src]="baseImg"  >
-               }
+              
+               <!-- 
+              <img  rc="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ17efRxCWzgEaDYheIUCOhmHG4qQj6ON-iyecgURLY9A&s=10" >
+               -->
               <h4 title="{{textband.val[1]}}">{{textband.val[0]}}</h4>
             </div>
             <div class="d-flex align-items-center justify-content-end">
@@ -721,16 +718,12 @@
           </ng-container>
           <ng-template #elsetag>
             <div class="target_kpi-count">
-              @if(baseImg){
-
-                <img [src]="baseImg" >
-              }
                 <h4 title="{{textband.value}}">{{textband.value}}</h4>
               </div>
           </ng-template>
 <!-- @if(!baseImg){ -->
 
-  <ion-icon *ngIf="targetItem" (click)="targetClick()" style="position: absolute;top: 5px;left: 5px;cursor: pointer;padding: 5px;" name="open-outline"></ion-icon>
+  <ion-icon *ngIf="targetItem" (click)="targetClick()" style="position: absolute;top: 0px;left: 0px;cursor: pointer;padding: 3px;font-size: 15px;" name="open-outline"></ion-icon>
 <!-- } -->
           <!-- <ion-icon name="refresh-outline" *ngIf="isIconVisible" (click)="refreshItem($event)"></ion-icon>
         <img *ngIf="!isIconVisible" src="../../../../../assets/page-small-loader-img2.gif" alt="Icon 2"

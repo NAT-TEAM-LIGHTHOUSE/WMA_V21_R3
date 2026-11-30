@@ -194,7 +194,7 @@ export class TextBandComponent implements OnInit {
           var val = this.globalObjects.getScopeUrl() + 'getImage?id=' + this.textband.apps_icon_name + '&appTheme=' + this.globalObjects.appTheme;
 
           this.sqlServ.getImageFromLocal(this.textband, val).then((res: any) => {
-            console.log(this.baseImg+"app icon name ++++++++++++++++++++++++++++++++++")
+            console.log(this.textband.apps_icon_name+"app icon name ++++++++++++++++++++++++++++++++++")
             this.baseImg = this.sanitizer.bypassSecurityTrustUrl(res);
 
             this.cdr.detectChanges();
