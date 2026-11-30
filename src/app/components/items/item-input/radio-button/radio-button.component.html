@@ -346,14 +346,14 @@
     <div class="error" *ngIf="radioButton.forced_error_msg">{{radioButton.forced_error_msg}}</div>
   </ng-container>
 
-</ng-container>
+
 <!-- Radio buttons end here -->
 
 <!-- Outline Radio buttons start here -->
-<ng-container *ngIf="radioButton.item_type == 'BORDER_RADIO_BUTTON'">
+
   <div class="input-type6-containter "
-    *ngIf="radioButton.item_sub_type == 'UL_LEFT' || radioButton.item_sub_type == 'BOX_LEFT'">
-    <div class="newIp-type3" *ngIf="radioButton.item_sub_type == 'BOX_LEFT'">
+    *ngIf="radioButton.item_sub_type == 'BORDER_UL_LEFT' || radioButton.item_sub_type == 'BORDER_BOX_LEFT'">
+    <div class="newIp-type3" *ngIf="radioButton.item_sub_type == 'BORDER_BOX_LEFT'">
       <ion-row>
         <ion-col [size]="col1" *ngIf="radioButton.prompt_name" class="d-flex">
               <p class="input-group-label" [title]="radioButton.prompt_name">{{radioButton.prompt_name}}</p> 
@@ -386,7 +386,7 @@
       </ion-row>
     </div>
 
-    <div class="newIp-type5" *ngIf="radioButton.item_sub_type == 'UL_LEFT'">
+    <div class="newIp-type5" *ngIf="radioButton.item_sub_type == 'BORDER_UL_LEFT'">
       <ion-row style="display:flex;">
         <ion-col *ngIf="radioButton.prompt_name" [size]="col1" class="bg-prompt d-flex">
           <p class="input-group-label" [title]="radioButton.prompt_name">{{radioButton.prompt_name}}</p>
@@ -415,7 +415,7 @@
     </div>
   </div>
 
-  <ng-container *ngIf="radioButton.item_sub_type == 'BOX_TOP'">
+  <ng-container *ngIf="radioButton.item_sub_type == 'BORDER_BOX_TOP'">
     <ion-label class="BOX_TOP">{{radioButton.prompt_name}}</ion-label>
 
     <ion-radio-group [(ngModel)]="radioButton.value"
@@ -437,150 +437,10 @@
     <div class="error" *ngIf="radioButton.forced_error_msg">{{radioButton.forced_error_msg}}</div>
   </ng-container>
 
-  <ng-container *ngIf="radioButton.item_sub_type == 'TOGGLE_LEFT'">
-    <div class="customradio">
-      <ion-label>{{radioButton.prompt_name}}</ion-label>
-      <ion-list>
-        <ion-radio-group>
-          <ng-container *ngFor="let c of radioButton.radioArray;let i = index">
-            <ion-item lines="none" class="ion-no-padding border-radio-button">
-              <ion-radio [value]="c.val" *ngIf="(i == 0 ? (c.val != '') : true)" slot="start" class="radio-bttn mr-1 "
-                [ngStyle]="radioButton.display_setting_str" [disabled]="radioButton.item_enable_flag != 'T'"
-                (click)="onChange(c);"></ion-radio>
-                 <ion-label>{{ c.key }}</ion-label>
-            </ion-item>
-          </ng-container>
-        </ion-radio-group>
-      </ion-list>
-    </div>
-  </ng-container>
+  
 
 
-  <ng-container *ngIf="radioButton.item_sub_type == 'RB_TAB_CENTER'">
-    <div class="customradio-btn-center">
-      <ion-label>{{radioButton.prompt_name}}</ion-label>
-      <div class="customradio">
-        <ion-list>
-          <ion-radio-group>
-            <ng-container *ngFor="let c of radioButton.radioArray;let i = index">
-              <ion-item lines="none" class="ion-no-padding ">
-                <ion-radio [value]="c.val" *ngIf="(i == 0 ? (c.val != '') : true)" slot="start" class="radio-bttn mr-1 "
-                  [ngStyle]="radioButton.display_setting_str" [disabled]="radioButton.item_enable_flag != 'T'"
-                  (click)="onChange(c);"></ion-radio>
-                <ion-label>{{c.key}}</ion-label>
-              </ion-item>
-            </ng-container>
-          </ion-radio-group>
-        </ion-list>
-      </div>
-    </div>
-  </ng-container>
-
-
-  <!-- New Item Sub_type -->
-  <ng-container *ngIf="radioButton.item_sub_type == 'RB_TAB_LEFT'">
-    <div class="">
-      <ion-label>{{radioButton.prompt_name}}</ion-label>
-      <div class="customradio">
-        <ion-list>
-          <ion-radio-group>
-            <ng-container *ngFor="let c of radioButton.radioArray;let i = index">
-              <ion-item lines="none" class="ion-no-padding ">
-                <ion-radio [value]="c.val" *ngIf="(i == 0 ? (c.val != '') : true)" slot="start" class="radio-bttn mr-1 "
-                  [ngStyle]="radioButton.display_setting_str" [disabled]="radioButton.item_enable_flag != 'T'"
-                  (click)="onChange(c);"></ion-radio>
-                <ion-label>{{c.key}}</ion-label>
-              </ion-item>
-            </ng-container>
-          </ion-radio-group>
-        </ion-list>
-      </div>
-    </div>
-  </ng-container>
-
-
-  <ng-container *ngIf="radioButton.item_sub_type == 'RB_TAB_RIGHT'">
-    <div class="customradio-btn-right">
-      <ion-label>{{radioButton.prompt_name}}</ion-label>
-      <div class="customradio">
-        <ion-list>
-          <ion-radio-group>
-            <ng-container *ngFor="let c of radioButton.radioArray;let i = index">
-              <ion-item lines="none" [id]="radioButton.apps_item_seqid" class="ion-no-padding "
-                [style]="radioButton.stringStyle">
-                <ion-radio [value]="c.val" *ngIf="(i == 0 ? (c.val != '') : true)" slot="start" class="radio-bttn mr-1 "
-                  [disabled]="radioButton.item_enable_flag != 'T'" (click)="onChange(c);"></ion-radio>
-                <ion-label>{{c.key}}</ion-label>
-              </ion-item>
-            </ng-container>
-          </ion-radio-group>
-        </ion-list>
-      </div>
-    </div>
-  </ng-container>
-
-
-  <ng-container *ngIf="radioButton.item_sub_type == 'RB_CIRCLE'">
-    <div>
-      <ion-label>{{radioButton.prompt_name}}</ion-label>
-      <div class="new_custom_radio_round">
-        <ion-list>
-          <ion-radio-group>
-            <ng-container *ngFor="let c of radioButton.radioArray;let i = index">
-              <ion-item lines="none" class="ion-no-padding border-radio-button">
-                <ion-radio [value]="c.val" *ngIf="(i == 0 ? (c.val != '') : true)" slot="start" class="radio-bttn mr-1 "
-                  [ngStyle]="radioButton.display_setting_str" [disabled]="radioButton.item_enable_flag != 'T'"
-                  (click)="onChange(c);"></ion-radio>
-                <ion-label>{{c.key}}</ion-label>
-              </ion-item>
-            </ng-container>
-          </ion-radio-group>
-        </ion-list>
-      </div>
-    </div>
-  </ng-container>
-
-  <ng-container *ngIf="radioButton.item_sub_type == 'RB_SQUARE'">
-
-    <div class="radio_tab_section">
-      <ion-label>{{radioButton.prompt_name}}</ion-label>
-      <div class="new_custom_radio_sqr  new-background">
-        <ion-list>
-          <ion-radio-group>
-            <ng-container *ngFor="let c of radioButton.radioArray;let i = index">
-              <ion-item lines="none" class="ion-no-padding " [ngStyle]="radioButton.display_setting_str">
-                <ion-radio [value]="c.val" *ngIf="(i == 0 ? (c.val != '') : true)" slot="start" class="radio-bttn mr-1 "
-                  [disabled]="radioButton.item_enable_flag != 'T'" (click)="onChange(c);"></ion-radio>
-                <ion-label>{{c.key}}</ion-label>
-              </ion-item>
-            </ng-container>
-          </ion-radio-group>
-        </ion-list>
-      </div>
-    </div>
-  </ng-container>
-
-
-  <ng-container *ngIf="radioButton.item_sub_type == 'RB_TAB_VERTICAL'">
-    <div class="vert-customradio">
-      <ion-label>{{radioButton.prompt_name}}</ion-label>
-      <ion-list>
-        <ion-radio-group>
-          <ng-container *ngFor="let c of radioButton.radioArray;let i = index">
-            <ion-item lines="none" class="ion-no-padding " [ngStyle]="radioButton.display_setting_str">
-              <ion-radio [value]="c.val" *ngIf="(i == 0 ? (c.val != '') : true)" slot="start" class="radio-bttn mr-1 "
-                [ngStyle]="radioButton.display_setting_str" [disabled]="radioButton.item_enable_flag != 'T'"
-                (click)="onChange(c);"></ion-radio>
-              <ion-label>{{ c.key }}</ion-label>
-            </ion-item>
-          </ng-container>
-        </ion-radio-group>
-      </ion-list>
-    </div>
-  </ng-container>
-
-
-  <ng-container *ngIf="radioButton.item_sub_type == 'UL_TOP'">
+  <ng-container *ngIf="radioButton.item_sub_type == 'BORDER_UL_TOP'">
     <ion-label class="UL_TOP">{{radioButton.prompt_name}}</ion-label>
     <ion-radio-group [(ngModel)]="selectModel"
       style="display: flex;flex-wrap: wrap; align-items: center; border:1px solid #ccc;gap: 5px;">
@@ -600,8 +460,8 @@
   </ng-container>
 
   <div class="input-type6-containter"
-    *ngIf="radioButton.item_sub_type == 'UL_LEFT_VERTICAL' || radioButton.item_sub_type == 'BOX_LEFT_VERTICAL'">
-    <div class="newIp-type3" *ngIf="radioButton.item_sub_type == 'BOX_LEFT_VERTICAL'">
+    *ngIf="radioButton.item_sub_type == 'BORDER_UL_LEFT_VERTICAL' || radioButton.item_sub_type == 'BORDER_BOX_LEFT_VERTICAL'">
+    <div class="newIp-type3" *ngIf="radioButton.item_sub_type == 'BORDER_BOX_LEFT_VERTICAL'">
       <ion-row>
         <ion-col [size]="col1" *ngIf="radioButton.prompt_name" class="d-flex">
            <p class="input-group-label" [title]="radioButton.prompt_name">{{radioButton.prompt_name}}</p>
@@ -632,7 +492,7 @@
       </ion-row>
     </div>
 
-    <div class="newIp-type5" *ngIf="radioButton.item_sub_type == 'UL_LEFT_VERTICAL'">
+    <div class="newIp-type5" *ngIf="radioButton.item_sub_type == 'BORDER_UL_LEFT_VERTICAL'">
       <ion-row>
         <ion-col *ngIf="radioButton.prompt_name" [size]="col1" class="bg-prompt">
           <p class="input-group-label" [title]="radioButton.prompt_name">{{radioButton.prompt_name}}</p>
@@ -661,7 +521,7 @@
     </div>
   </div>
 
-  <ng-container *ngIf="radioButton.item_sub_type == 'BOX_TOP_VERTICAL'">
+  <ng-container *ngIf="radioButton.item_sub_type == 'BORDER_BOX_TOP_VERTICAL'">
     <ion-label class="BOX_TOP_VERTICAL">{{radioButton.prompt_name}}</ion-label>
 
     <ion-radio-group [(ngModel)]="selectModel"
@@ -683,7 +543,7 @@
   </ng-container>
 
 
-  <ng-container *ngIf="radioButton.item_sub_type == 'UL_TOP_VERTICAL'">
+  <ng-container *ngIf="radioButton.item_sub_type == 'BORDER_UL_TOP_VERTICAL'">
     <ion-label class="UL_TOPVERTICAL">{{radioButton.prompt_name}}</ion-label>
     <ion-radio-group [(ngModel)]="selectModel" style="display: flex;flex-wrap: wrap; align-items:center;">
       <ng-container *ngFor="let c of radioButton.radioArray;let i = index">
@@ -911,17 +771,15 @@
     </ng-container>
   </div>
 
-</ng-container>
 <!-- Check boc code end here -->
 
 
  
 <!-- Check boc code start here -->
-<ng-container *ngIf="radioButton.item_type == 'BORDER_CHECK_BOX'">
   <ng-container *ngIf="frame_type !='TABLE' && frame_type != 'ENTRY_TABLE' && frame_type != 'FRAME_COLLAPSE'">
     <div class="input-type6-containter"
-      *ngIf="radioButton.item_sub_type == 'UL_LEFT' || radioButton.item_sub_type == 'BOX_LEFT'">
-      <ng-container *ngIf="radioButton.item_sub_type == 'BOX_LEFT'">
+      *ngIf="radioButton.item_sub_type == 'BORDER_UL_LEFT' || radioButton.item_sub_type == 'BORDER_BOX_LEFT'">
+      <ng-container *ngIf="radioButton.item_sub_type == 'BORDER_BOX_LEFT'">
         <div class="newIp-type3">
           <ion-row>
             <ion-col [size]="col1" *ngIf="radioButton.prompt_name">
@@ -954,8 +812,8 @@
       </ng-container>
 
 
-      <ng-container *ngIf="radioButton.item_sub_type == 'UL_LEFT'">
-        <div class="newIp-type5" *ngIf="radioButton.item_sub_type == 'UL_LEFT'">
+      <ng-container *ngIf="radioButton.item_sub_type == 'BORDER_UL_LEFT'">
+        <div class="newIp-type5" *ngIf="radioButton.item_sub_type == 'BORDER_UL_LEFT'">
           <ion-row>
             <ion-col *ngIf="radioButton.prompt_name" [size]="col1" class="bg-prompt">
                 <div class="d-flex align-items-center w-100">
@@ -987,7 +845,7 @@
       </ng-container>
     </div>
 
-    <ng-container *ngIf="radioButton.item_sub_type == 'BOX_TOP'">
+    <ng-container *ngIf="radioButton.item_sub_type == 'BORDER_BOX_TOP'">
       <ion-label>{{radioButton.prompt_name}}</ion-label>
       <ion-list style="display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0;font-size: 14px;">
         <ng-container *ngFor="let c of radioButton.radioArray;let i = index">
@@ -1004,7 +862,7 @@
       <div class="error" *ngIf="radioButton.forced_error_msg">{{radioButton.forced_error_msg}}</div>
 
     </ng-container>
-    <ng-container *ngIf="radioButton.item_sub_type == 'UL_TOP'">
+    <ng-container *ngIf="radioButton.item_sub_type == 'BORDER_UL_TOP'">
       <ion-label class="ul_top-check">{{radioButton.prompt_name}}</ion-label>
       <div style="font-size: 14px;padding: 3px 2px;">
       <ng-container *ngFor="let c of radioButton.radioArray;let i = index">
@@ -1021,8 +879,8 @@
       <div class="error" *ngIf="radioButton.forced_error_msg">{{radioButton.forced_error_msg}}</div>
     </ng-container>
     <div class="input-type6-containter"
-      *ngIf="radioButton.item_sub_type == 'UL_LEFT_VERTICAL' || radioButton.item_sub_type == 'BOX_LEFT_VERTICAL'">
-      <ng-container *ngIf="radioButton.item_sub_type == 'BOX_LEFT_VERTICAL'">
+      *ngIf="radioButton.item_sub_type == 'BORDER_UL_LEFT_VERTICAL' || radioButton.item_sub_type == 'BORDER_BOX_LEFT_VERTICAL'">
+      <ng-container *ngIf="radioButton.item_sub_type == 'BORDER_BOX_LEFT_VERTICAL'">
         <div class="newIp-type3">
           <ion-row>
              <ion-col [size]="col1" *ngIf="radioButton.prompt_name" class="d-flex align-items-center">
@@ -1052,8 +910,8 @@
           </ion-row>
         </div>
       </ng-container>
-      <ng-container *ngIf="radioButton.item_sub_type == 'UL_LEFT_VERTICAL'">
-        <div class="newIp-type5" *ngIf="radioButton.item_sub_type == 'UL_LEFT_VERTICAL'">
+      <ng-container *ngIf="radioButton.item_sub_type == 'BORDER_UL_LEFT_VERTICAL'">
+        <div class="newIp-type5" *ngIf="radioButton.item_sub_type == 'BORDER_UL_LEFT_VERTICAL'">
           <ion-row>
            <ion-col *ngIf="radioButton.prompt_name" [size]="col1" class="bg-prompt d-flex align-items-center">
              
@@ -1083,7 +941,7 @@
         </div>
       </ng-container>
     </div>
-    <ng-container *ngIf="radioButton.item_sub_type == 'BOX_TOP_VERTICAL'">
+    <ng-container *ngIf="radioButton.item_sub_type == 'BORDER_BOX_TOP_VERTICAL'">
       <ion-label>{{radioButton.prompt_name}}</ion-label>
 
       <ng-container *ngFor="let c of radioButton.radioArray;let i = index">
@@ -1101,7 +959,7 @@
       <div class="error" *ngIf="radioButton.forced_error_msg">{{radioButton.forced_error_msg}}</div>
 
     </ng-container>
-    <ng-container *ngIf="radioButton.item_sub_type == 'UL_TOP_VERTICAL'">
+    <ng-container *ngIf="radioButton.item_sub_type == 'BORDER_UL_TOP_VERTICAL'">
       <ion-label>{{radioButton.prompt_name}}</ion-label>
 
       <ng-container *ngFor="let c of radioButton.radioArray;let i = index">
@@ -1120,7 +978,7 @@
     </ng-container>
   </ng-container>
 
-  <div class="checkbox-container checkbox"
+  <!-- <div class="checkbox-container checkbox"
     *ngIf="frame_type =='TABLE' || frame_type == 'ENTRY_TABLE' || frame_type == 'HORIZONTAL_TABLE' || frame_type == 'FRAME_COLLAPSE'">
     <ng-container *ngFor="let c of radioButton.radioArray;let i = index">
       <ion-item lines="none" class="ion-no-padding checkbox-item" >
@@ -1132,7 +990,7 @@
         </ion-checkbox></div>
       </ion-item>
     </ng-container>
-  </div>
+  </div> -->
 
 </ng-container>
 <!-- Check boc code end here -->
