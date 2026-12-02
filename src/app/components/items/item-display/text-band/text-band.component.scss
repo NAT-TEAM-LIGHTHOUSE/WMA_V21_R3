@@ -1209,6 +1209,10 @@ $secondary-text: var(--text-light-1);
       font-size: var(--font14);
       font-weight: 500;
       color: var(--text-dark);
+
+      &:hover{
+        color: var(--blue-new);
+      }
     }
   }
 
@@ -1341,10 +1345,11 @@ $secondary-text: var(--text-light-1);
       padding: 10px 10px;
       .target_img{
             width: 35px;
+            min-width:35px;
     height: 35px;
     border-radius: 50%;
     position: absolute;
-    left: 12px;
+    left: 8px;
     top: 0;
     bottom: 0;
     margin: auto;
