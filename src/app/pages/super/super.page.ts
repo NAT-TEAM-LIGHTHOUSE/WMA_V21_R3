@@ -346,7 +346,7 @@ export class SuperPage implements OnInit, OnDestroy {
     private ngZone: NgZone, private sqlutilserv: SqlUtilsService,
     private sqlLiteServ: SqlLiteService, public lhs_lib: LhsLibService, private convert_plsq_js: PlsqlToJsService,
     public sanitizer: DomSanitizer, private processData: ProcessDataService, private el: ElementRef, private ren: Renderer2, private canvasModal: CanvasModalService, private modalGlobal: CanvasModalService,
-    public chatAiService: ChatAiService, private appRef: ApplicationRef, private coord: DbCoordinatorService, @Inject(PLATFORM_ID) private platformId: Object, private injector: Injector, private cdEngine: CdEngineService,private dynamic_func:DynamicFunctionService,private commonMethod: CommonMethodService
+    public chatAiService: ChatAiService, private appRef: ApplicationRef, private coord: DbCoordinatorService, @Inject(PLATFORM_ID) private platformId: Object, private injector: Injector, private cdEngine: CdEngineService, private dynamic_func: DynamicFunctionService, private commonMethod: CommonMethodService
   ) {
 
     this.eventEngine = new DynamicEventEngine(this);
@@ -1119,7 +1119,7 @@ export class SuperPage implements OnInit, OnDestroy {
       }
 
       console.log(objectKey);
-      if ((!this.globalobjects.toggleDevloperMode() || !this.globalobjects.networkStatus) && reqData.wscp.object_code != 'WEMU0000' && !this.isRefresh) {
+      if ((!this.globalobjects.toggleDevloperMode() || !this.globalobjects.networkStatus || reqData.wscp.object_code == "WMABLD48") && reqData.wscp.object_code != 'WEMU0000' && !this.isRefresh) {
         return await this.sqlLiteServ.getById(objectKey, 'object_master').then(async (data: any) => {
           if (data.resStatus == 'Success') {
 
@@ -2589,9 +2589,9 @@ export class SuperPage implements OnInit, OnDestroy {
     if (frame) {
       frame.tableRows = [];
       frame.canvasRows = [];
-      if(frame.searchableData){
+      if (frame.searchableData) {
         delete frame['searchableData']
-        if(frame.search){
+        if (frame.search) {
           delete frame['search']
         }
         
@@ -6416,6 +6416,7 @@ export class SuperPage implements OnInit, OnDestroy {
         frame.headers = sepdata[0];
       }
 
+      this.cdEngine.shiftKeys(frame.apps_page_frame_seqid, frame.new_record_index, 'add');
       this.processData.afterTableRows(frame, null, null, null, true);
       // console.log(frame);
       // this.ngZone.run(() => {
@@ -9836,7 +9837,7 @@ export class SuperPage implements OnInit, OnDestroy {
 
     }
 
-     if (value.toLowerCase().indexOf("table_export(") > -1) {
+    if (value.toLowerCase().indexOf("table_export(") > -1) {
 
       var regex4 = new RegExp("table_export", "ig");
       var replace = "table_export(";
@@ -12522,7 +12523,8 @@ export class SuperPage implements OnInit, OnDestroy {
       const deletedRownum = event.indexcount;
       const frameSeqid = event.apps_page_frame_seqid;
       // setTimeout(() => {
-      this.cdEngine.shiftKeysAfterDelete(frameSeqid, deletedRownum);
+      // this.cdEngine.shiftKeysAfterDelete(frameSeqid, deletedRownum);
+      this.cdEngine.shiftKeys(frameSeqid, deletedRownum, 'delete');
       // }, 100);
     }
 
@@ -13518,7 +13520,7 @@ export class SuperPage implements OnInit, OnDestroy {
   }
   triggerClickEvent() {
     const event: any = new Event('click'); // Create a new 'click' event
-    event.isBreadCrump = true
+    event.isBreadCrump = true;
     // myDiv.dispatchEvent(event); // Dispatch the event on 'myDiv'
     // for (let [index, tabTag] of this.lhs_lib.myTab.entries()) {
     //   if (!tabTag.childNodes[0].hasAttribute("hidden")) {
@@ -13529,7 +13531,7 @@ export class SuperPage implements OnInit, OnDestroy {
     //     }
     //   }
     // }
-    let myTab: any = document.querySelectorAll('app-my-tab')
+    let myTab: any = document.querySelectorAll('app-my-tab');
     for (let [index, tabTag] of myTab.entries()) {
       if (!tabTag.childNodes[0].hasAttribute("hidden")) {
         for (let dt of this.lhs_lib.adata) {
@@ -13885,18 +13887,9 @@ export class SuperPage implements OnInit, OnDestroy {
 
   }
 
-
-
-
   onImgError(event) {
     event.target.src = ''
   }
-
-
-
-
-
-
 
   doRefresh(event) {
     console.log('Begin async operation');
@@ -16647,6 +16640,23 @@ export class SuperPage implements OnInit, OnDestroy {
             // let frame = this.lhs_lib.get_frame_config(name);
             frame.tableData = tableData
             await this.processData.populateRows(name, tableData);
+
+            if (this.object_mast && this.object_mast.object_code == 'WMABLD48') {
+              let id = this.object_mast.object_code + '#WMABLD36-I-26';
+              let temp: any = {
+                id: id,
+                objData: JSON.stringify(this.object_mast)
+              }
+              this.sqlLiteServ.getById(id, 'object_master').then(data => {
+                if (data.resStatus == 'Success') {
+                  temp.rev = data.resData._rev;
+                  this.sqlLiteServ.updateObjMast(temp, 'object_master');
+                } else {
+                  this.sqlLiteServ.postDataSql(temp, 'object_master');
+                }
+              });
+            }
+
             // this.ngZone.run(() => {
             //   this.cdr.detectChanges()
             // })
@@ -18408,7 +18418,6 @@ export class SuperPage implements OnInit, OnDestroy {
         only_show: true
       }
 
-
       this.modalGlobal.openModal(component, componentProps, id, "", cssClass, "", "", "").then((detail) => {
         if (detail.data) {
           // this.getdataFromcanvasApex(detail.data)
@@ -20130,27 +20139,27 @@ export class SuperPage implements OnInit, OnDestroy {
     }
   }
 
-  table_export(fileType,frameSeq){
+  table_export(fileType, frameSeq) {
     this.lhs_lib.refresh_frames();
-   let toolsExport={
-      selectedExportDataType:"allData"
-    } 
-    
-    this.commonMethod.getDataForGraph(fileType,'',toolsExport, frameSeq)
- }
- isShortcutKeyActive(shortcutkey_count, shortkey_name) {
-    
-   
+    let toolsExport = {
+      selectedExportDataType: "allData"
+    }
+
+    this.commonMethod.getDataForGraph(fileType, '', toolsExport, frameSeq)
+  }
+  isShortcutKeyActive(shortcutkey_count, shortkey_name) {
+
+
     if (shortcutkey_count >= shortkey_name.value.length) {
-        this.shortcutkey_count.count = 0;
-        return this.isShortcutKeyActive(0, shortkey_name);
+      this.shortcutkey_count.count = 0;
+      return this.isShortcutKeyActive(0, shortkey_name);
     }
 
     let item = shortkey_name.value[shortcutkey_count];
 
     if (item && item.isItemActive) {
-        this.shortcutkey_count.count = shortcutkey_count + 1;
-        return item;
+      this.shortcutkey_count.count = shortcutkey_count + 1;
+      return item;
     }
 
     return this.isShortcutKeyActive(shortcutkey_count + 1, shortkey_name);

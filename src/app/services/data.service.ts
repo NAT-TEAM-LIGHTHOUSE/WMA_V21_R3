@@ -35,7 +35,7 @@ export class DataService {
   private _lhs_lib: LhsLibService | null = null;
 
   constructor(public http: HttpClient,
-    private injector: Injector,private encryption : EncryptionService,
+    private injector: Injector, private encryption: EncryptionService,
     private camera: Camera, private pouchDBService: PouchDBService,
     public globalObjects: GlobalObjectsService, private file: File,
     private mediaCapture: MediaCapture, public device: Device,
@@ -155,7 +155,7 @@ export class DataService {
     }
 
 
-  if(this.globalObjects.dataEncryptFlag){
+    if (this.globalObjects.dataEncryptFlag) {
 
       if (reqData.wslp) {
         const appKey = this.globalObjects.getLocallData("appKey");
@@ -176,9 +176,16 @@ export class DataService {
           var l_url = this.globalObjects.getScopeUrl() + url + "/" + encFlag;
 
           let dataToSend = this.prePostData(reqData);
-          if(l_url.includes("getUserParams") && this.globalObjects.dataEncryptFlag){
-              dataToSend = { enc: this.encryption.encryptData(dataToSend) };
+          if (l_url.includes("getUserParams") && this.globalObjects.dataEncryptFlag) {
+            dataToSend = { enc: this.encryption.encryptData(dataToSend) };
 
+          }
+
+          if(this.globalObjects.toggleDevloperMode()){
+            this.globalObjects.last_5_calls.push(dataToSend);
+            if (this.globalObjects.last_5_calls.length > 5) {
+              this.globalObjects.last_5_calls.shift();
+            }
           }
 
           let req = this.http.post(l_url, dataToSend, { 'headers': { 'requestId': new Date().getTime().toString() } })
@@ -257,9 +264,9 @@ export class DataService {
         // }
         // console.log(JSON.stringify(dataToSend));
         var l_url = this.globalObjects.getScopeUrl() + url;
-           if(l_url.includes("getUserParams") && this.globalObjects.dataEncryptFlag){
-              reqData = { enc: this.encryption.encryptData(reqData) };
-          }
+        if (l_url.includes("getUserParams") && this.globalObjects.dataEncryptFlag) {
+          reqData = { enc: this.encryption.encryptData(reqData) };
+        }
         this.http.post(l_url, reqData)
           .subscribe(data => {
             resolve(data);
@@ -271,19 +278,19 @@ export class DataService {
   }
 
   stableStringify(obj: any): string {
-  if (obj === null || typeof obj !== 'object') {
-    return JSON.stringify(obj);
-  }
+    if (obj === null || typeof obj !== 'object') {
+      return JSON.stringify(obj);
+    }
 
-  if (Array.isArray(obj)) {
-    return `[${obj.map(this.stableStringify).join(',')}]`;
-  }
+    if (Array.isArray(obj)) {
+      return `[${obj.map(this.stableStringify).join(',')}]`;
+    }
 
-  return `{${Object.keys(obj)
-    .sort()
-    .map(key => `${JSON.stringify(key)}:${this.stableStringify(obj[key])}`)
-    .join(',')}}`;
-}
+    return `{${Object.keys(obj)
+      .sort()
+      .map(key => `${JSON.stringify(key)}:${this.stableStringify(obj[key])}`)
+      .join(',')}}`;
+  }
 
   prePostData(data) {
     if (!data.wsdptp) {
@@ -413,7 +420,7 @@ export class DataService {
     }
 
 
-       if (this.globalObjects.dataEncryptFlag) {
+    if (this.globalObjects.dataEncryptFlag) {
       if (dataToSend.wscp) {
         dataToSend.wscp = { enc: this.encryption.encryptData(dataToSend.wscp) };
       }

@@ -93,10 +93,10 @@ export class NewTreeMenuComponent implements OnInit {
 
     // console.log(frame.tableRows[menu.LROWINDEX]);
 
-    if(menu.initialChange){
-      delete menu['initialChange'];
-      return;
-    }
+    // if(menu.initialChange){
+    //   delete menu['initialChange'];
+    //   return;
+    // }
 
     this.frame.old_active_row = this.frame.active_row;
     this.frame.active_row = menu.LROWINDEX;
@@ -120,7 +120,7 @@ export class NewTreeMenuComponent implements OnInit {
           let id=item.frame_alias? item.frame_alias : item.apps_page_frame_seqid
           this.lhs_lib.set_item_value(item,`${id}.cb_select`,m.LROWINDEX,val)
           m.cb_select = val;
-          m.initialChange = true;
+          // m.initialChange = true;
           checkChild(m,val);
         }
       } else {

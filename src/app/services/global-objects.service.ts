@@ -55,7 +55,7 @@ export class GlobalObjectsService {
   loadingTimerNew: any;
   // public newLoader: boolean = false;
   public newLoader = signal(false)
-    public clientLoginFlag = false;
+  public clientLoginFlag = false;
   urlArrCount: any = 0;
   quicklinkPageFlag: boolean = false;
   networkStatus: boolean = true;
@@ -73,7 +73,7 @@ export class GlobalObjectsService {
   mydatavariable: any = [];
   tp_cnt: number = 0;
   appWorkingPara: any;
-  
+
   current_page_parameter: any = {};
   loaderToShow: any;
   isLoading: boolean;
@@ -89,7 +89,7 @@ export class GlobalObjectsService {
   public fontype = "";
   public networkType: any;
   public networkSpeed: any;
-    public dataEncryptFlag: boolean = false;
+  public dataEncryptFlag: boolean = false;
   isRecording: boolean = false;
   speechdata: string;
   countfortextband3d: number;
@@ -272,7 +272,7 @@ export class GlobalObjectsService {
   // public serviceFlag = true;
   // public layoutFlag = true;
 
-   public frameFlag = false;
+  public frameFlag = false;
   public itemFlag = false;
   public pagesFlag = false;
   public serviceFlag = false;
@@ -283,6 +283,8 @@ export class GlobalObjectsService {
   public sysdateTime: any;
 
   public count = 0;
+
+  last_5_calls: any = [];
 
   public loading_on_demand = signal(false);
   pageNo: any
@@ -305,8 +307,8 @@ export class GlobalObjectsService {
   public patch_flag = false;
   public isGetObjectConfig = signal(false);
   public bgappTheme: any = "bgtheme-default";
-public isNotOpenTab=signal(false);
-  public toggle_shortcutkey_tooltip=signal(false)
+  public isNotOpenTab = signal(false);
+  public toggle_shortcutkey_tooltip = signal(false)
   constructor(public http: HttpClient, public loadingController: LoadingController,
     private barScanner: BarcodeScanner,
     public modalController: ModalController, private photoViewer: PhotoViewer,
@@ -952,110 +954,110 @@ public isNotOpenTab=signal(false);
 
   // after IOS changes
 
-formatDate(date: any, format: string) {
-  const datePipe = new DatePipe('en-US');
+  formatDate(date: any, format: string) {
+    const datePipe = new DatePipe('en-US');
 
-  try {
-    console.log('check date', date);
+    try {
+      console.log('check date', date);
 
-    // { value: '2026-10-08T00:30:44.044' }
-    if (date && typeof date === 'object' && date.value) {
-      console.log('check date object value', date.value);
-      date = date.value;
-    }
+      // { value: '2026-10-08T00:30:44.044' }
+      if (date && typeof date === 'object' && date.value) {
+        console.log('check date object value', date.value);
+        date = date.value;
+      }
 
-    let date1: Date;
+      let date1: Date;
 
-    if (date instanceof Date) {
-      date1 = date;
-    }
+      if (date instanceof Date) {
+        date1 = date;
+      }
 
-    // String date
-    else if (typeof date === 'string') {
+      // String date
+      else if (typeof date === 'string') {
 
-      console.log('check date intry', date);
+        console.log('check date intry', date);
 
-      // YYYY-MM-DDTHH:mm:ss
-      if (/^\d{4}-\d{2}-\d{2}T/.test(date)) {
+        // YYYY-MM-DDTHH:mm:ss
+        if (/^\d{4}-\d{2}-\d{2}T/.test(date)) {
 
-        // IMPORTANT:
-        // Do not remove the time portion
+          // IMPORTANT:
+          // Do not remove the time portion
+          date1 = new Date(date);
+
+        }
+
+        // YYYY-MM-DD
+        else if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+
+          const [year, month, day] = date.split('-');
+
+          date1 = new Date(
+            Number(year),
+            Number(month) - 1,
+            Number(day)
+          );
+
+        }
+
+        // DD-MMM-YYYY
+        else if (/^\d{2}-[A-Za-z]{3}-\d{4}$/.test(date)) {
+
+          const [day, monthName, year] = date.split('-');
+
+          const month = new Date(
+            `${monthName} 1, 2000`
+          ).getMonth();
+
+          date1 = new Date(
+            Number(year),
+            month,
+            Number(day)
+          );
+
+        }
+
+        // MMM-DD-YYYY
+        else if (/^[A-Za-z]{3}-\d{2}-\d{4}$/.test(date)) {
+
+          const [monthName, day, year] = date.split('-');
+
+          const month = new Date(
+            `${monthName} 1, 2000`
+          ).getMonth();
+
+          date1 = new Date(
+            Number(year),
+            month,
+            Number(day)
+          );
+
+        }
+
+        // Other supported date strings
+        else {
+          date1 = new Date(date);
+        }
+
+      } else {
         date1 = new Date(date);
-
       }
 
-      // YYYY-MM-DD
-      else if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      console.log('check date after conversion', date1);
 
-        const [year, month, day] = date.split('-');
-
-        date1 = new Date(
-          Number(year),
-          Number(month) - 1,
-          Number(day)
-        );
-
+      if (isNaN(date1.getTime())) {
+        console.error('Invalid date:', date);
+        return null;
       }
 
-      // DD-MMM-YYYY
-      else if (/^\d{2}-[A-Za-z]{3}-\d{4}$/.test(date)) {
+      return datePipe.transform(date1, format);
 
-        const [day, monthName, year] = date.split('-');
+    } catch (err) {
 
-        const month = new Date(
-          `${monthName} 1, 2000`
-        ).getMonth();
+      console.error('Date parsing error:', err);
 
-        date1 = new Date(
-          Number(year),
-          month,
-          Number(day)
-        );
-
-      }
-
-      // MMM-DD-YYYY
-      else if (/^[A-Za-z]{3}-\d{2}-\d{4}$/.test(date)) {
-
-        const [monthName, day, year] = date.split('-');
-
-        const month = new Date(
-          `${monthName} 1, 2000`
-        ).getMonth();
-
-        date1 = new Date(
-          Number(year),
-          month,
-          Number(day)
-        );
-
-      }
-
-      // Other supported date strings
-      else {
-        date1 = new Date(date);
-      }
-
-    } else {
-      date1 = new Date(date);
-    }
-
-    console.log('check date after conversion', date1);
-
-    if (isNaN(date1.getTime())) {
-      console.error('Invalid date:', date);
       return null;
     }
-
-    return datePipe.transform(date1, format);
-
-  } catch (err) {
-
-    console.error('Date parsing error:', err);
-
-    return null;
   }
-}
 
 
   async presentToast(message) {
@@ -2317,51 +2319,51 @@ formatDate(date: any, format: string) {
     return MIMETypes[ext];
   }
 
-checkGPSPermission() {
-   return new Promise((resolve, reject) => {
-     if (this.platform.is('ios')) {
-       CapacitorGeolocation.checkPermissions()
-         .then(async (permissions) => {
-           const locationPermission = permissions.location === 'prompt'
-             ? (await CapacitorGeolocation.requestPermissions({ permissions: ['location'] })).location
-             : permissions.location;
+  checkGPSPermission() {
+    return new Promise((resolve, reject) => {
+      if (this.platform.is('ios')) {
+        CapacitorGeolocation.checkPermissions()
+          .then(async (permissions) => {
+            const locationPermission = permissions.location === 'prompt'
+              ? (await CapacitorGeolocation.requestPermissions({ permissions: ['location'] })).location
+              : permissions.location;
 
 
-           if (locationPermission === 'granted') {
-             resolve('success');
-           } else {
-             reject('location permission denied');
-           }
-         })
-         .catch(error => reject(error));
-       return;
-     }
+            if (locationPermission === 'granted') {
+              resolve('success');
+            } else {
+              reject('location permission denied');
+            }
+          })
+          .catch(error => reject(error));
+        return;
+      }
 
 
-     this.androidPermissions.checkPermission(this.androidPermissions.PERMISSION.ACCESS_COARSE_LOCATION).then(
-       result => {
-         console.log('Has permission?', result.hasPermission);
-         if (result.hasPermission) {
-           console.log("Has permission");
-           //If having permission show 'Turn On GPS' dialogue
-           this.askToTurnOnGPS().then(res => {
-             resolve(res);
-           }, err => reject(err));
+      this.androidPermissions.checkPermission(this.androidPermissions.PERMISSION.ACCESS_COARSE_LOCATION).then(
+        result => {
+          console.log('Has permission?', result.hasPermission);
+          if (result.hasPermission) {
+            console.log("Has permission");
+            //If having permission show 'Turn On GPS' dialogue
+            this.askToTurnOnGPS().then(res => {
+              resolve(res);
+            }, err => reject(err));
 
 
-         } else {
-           //If not having permission ask for permission
-           this.requestGPSPermission().then((res) => {
-             resolve(res);
-           }, err => reject(err));
-         }
-       },
-       err => {
-         reject(err);
-       }
-     );
-   })
- }
+          } else {
+            //If not having permission ask for permission
+            this.requestGPSPermission().then((res) => {
+              resolve(res);
+            }, err => reject(err));
+          }
+        },
+        err => {
+          reject(err);
+        }
+      );
+    })
+  }
 
 
 
@@ -2505,46 +2507,46 @@ checkGPSPermission() {
 
 
 
-async converToBase64(file: any): Promise<string> {
-  try {
-    console.log('file:', file);
-    console.log('file type:', typeof file);
-    console.log('is Blob:', file instanceof Blob);
-    console.log('file size:', file.size);
-    console.log('file name:', file.name);
-    console.log('file type:', file.type);
+  async converToBase64(file: any): Promise<string> {
+    try {
+      console.log('file:', file);
+      console.log('file type:', typeof file);
+      console.log('is Blob:', file instanceof Blob);
+      console.log('file size:', file.size);
+      console.log('file name:', file.name);
+      console.log('file type:', file.type);
 
-    const arrayBuffer = await file.arrayBuffer();
+      const arrayBuffer = await file.arrayBuffer();
 
-    console.log('arrayBuffer size:', arrayBuffer.byteLength);
+      console.log('arrayBuffer size:', arrayBuffer.byteLength);
 
-    const bytes = new Uint8Array(arrayBuffer);
+      const bytes = new Uint8Array(arrayBuffer);
 
-    let binary = '';
+      let binary = '';
 
-    const chunkSize = 8192;
+      const chunkSize = 8192;
 
-    for (let i = 0; i < bytes.length; i += chunkSize) {
-      const chunk = bytes.subarray(i, i + chunkSize);
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        const chunk = bytes.subarray(i, i + chunkSize);
 
-      binary += String.fromCharCode(...chunk);
+        binary += String.fromCharCode(...chunk);
+      }
+
+      const base64 = btoa(binary);
+
+      const result =
+        `data:${file.type || 'application/pdf'};base64,${base64}`;
+
+      console.log('Base64 created');
+      console.log('Base64 length:', result.length);
+
+      return result;
+
+    } catch (error) {
+      console.error('Base64 conversion error:', error);
+      throw error;
     }
-
-    const base64 = btoa(binary);
-
-    const result =
-      `data:${file.type || 'application/pdf'};base64,${base64}`;
-
-    console.log('Base64 created');
-    console.log('Base64 length:', result.length);
-
-    return result;
-
-  } catch (error) {
-    console.error('Base64 conversion error:', error);
-    throw error;
   }
-}
 
 
 
@@ -2887,9 +2889,9 @@ async converToBase64(file: any): Promise<string> {
     };
     console.log("navigator.geolocation.getCurrentPosition")
     if (isPlatformServer(this.platformId)) return;
-    console.log("navigator.geolocation.getCurrentPosition aftre platform id"+ this.platformId)
+    console.log("navigator.geolocation.getCurrentPosition aftre platform id" + this.platformId)
     navigator.geolocation.getCurrentPosition(position => {
-console.log("navigator.geolocation.getCurrentPosition after position")
+      console.log("navigator.geolocation.getCurrentPosition after position")
       this.latitude = position.coords.latitude;
       this.longitude = position.coords.longitude;
       this.timestamp = position.timestamp;

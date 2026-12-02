@@ -121,6 +121,60 @@ export class CdEngineService {
     console.log(this.components);
   }
 
+
+  shiftKeys(frameSeqid: any, rownum: number, action: 'add' | 'delete') {
+
+  const newMap = new Map<string, any>();
+
+  for (const [oldKey, cdr] of this.components.entries()) {
+
+    const [leftPart, keyFrameSeqid] = oldKey.split('#');
+
+    if (String(keyFrameSeqid) !== String(frameSeqid)) {
+      newMap.set(oldKey, cdr);
+      continue;
+    }
+
+    const lastUnderscoreIndex = leftPart.lastIndexOf('_');
+
+    const itemSeqid = leftPart.substring(0, lastUnderscoreIndex);
+    const keyRownum = Number(leftPart.substring(lastUnderscoreIndex + 1));
+
+    // DELETE SCENARIO
+    if (action === 'delete') {
+
+      // Skip deleted row
+      if (keyRownum === rownum) {
+        continue;
+      }
+
+      // Shift rows after deleted row
+      if (keyRownum > rownum) {
+        const newKey = `${itemSeqid}_${keyRownum - 1}#${keyFrameSeqid}`;
+        newMap.set(newKey, cdr);
+      } else {
+        newMap.set(oldKey, cdr);
+      }
+    }
+
+    // ADD SCENARIO
+    else if (action === 'add') {
+
+      // Shift rows from inserted row onwards
+      if (keyRownum >= rownum) {
+        const newKey = `${itemSeqid}_${keyRownum + 1}#${keyFrameSeqid}`;
+        newMap.set(newKey, cdr);
+      } else {
+        newMap.set(oldKey, cdr);
+      }
+    }
+  }
+
+  this.components = newMap;
+
+  console.log('Updated CDR Map:', this.components);
+}
+
   // mark(key?: string) {
   //   if (!this.isRunning) return;
   //   this.ngZone.run(() => {
