@@ -744,7 +744,7 @@
   </ng-container>
 </ng-container>
 
-
+<!--by default 8-->
 <ng-container *ngIf="frame.apps_frame_sub_type == 'CANVAS_KPI_12'">
 
 
@@ -808,6 +808,146 @@
     </ion-grid>
   </div>
 </ng-container>
+
+<ng-container *ngIf="frame.apps_frame_sub_type == 'CANVAS_KPI_COLLAPSE_6'">
+
+
+  <div class="frame-head">
+    <ion-row *ngIf="frame.apps_page_frame_name && !frame.collapse" class="align-center">
+      <ion-col [size]="searchFlag ? 6 : 12" style="padding-bottom: 0;">
+        <h1 class="frame-name  m-title pdt-0 pdb-0 pdr-5 pdl-10">{{frame.apps_page_frame_name}}
+          <ng-container *ngIf="globalObjects.toggleDevloperMode()">
+            <span style="margin-left: 10px;">[{{frame.apps_page_frame_seqid}}][{{frame.frame_alias}}]<ion-icon
+                *ngIf="developerModeData" class="code-btn" color="primary" name="information-circle-outline"
+                (click)="showDeveloperData()"></ion-icon>
+            </span>
+          </ng-container>
+        </h1>
+      </ion-col>
+    </ion-row>
+    <ion-row *ngIf="!frame.apps_page_frame_name && !frame.collapse" class="align-center">
+      <ion-col [size]="searchFlag ? 6 : 12" style="padding-bottom: 0;">
+        <h1 class="frame-name  m-title pdt-0 pdb-0 pdr-5 pdl-10">KPI's</h1>
+      </ion-col>
+    </ion-row>
+  </div>
+  <div class="kpi_frametab12-6">
+
+    <ion-grid class="p-0">
+      <ion-row>
+
+        <ng-container *ngFor="let framedata of frame.canvasRows;let rowindex =index">
+
+          <ng-container *ngFor="let itemGroup of framedata | canvasItemSearch :searchText;let ind =index">
+            <!-- <ng-container *ngIf="!isSeeMore ? ind<8 :true"> -->
+            <ng-container *ngIf="itemGroup.Level5 && itemGroup.Level5.length ">
+              <ng-container *ngFor="let items of itemGroup.Level5;let i=index">
+                 @let item = items | mergeLevel5:frame.Level4:items.value;
+                <ion-col size="12" size-md="4" size-lg="2" *ngIf="item.item_visible_flag == 'T'"
+                  [hidden]="(current_page_parameter.MODE && !(item.item_visible_flag && (item.item_visible_flag.indexOf(current_page_parameter.MODE)>-1)) )||item.item_visible_flag !='T'"
+                  style="padding: 1px 2px;">
+                  <!-- {{item.prompt_name}} -->
+                  <app-items [item]="item" [wscp]="wscp" (emitPass)="itemClicked($event,rowindex)" [frame]="frame"
+                    (LHSOnChange)="itemValueChange($event,rowindex)">
+                  </app-items>
+                </ion-col>
+              </ng-container>
+            </ng-container>
+            <!-- </ng-container> -->
+          </ng-container>
+        </ng-container>
+
+      </ion-row>
+      <ng-container *ngIf="isRunning">
+        <div class="d-flex justify-content-center">
+          <ion-button (click)="seeMorekpi()" [ngClass]="{'true_btn': isSeeMore, 'false_btn': !isSeeMore}"
+            class="see_more">
+            <ng-container *ngIf="!isSeeMore; else hide"><ion-icon
+                name="chevron-down-outline"></ion-icon></ng-container><ng-template #hide><ion-icon
+                name="chevron-up-outline"></ion-icon></ng-template>
+          </ion-button>
+        </div>
+      </ng-container>
+
+    </ion-grid>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="frame.apps_frame_sub_type == 'CANVAS_KPI_COLLAPSE_4'">
+
+
+  <div class="frame-head">
+    <ion-row *ngIf="frame.apps_page_frame_name && !frame.collapse" class="align-center">
+      <ion-col [size]="searchFlag ? 6 : 12" style="padding-bottom: 0;">
+        <h1 class="frame-name  m-title pdt-0 pdb-0 pdr-5 pdl-10">{{frame.apps_page_frame_name}}
+          <ng-container *ngIf="globalObjects.toggleDevloperMode()">
+            <span style="margin-left: 10px;">[{{frame.apps_page_frame_seqid}}][{{frame.frame_alias}}]<ion-icon
+                *ngIf="developerModeData" class="code-btn" color="primary" name="information-circle-outline"
+                (click)="showDeveloperData()"></ion-icon>
+            </span>
+          </ng-container>
+        </h1>
+      </ion-col>
+    </ion-row>
+    <ion-row *ngIf="!frame.apps_page_frame_name && !frame.collapse" class="align-center">
+      <ion-col [size]="searchFlag ? 6 : 12" style="padding-bottom: 0;">
+        <h1 class="frame-name  m-title pdt-0 pdb-0 pdr-5 pdl-10">KPI's</h1>
+      </ion-col>
+    </ion-row>
+  </div>
+  <div class="kpi_frametab12-4">
+
+    <ion-grid class="p-0">
+      <ion-row>
+
+        <ng-container *ngFor="let framedata of frame.canvasRows;let rowindex =index">
+
+          <ng-container *ngFor="let itemGroup of framedata | canvasItemSearch :searchText;let ind =index">
+            <!-- <ng-container *ngIf="!isSeeMore ? ind<8 :true"> -->
+            <ng-container *ngIf="itemGroup.Level5 && itemGroup.Level5.length ">
+              <ng-container *ngFor="let items of itemGroup.Level5;let i=index">
+                 @let item = items | mergeLevel5:frame.Level4:items.value;
+                <ion-col size="12" size-md="6" size-lg="3" *ngIf="item.item_visible_flag == 'T'"
+                  [hidden]="(current_page_parameter.MODE && !(item.item_visible_flag && (item.item_visible_flag.indexOf(current_page_parameter.MODE)>-1)) )||item.item_visible_flag !='T'"
+                  style="padding: 1px 2px;">
+                  <!-- {{item.prompt_name}} -->
+                  <app-items [item]="item" [wscp]="wscp" (emitPass)="itemClicked($event,rowindex)" [frame]="frame"
+                    (LHSOnChange)="itemValueChange($event,rowindex)">
+                  </app-items>
+                </ion-col>
+              </ng-container>
+            </ng-container>
+            <!-- </ng-container> -->
+          </ng-container>
+        </ng-container>
+
+      </ion-row>
+      <ng-container *ngIf="isRunning">
+        <div class="d-flex justify-content-center">
+          <ion-button (click)="seeMorekpi()" [ngClass]="{'true_btn': isSeeMore, 'false_btn': !isSeeMore}"
+            class="see_more">
+            <ng-container *ngIf="!isSeeMore; else hide"><ion-icon
+                name="chevron-down-outline"></ion-icon></ng-container><ng-template #hide><ion-icon
+                name="chevron-up-outline"></ion-icon></ng-template>
+          </ion-button>
+        </div>
+      </ng-container>
+
+    </ion-grid>
+  </div>
+</ng-container>
+
+
+
+
+
+
+
+
+
+
+
+
 
 <ng-container *ngIf="frame.apps_frame_sub_type == 'CANVAS_KPI_4'">
   <div class="frame-head">

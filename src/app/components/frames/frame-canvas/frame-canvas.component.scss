@@ -428,6 +428,61 @@ ion-button.db_edit {
       display: initial !important;
   }
 }
+
+
+.kpi_frametab12-6 ion-col{
+   display: none;
+}
+
+.kpi_frametab12-6 {
+  @for $i from 1 through 6 {
+    ion-col:nth-child(#{$i}) {
+      display: initial !important;
+    }
+  }
+}
+
+.kpi_frametab12-6:has(ion-col:nth-child(7)){
+   
+    .see_more{
+      display: initial !important;
+    
+  }
+}
+.kpi_frametab12-6:has(.see_more.true_btn){
+  ion-col{
+      display: initial !important;
+  }
+}
+
+.kpi_frametab12-4 ion-col{
+   display: none;
+}
+
+.kpi_frametab12-4 {
+  @for $i from 1 through 4 {
+    ion-col:nth-child(#{$i}) {
+      display: initial !important;
+    }
+  }
+}
+
+.kpi_frametab12-4:has(ion-col:nth-child(5)){
+   
+    .see_more{
+      display: initial !important;
+    
+  }
+}
+.kpi_frametab12-4:has(.see_more.true_btn){
+  ion-col{
+      display: initial !important;
+  }
+}
+
+
+
+
 .mobile_scroll_seperator{
   overflow-y: auto;
 & >  ion-row{

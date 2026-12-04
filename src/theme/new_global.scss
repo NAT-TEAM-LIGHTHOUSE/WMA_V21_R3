@@ -142,6 +142,10 @@ ion-toolbar.ion-color-primary {
   overflow: hidden;
 }
 
+
+a:not([href]):not([tabindex]){
+  color:var(--text-dark);
+}
 // &:not(:has(.iosheight)) {
 //     @include android_mobile();
 // @media screen and (max-width: 767px){
@@ -491,6 +495,7 @@ table td{
       .radio-label-placement-start{
         padding: 3px 5px;
         font-size: 14px;
+        color: var(--text-dark);
       }
     }
   }
@@ -1250,9 +1255,7 @@ app-frame-external-iframe:has(.active_fullscreen),
   .main-menu-search {
     .searchbar-input-container {
       border: 0px !important;
-
       border-radius: 0px !important;
-
       input {
         border: 0px;
         border-radius: 0px !important;
@@ -1262,7 +1265,7 @@ app-frame-external-iframe:has(.active_fullscreen),
 
   .search_table_new {
     --height: 30px;
-    padding: 5px 0px !important;
+    padding: 0px 0px !important;
     width: 95%;
     text-align: center;
     margin: 5px 0px;
@@ -1530,6 +1533,7 @@ app-frame-external-iframe:has(.active_fullscreen),
       --offset-bottom: 0px !important;
       --padding-start: 0px;
       --padding-end: 0px;
+      --background: var(--white);
     }
 
     .left2-title {
@@ -2195,12 +2199,12 @@ app-frame-external-iframe:has(.active_fullscreen),
   .input-div:has(.selected-value) {
     // border: 1px solid var(--common-border);
     background: transparent !important;
-    padding: 1px 2px;
+    padding: 1px 2px 0px 2px;
     height: var(--inputh);
     display: flex;
 
     .input-group-append {
-      padding-top: 5px;
+      // padding-top: 5px;
     }
 
     .input-group-append {
@@ -5288,8 +5292,8 @@ ion-button
 
   .new_custom_radio_round ion-item,
   .new_custom_radio_sqr ion-item {
-    --background: #ffffff;
-    --background-hover: #ffffff;
+    --background: var(--white);
+    --background-hover: var(--white);
   }
 
   .new_custom_radio_sqr ion-item:has(.radio-checked),
@@ -5496,7 +5500,7 @@ ion-button
       .form-control:disabled,
       .form-control[readonly] {
 
-        background-color: rgb(239 239 239 / 82%) !important;
+        background-color: rgb(239 239 239 / 57%)  !important;
 
         opacity: 1;
 
@@ -7672,6 +7676,8 @@ app-frame-newtable-fast,
 
   app-frame-selector {
     app-frame-canvas {
+      .kpi_frametab12-4,
+      .kpi_frametab12-6,
       .kpi_frametab12-8 {
         ion-button.see_more {
           position: absolute;
@@ -9022,7 +9028,7 @@ app-frame-newcalender,
           overflow-y: auto;
           overflow-x: hidden;
           position: absolute !important;
-          background: var(--white) !important;
+          background: transparent !important;
           z-index: 999 !important;
           right: 30px;
           left: 30px;
@@ -9288,7 +9294,7 @@ app-frame-newcalender,
             //  justify-content: space-between;
             flex-direction: column;
             padding: 5px 10px;
-            border-bottom: 1px solid rgb(230, 230, 230);
+            border-bottom: 1px solid rgb(230 230 230 / 59%);
             // padding-bottom: 10px;
 
 
@@ -11090,7 +11096,7 @@ app-frame-newcalender,
     }
 
     .bg-shrink {
-      --background: #ffffff !important;
+      --background: var(--white) !important;
     }
 
     .main-body-panel {
@@ -11601,6 +11607,7 @@ app-frame-newcalender,
     // }
     .table_filter {
       padding: 15px 0;
+      background: var(--white);
 
       .t_filter {
         margin: 0px 0 10px;
@@ -11981,7 +11988,7 @@ app-frame-newcalender,
   }
 
   .searchglobe-recentaction {
-    background: #fff;
+    background: var(--white);
     margin: 0px 30px;
     border-radius: 5px;
     padding: 0px 5px;
@@ -14383,7 +14390,7 @@ ion-button
       ion-icon {
         cursor: pointer;
         margin: 0px 10px;
-        background: #E4E4E4;
+        background: #dadadab0;
         padding: 2px;
         border-radius: 50%;
         font-size: var(--font16) !important;
@@ -15965,7 +15972,7 @@ ion-button
   }
 
   .kpi-container:not(.kpi-container2) {
-    background-color: #F4F4F4;
+    background-color: var(--bgtheme-default);//#F4F4F4;
     border: 1px solid #E4E4E4;
     max-width: 97%;
     padding: 0.5rem;
