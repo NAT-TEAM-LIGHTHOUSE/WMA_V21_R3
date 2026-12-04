@@ -74,5 +74,11 @@
                 display: none;
             }
         }
+
+        .recording-button.recording-active ion-icon {
+            color: #fff;
+            background: rgb(209, 14, 14);
+            border-color: rgb(209, 14, 14);
+        }
     }
 }

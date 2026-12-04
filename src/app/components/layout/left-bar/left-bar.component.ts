@@ -15,6 +15,7 @@ import { HttpClient } from '@angular/common/http';
 import { LeftbaritemPipe } from 'src/app/pipes/leftbar/leftbaritem-pipe';
 import { QuickActionModalComponent } from '../quick-action-modal/quick-action-modal.component';
 import { SystemHealthPanelComponent } from '../system-health-panel/system-health-panel.component';
+import { ScreenRecording } from 'src/app/services/recording-service';
 
 @Component({
   standalone: true,
@@ -34,13 +35,16 @@ export class LeftBarComponent implements OnInit {
   isLeftBarOnMobile = false
   userDetails: any
   plt: any;
-  constructor(private http: HttpClient, private encryptionService: EncryptionService, private dataservice: DataService, public globalobjects: GlobalObjectsService, private canvasModal: CanvasModalService, private platform: Platform, private iab: InAppBrowser, private modalCtrl: ModalController, private modalGlobal: CanvasModalService, private router: Router, @Inject(PLATFORM_ID) private platformId: Object) {
+  constructor(private screenRecorder : ScreenRecording,private http: HttpClient, private encryptionService: EncryptionService, private dataservice: DataService, public globalobjects: GlobalObjectsService, private canvasModal: CanvasModalService, private platform: Platform, private iab: InAppBrowser, private modalCtrl: ModalController, private modalGlobal: CanvasModalService, private router: Router, @Inject(PLATFORM_ID) private platformId: Object) {
     if (this.globalobjects.layoutFlag) {
       return applyLoggingDecorator(this, "left-bar")
     }
   }
 
   ngOnInit() {
+    this.screenRecorder.onStateChange = (isRecording) => {
+      this.isRecording = isRecording;
+    };
     this.userDetails = this.globalobjects.getLocallData("userDetails");
     this.sqlStudionFlag = this.userDetails.G_SQL_STUDIO;
     console.log("layout code", this.globalobjects.layoutObject);
@@ -321,4 +325,37 @@ export class LeftBarComponent implements OnInit {
       }
     })
   }
+
+
+
+
+// recording recording video
+  isRecording = false;
+
+async toggleScreenRecording() {
+  if (this.isRecording) {
+    await this.stopScreenRecording();
+  } else {
+    await this.startScreenRecording();
+  }
+}
+
+async startScreenRecording() {
+  try {
+    await this.screenRecorder.startRecording();
+    this.isRecording = true;
+  } catch (error) {
+    console.error('Recording failed:', error);
+  }
+}
+
+async stopScreenRecording() {
+  const blob = await this.screenRecorder.stopRecording();
+
+  this.isRecording = false;
+
+  if (blob) {
+    this.screenRecorder.downloadRecording(blob);
+  }
+}
 }

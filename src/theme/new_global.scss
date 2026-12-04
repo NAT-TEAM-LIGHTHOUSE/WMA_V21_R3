@@ -10904,6 +10904,7 @@ app-frame-newcalender,
   .offcanvas[id="sigleMultiLov"],
   .offcanvas[id="offcanvasRightnoteslink"],
   .offcanvas[id="offcanvasLeftnotificationLink"],
+  .offcanvas[id="offcanvasLeftnotificationLink-health"],
   .offcanvas[id="offcanvasRightticketslink"],
   .offcanvas[id="offcanvasRighthelplink"],
   .offcanvas[id="offcanvasRightannouncelink"],
@@ -11014,6 +11015,7 @@ app-frame-newcalender,
 
   .offcanvas[id="offcanvasAdminNewmobile"].show,
   .offcanvas[id="offcanvasleft_bar"].show,
+  .offcanvas[id="offcanvasLeftnotificationLink-health"].show,
   .offcanvas[id="offcanvasLeftnotificationLink"].show {
     opacity: 1;
     pointer-events: all;
@@ -11021,6 +11023,7 @@ app-frame-newcalender,
     transform: none;
   }
 
+   .offcanvas[id="offcanvasLeftnotificationLink-health"],
   .offcanvas[id="offcanvasLeftnotificationLink"] {
     transition: all 0.4s ease;
     transform: translateX(-100%);
@@ -11111,6 +11114,12 @@ app-frame-newcalender,
     // }
   }
 
+
+    .offcanvas[id="offcanvasLeftnotificationLink-health"]{
+    width: 55%;
+    }
+
+  
   .offcanvas[id="offcanvasleft_bar"] {
     transition: all 0.4s ease;
     transform: translateX(-100%);
@@ -17654,7 +17663,8 @@ ion-button
       .offcanvas[id=deskcardCanvas],
         .offcanvas[id=sigleMultiLov],
           .offcanvas[id=offcanvasRightnoteslink],
-           .offcanvas[id=offcanvasLeftnotificationLink],
+          .offcanvas[id=offcanvasLeftnotificationLink],
+           .offcanvas[id=offcanvasLeftnotificationLink-health],
              .offcanvas[id=offcanvasRightticketslink],
                .offcanvas[id=offcanvasRighthelplink], 
                 .offcanvas[id=offcanvasRightannouncelink],
@@ -18115,6 +18125,7 @@ ion-button
       .offcanvas[id=sigleMultiLov],
        .offcanvas[id=offcanvasRightnoteslink],
         .offcanvas[id=offcanvasLeftnotificationLink],
+        .offcanvas[id=offcanvasLeftnotificationLink-health],
          .offcanvas[id=offcanvasRightticketslink],
           .offcanvas[id=offcanvasRighthelplink],
             .offcanvas[id=offcanvasRightannouncelink],
@@ -19099,6 +19110,7 @@ ion-button
         .offcanvas[id=sigleMultiLov],
           .offcanvas[id=offcanvasRightnoteslink],
            .offcanvas[id=offcanvasLeftnotificationLink],
+            .offcanvas[id=offcanvasLeftnotificationLink-health],
              .offcanvas[id=offcanvasRightticketslink],
                .offcanvas[id=offcanvasRighthelplink], 
                 .offcanvas[id=offcanvasRightannouncelink],
@@ -19558,6 +19570,7 @@ ion-button
       .offcanvas[id=sigleMultiLov],
        .offcanvas[id=offcanvasRightnoteslink],
         .offcanvas[id=offcanvasLeftnotificationLink],
+        .offcanvas[id=offcanvasLeftnotificationLink-health],
          .offcanvas[id=offcanvasRightticketslink],
           .offcanvas[id=offcanvasRighthelplink],
             .offcanvas[id=offcanvasRightannouncelink],

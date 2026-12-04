@@ -285,8 +285,15 @@
     </div>
     <div class="bottom_menu">
       <ul>
-        <li class="system-health-button" (click)="openSystemHealth()">
-          <ion-icon name="pulse-outline" title="System Health"></ion-icon>
+        <li class="system-health-button recording-button"
+          [class.recording-active]="isRecording"
+          (click)="toggleScreenRecording()"
+          [attr.aria-label]="isRecording ? 'Stop screen recording' : 'Start screen recording'"
+          [attr.title]="isRecording ? 'Stop screen recording' : 'Start screen recording'">
+          <ion-icon [name]="isRecording ? 'stop-circle-outline' : 'videocam-outline'"></ion-icon>
+        </li>
+           <li class="system-health-button" (click)="openSystemHealth()">
+          <ion-icon name="pulse-outline" title="Record Session"></ion-icon>
         </li>
       </ul>
       <ul *ngIf="globalobjects.patch_flag">
