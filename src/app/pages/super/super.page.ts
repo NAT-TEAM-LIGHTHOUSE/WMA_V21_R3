@@ -13415,7 +13415,7 @@ export class SuperPage implements OnInit, OnDestroy {
 
     // }
 
-    if (event.click_events_str && event.click_events_str.toLowerCase().indexOf('open_multi_lov') > -1) {
+    if (event.click_events_str && event.click_events_str.toLowerCase().indexOf('open_multi_lov') > -1 && !event.rase) {
       if (event.post_events_str) {
         let postEv = JSON.parse(JSON.stringify(event));
         postEv.itemClicked = 'post'

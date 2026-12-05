@@ -2021,7 +2021,7 @@ export class LhsLibService {
                   if (itemGroup.Level5 && itemGroup.Level5.length > 0) {
                     for (let item of itemGroup.Level5) {
                       if (frame && itemName.toUpperCase() == "ALL") {
-                        this.set_config(name, item, paraName, paraValue, frameId,frame.apps_page_no)
+                        this.set_config(name, item, paraName, paraValue, frameId, frame.apps_page_no)
                         this.isSetDimension(item, paraName, frameId)
                         //For pipe detect
                         // itemGroup.Level5 = [...itemGroup.Level5];
@@ -2031,7 +2031,7 @@ export class LhsLibService {
                     if (itemGroup && itemGroup.length > 0) {
                       for (let item of itemGroup) {
                         if (frame && itemName.toUpperCase() == "ALL") {
-                          this.set_config(name, item, paraName, paraValue, frameId,frame.apps_page_no)
+                          this.set_config(name, item, paraName, paraValue, frameId, frame.apps_page_no)
                           this.isSetDimension(item, paraName, frameId)
                           //For pipe detect
                           // itemGroup = [...itemGroup];
@@ -2145,7 +2145,7 @@ export class LhsLibService {
 
 
 
-              if ((frame.apps_frame_type == "ENTRY_TABLE" || frame.apps_frame_type == "TABLE" || frame.apps_frame_type == "HORIZONTAL_TABLE") && paraName && paraName.toLowerCase() != "calling_object_code" &&  paraName.toLowerCase() != "item_enable_flag" ) {
+              if ((frame.apps_frame_type == "ENTRY_TABLE" || frame.apps_frame_type == "TABLE" || frame.apps_frame_type == "HORIZONTAL_TABLE") && paraName && paraName.toLowerCase() != "calling_object_code" && paraName.toLowerCase() != "item_enable_flag") {
                 // frame.headers = JSON.parse(JSON.stringify(frameLevel4));
 
                 let level4 = [];
@@ -2153,11 +2153,11 @@ export class LhsLibService {
                   level4[0] = JSON.parse(JSON.stringify(frameLevel4))
                   let sepdata = this.seprateData(frame, level4)
                   frame.headers = sepdata[0];
-                 
-                    if(frame.tabAtive){
-                       this.toggleTable(frame,"header")
-                    }
-                  
+
+                  if (frame.tabAtive) {
+                    this.toggleTable(frame, "header")
+                  }
+
 
                 }
 
@@ -2167,7 +2167,7 @@ export class LhsLibService {
 
                   this.calculateFrames[frame.apps_page_frame_seqid] = "Y";
                 }
-                
+
 
                 //  frame.headers = JSON.parse(JSON.stringify(frameLevel4));;
                 let tHead = [];
@@ -2362,11 +2362,11 @@ export class LhsLibService {
                   level4[0] = JSON.parse(JSON.stringify(frameLevel4))
                   let sepdata = this.seprateData(frame, level4)
                   frame.headers = sepdata[0];
-                 
-                    if(frame.tabAtive){
-                      this.toggleTable(frame,"header")
-                    }
-                  
+
+                  if (frame.tabAtive) {
+                    this.toggleTable(frame, "header")
+                  }
+
                 }
 
                 if (frame.summary_flag) {
@@ -2376,7 +2376,7 @@ export class LhsLibService {
                   this.calculateFrames[frame.apps_page_frame_seqid] = "Y";
                 }
 
-                
+
                 //  frame.headers = JSON.parse(JSON.stringify(frameLevel4));;
                 let tHead = [];
                 for (let itemGroup of frameLevel4) {
@@ -6908,7 +6908,7 @@ export class LhsLibService {
       if (item.value && item.format_mask && item.datatype != 'DATE' && item.datatype != 'DATETIME' && item.datatype != 'TIME' && item.datatype != 'NUMBER') {
         if ((frame_type == 'TABLE' || frame_type == 'HORIZONTAL_TABLE' || frame_type == 'ENTRY_TABLE' || frame_type == 'FRAME_COLLAPSE' || frame_type == 'PLASTO_SUMMARY')
           && (item.item_visible_flag == 'T' || item.flag_auto_card == 'T')) { } else {
-            if (item.item_type == 'TEXT_INPUT' && (item.datatype && item.datatype.toUpperCase() == 'NUMBER')) { } else {
+          if (item.item_type == 'TEXT_INPUT' && (item.datatype && item.datatype.toUpperCase() == 'NUMBER')) { } else {
             item.value = this.formatMastPipe.transform(item.value, item.format_mask);
           }
         }
@@ -7790,7 +7790,7 @@ export class LhsLibService {
     }
   }
 
-  set_config(name, item, paraName, paraValue, frameId,page_no?) {
+  set_config(name, item, paraName, paraValue, frameId, page_no?) {
     if (paraName.toLowerCase() == "display_setting_str") {
       let obj = {};
       for (let d in paraValue) {
@@ -7893,13 +7893,300 @@ export class LhsLibService {
     }
     // console.log("set_config",item,paraName,paraValue)
     // this.cdEngine.detect(item.apps_item_seqid + '_' + item.indexcount + '#' + frameId);
-    if(paraName=='item_visible_flag' || paraName=='item_enable_flag'){
-      this.set_aliese_altkey(item, frameId, page_no) 
+    if (paraName == 'item_visible_flag' || paraName == 'item_enable_flag') {
+      this.set_aliese_altkey(item, frameId, page_no)
     }
     this.refreshFrameItems[item.apps_item_seqid + '_' + (item.indexcount ?? 0) + '#' + frameId] = "Y";
     this.refreshFrames[frameId] = "Y";
     return;
   }
+
+  // setReturnData(event) {
+
+  //   let lov_return_key = event.lov_return_column_str.split(";");
+
+  //   let noItemList = "";
+
+  //   let noLovField = "";
+
+  //   let checkDimFlag = true;
+  //   // let parentFrame = this.get_frame_config(event.apps_page_frame_seqid);
+  //   // lov_return_key.pop();
+  //   for (let retStr of lov_return_key) {
+  //     let flag = true;
+
+  //     if (retStr) {
+  //       let values = [];
+  //       if (retStr.indexOf("!=") > -1) {
+  //         values = retStr.split("!=");
+
+  //         let itemVal = this.get_item_value(values[0], 'current_record');
+
+  //         if (itemVal === 0 || itemVal) {
+  //           continue;
+  //         }
+  //       } else {
+  //         values = retStr.split(":=");
+  //       }
+
+  //       let frameName;
+  //       let key = [];
+  //       if (values[0].indexOf(".") > -1) {
+  //         key = values[0].split(".");
+  //         if (key[0].indexOf(":") > -1) {
+  //           frameName = key[0].split(":")[1];
+  //         } else {
+  //           frameName = key[0];
+  //         }
+  //       } else {
+  //         if (values[0].indexOf(":") > -1) {
+  //           frameName = values[0].split(":")[1];
+  //         } else {
+  //           frameName = values[0];
+  //         }
+  //       }
+
+  //       if (event.fromMulti) {
+  //         let finalObject = {};
+  //         if (event.objLovData) {
+  //           for (let val of event.objLovData) {
+  //             for (let lVal of val) {
+
+  //               if (finalObject[lVal.key]) {
+
+  //                 let k;
+  //                 if (values[1] && values[1].indexOf(".") > -1) {
+  //                   k = values[1].split(".")[1];
+  //                 }
+
+  //                 if (k && lVal.key && k.toUpperCase() == lVal.key.toUpperCase()) {
+
+  //                   let flag = false;
+  //                   if (values[0] && values[0].indexOf(".") > -1) {
+  //                     if (values[0].split(".")[1].toLowerCase() == event.item_name.toLowerCase()) {
+  //                       flag = true;
+  //                     }
+  //                   } else if (values[0].replaceAll(":", "").toLowerCase() == event.item_name.toLowerCase()) {
+  //                     flag = true;
+  //                   }
+
+
+  //                   if (flag) {
+  //                     finalObject[lVal.key] = finalObject[lVal.key] + "^" + lVal.value;
+  //                   } else {
+  //                     finalObject[lVal.key] = finalObject[lVal.key] + "," + lVal.value;
+  //                   }
+  //                 }
+  //               } else {
+  //                 finalObject[lVal.key] = lVal.value;
+  //               }
+  //             }
+  //           }
+  //           for (let item in finalObject) {
+  //             if (values[1] && values[1].indexOf(".") > -1) {
+  //               values[1] = values[1].split(".")[1];
+  //             }
+  //             if (values[1] && item && values[1].toUpperCase() == item.toUpperCase()) {
+  //               flag = false;
+  //               if (values[0] && values[0].indexOf(".") > -1) {
+  //                 if (values[0].split(".")[1].toLowerCase() == event.item_name.toLowerCase()) {
+  //                   let gItem = this.get_item(values[0], 'current_record');
+  //                   let chips = [];
+  //                   if (finalObject[item].indexOf("^") > -1) {
+  //                     chips = finalObject[item].split("^");
+  //                   } else {
+  //                     chips[0] = finalObject[item]
+  //                   }
+
+  //                   event.displayChips = chips;
+
+  //                   if (gItem) {
+  //                     event.value = finalObject[item];
+  //                     gItem.DcodeOfValues = finalObject[item];
+  //                     gItem.codeOfValues = finalObject[item];
+  //                     gItem.isValid = true;
+  //                   }
+
+  //                   if (event.validateFlag) {
+  //                     gItem.oldValue = event.value;
+  //                     event.oldValue = event.value;
+  //                     event.validateFlag = false;
+  //                   }
+  //                 }
+
+  //                 this.set_item_config(values[0], 'msgError', '', 'current_record');
+  //                 let ret = this.set_item_value(event, values[0], 'current_record', finalObject[item]);
+
+  //                 if (ret == "item not found") {
+  //                   noItemList = noItemList + values[0] + ", ";
+  //                 }
+  //                 // }
+  //               } else {
+  //                 if (values[0].replaceAll(":", "").toLowerCase() == event.item_name.toLowerCase()) {
+  //                   let gItem = this.get_item(values[0], 'current_record');
+
+  //                   let chips = [];
+  //                   if (finalObject[item].indexOf("^") > -1) {
+  //                     chips = finalObject[item].split("^");
+  //                   } else {
+  //                     chips[0] = finalObject[item]
+  //                   }
+
+  //                   event.displayChips = chips;
+
+  //                   if (gItem) {
+  //                     event.value = finalObject[item];
+  //                     gItem.DcodeOfValues = finalObject[item];
+  //                     gItem.codeOfValues = finalObject[item];
+
+  //                     gItem.isValid = true;
+
+  //                     if (event.validateFlag) {
+  //                       gItem.oldValue = event.value;
+  //                       event.oldValue = event.value;
+  //                       event.validateFlag = false;
+  //                     }
+
+  //                   }
+  //                 }
+
+  //                 this.set_item_config(values[0], 'msgError', '', 'current_record');
+  //                 let ret = this.set_item_value(event, values[0], 'current_record', finalObject[item]);
+  //                 if (ret == "item not found") {
+  //                   noItemList = noItemList + values[0] + ", ";
+  //                 }
+
+  //               }
+  //               //   this.set_item_value(values[0], event.indexcount ? event.indexcount : event.indexCount, finalObject[item]);
+  //               if (finalObject[item]) {
+  //                 let chips = [];
+  //                 if (finalObject[item].indexOf("^") > -1) {
+  //                   chips = finalObject[item].split("^");
+  //                 } else {
+  //                   chips[0] = finalObject[item]
+  //                 }
+  //                 this.set_item_config(values[0], 'displayChips', chips, 'current_record');
+  //               }
+  //             }
+  //           }
+
+
+  //           if (flag) {
+  //             noLovField = noLovField + values[1] + ",";
+  //           }
+  //         }
+
+
+
+  //       } else {
+  //         if (event.objLovData) {
+  //           for (let lVal of event.objLovData) {
+  //             if (values[1] && values[1].indexOf(".") > -1) {
+  //               values[1] = values[1].split(".")[1];
+  //             }
+  //             if (lVal.key && values[1] && (lVal.key.toLowerCase() == values[1].toLowerCase())) {
+  //               flag = false;
+  //               if (values[0] && values[0].indexOf(".") > -1) {
+  //                 if (values[0].split(".")[1].toLowerCase() == event.item_name.toLowerCase()) {
+  //                   let gItem = this.get_item(values[0], 'current_record');
+  //                   if (gItem) {
+  //                     gItem.value = lVal.value;
+  //                     event.value = lVal.value;
+  //                     gItem.DcodeOfValues = lVal.value;
+  //                     gItem.codeOfValues = lVal.value;
+
+  //                     gItem.isValid = true;
+
+  //                     if (event.validateFlag) {
+  //                       gItem.oldValue = event.value;
+  //                       event.oldValue = event.value;
+  //                       event.validateFlag = false;
+  //                     }
+
+  //                     if (gItem.mirrored_items) {
+  //                       this.set_mirror_values(gItem);
+  //                     }
+
+  //                     // this.check_hold(values[0], lVal.value);
+
+
+
+  //                   }
+
+
+  //                 } else {
+
+  //                   this.set_item_config(values[0], 'msgError', '', 'current_record');
+  //                   let ret = this.set_item_value(event, values[0], 'current_record', lVal.value);
+
+  //                   if (ret == "item not found") {
+  //                     noItemList = noItemList + values[0] + ", ";
+  //                   } else {
+  //                     // this.check_hold(values[0], lVal.value);
+
+
+  //                   }
+  //                 }
+  //               } else {
+  //                 if (values[0] && values[0].replaceAll(":", "").toLowerCase() == event.item_name.toLowerCase()) {
+  //                   let gItem = this.get_item(values[0], 'current_record');
+  //                   if (gItem) {
+  //                     gItem.value = lVal.value;
+  //                     event.value = lVal.value;
+  //                     gItem.DcodeOfValues = lVal.value;
+  //                     gItem.codeOfValues = lVal.value;
+
+  //                     gItem.isValid = true;
+
+  //                     if (event.validateFlag) {
+  //                       gItem.oldValue = event.value;
+  //                       event.oldValue = event.value;
+  //                       event.validateFlag = false;
+  //                     }
+
+  //                     if (gItem.mirrored_items) {
+  //                       this.set_mirror_values(gItem);
+  //                     }
+  //                     // this.check_hold(values[0], lVal.value);
+
+
+  //                   }
+  //                 } else {
+
+  //                   this.set_item_config(values[0], 'msgError', '', 'current_record');
+  //                   let ret = this.set_item_value(event, values[0], 'current_record', lVal.value);
+
+  //                   if (ret == "item not found") {
+  //                     noItemList = noItemList + values[0] + ", ";
+  //                   } else {
+  //                     // this.check_hold(values[0], lVal.value);
+
+
+  //                   }
+  //                 }
+  //               }
+  //             }
+  //           }
+  //           if (flag) {
+  //             noLovField = noLovField + values[1] + ",";
+  //           }
+  //         }
+  //       }
+  //     }
+  //   }
+
+  //   // if (checkDimFlag) {
+  //   this.check_dim_hold(event);
+  //   // }
+
+  //   if (noLovField) {
+  //     let str = "Following lov coloumns not found :- " + noLovField;
+  //     this.msgbox(event, str, "");
+  //   } else if (noItemList) {
+  //     let str = "Following return items not found :- " + noItemList;
+  //     this.msgbox(event, str, "");
+  //   }
+  // }
 
   setReturnData(event) {
 
@@ -7910,274 +8197,279 @@ export class LhsLibService {
     let noLovField = "";
 
     let checkDimFlag = true;
+
+
+    // if (checkDimFlag) {
+    this.check_dim_hold(event);
+    // }
     // let parentFrame = this.get_frame_config(event.apps_page_frame_seqid);
     // lov_return_key.pop();
-    for (let retStr of lov_return_key) {
-      let flag = true;
+    if (!event.rase) {
+      for (let retStr of lov_return_key) {
+        let flag = true;
 
-      if (retStr) {
-        let values = [];
-        if (retStr.indexOf("!=") > -1) {
-          values = retStr.split("!=");
+        if (retStr) {
+          let values = [];
+          if (retStr.indexOf("!=") > -1) {
+            values = retStr.split("!=");
 
-          let itemVal = this.get_item_value(values[0], 'current_record');
+            let itemVal = this.get_item_value(values[0], 'current_record');
 
-          if (itemVal === 0 || itemVal) {
-            continue;
-          }
-        } else {
-          values = retStr.split(":=");
-        }
-
-        let frameName;
-        let key = [];
-        if (values[0].indexOf(".") > -1) {
-          key = values[0].split(".");
-          if (key[0].indexOf(":") > -1) {
-            frameName = key[0].split(":")[1];
+            if (itemVal === 0 || itemVal) {
+              continue;
+            }
           } else {
-            frameName = key[0];
+            values = retStr.split(":=");
           }
-        } else {
-          if (values[0].indexOf(":") > -1) {
-            frameName = values[0].split(":")[1];
+
+          let frameName;
+          let key = [];
+          if (values[0].indexOf(".") > -1) {
+            key = values[0].split(".");
+            if (key[0].indexOf(":") > -1) {
+              frameName = key[0].split(":")[1];
+            } else {
+              frameName = key[0];
+            }
           } else {
-            frameName = values[0];
+            if (values[0].indexOf(":") > -1) {
+              frameName = values[0].split(":")[1];
+            } else {
+              frameName = values[0];
+            }
           }
-        }
 
-        if (event.fromMulti) {
-          let finalObject = {};
-          if (event.objLovData) {
-            for (let val of event.objLovData) {
-              for (let lVal of val) {
+          if (event.fromMulti) {
+            let finalObject = {};
+            if (event.objLovData) {
+              for (let val of event.objLovData) {
+                for (let lVal of val) {
 
-                if (finalObject[lVal.key]) {
+                  if (finalObject[lVal.key]) {
 
-                  let k;
-                  if (values[1] && values[1].indexOf(".") > -1) {
-                    k = values[1].split(".")[1];
-                  }
+                    let k;
+                    if (values[1] && values[1].indexOf(".") > -1) {
+                      k = values[1].split(".")[1];
+                    }
 
-                  if (k && lVal.key && k.toUpperCase() == lVal.key.toUpperCase()) {
+                    if (k && lVal.key && k.toUpperCase() == lVal.key.toUpperCase()) {
 
-                    let flag = false;
-                    if (values[0] && values[0].indexOf(".") > -1) {
-                      if (values[0].split(".")[1].toLowerCase() == event.item_name.toLowerCase()) {
+                      let flag = false;
+                      if (values[0] && values[0].indexOf(".") > -1) {
+                        if (values[0].split(".")[1].toLowerCase() == event.item_name.toLowerCase()) {
+                          flag = true;
+                        }
+                      } else if (values[0].replaceAll(":", "").toLowerCase() == event.item_name.toLowerCase()) {
                         flag = true;
                       }
-                    } else if (values[0].replaceAll(":", "").toLowerCase() == event.item_name.toLowerCase()) {
-                      flag = true;
-                    }
 
 
-                    if (flag) {
-                      finalObject[lVal.key] = finalObject[lVal.key] + "^" + lVal.value;
-                    } else {
-                      finalObject[lVal.key] = finalObject[lVal.key] + "," + lVal.value;
+                      if (flag) {
+                        finalObject[lVal.key] = finalObject[lVal.key] + "^" + lVal.value;
+                      } else {
+                        finalObject[lVal.key] = finalObject[lVal.key] + "," + lVal.value;
+                      }
                     }
+                  } else {
+                    finalObject[lVal.key] = lVal.value;
                   }
-                } else {
-                  finalObject[lVal.key] = lVal.value;
                 }
               }
-            }
-            for (let item in finalObject) {
-              if (values[1] && values[1].indexOf(".") > -1) {
-                values[1] = values[1].split(".")[1];
-              }
-              if (values[1] && item && values[1].toUpperCase() == item.toUpperCase()) {
-                flag = false;
-                if (values[0] && values[0].indexOf(".") > -1) {
-                  if (values[0].split(".")[1].toLowerCase() == event.item_name.toLowerCase()) {
-                    let gItem = this.get_item(values[0], 'current_record');
+              for (let item in finalObject) {
+                if (values[1] && values[1].indexOf(".") > -1) {
+                  values[1] = values[1].split(".")[1];
+                }
+                if (values[1] && item && values[1].toUpperCase() == item.toUpperCase()) {
+                  flag = false;
+                  if (values[0] && values[0].indexOf(".") > -1) {
+                    if (values[0].split(".")[1].toLowerCase() == event.item_name.toLowerCase()) {
+                      let gItem = this.get_item(values[0], 'current_record');
+                      let chips = [];
+                      if (finalObject[item].indexOf("^") > -1) {
+                        chips = finalObject[item].split("^");
+                      } else {
+                        chips[0] = finalObject[item]
+                      }
+
+                      event.displayChips = chips;
+
+                      if (gItem) {
+                        event.value = finalObject[item];
+                        gItem.DcodeOfValues = finalObject[item];
+                        gItem.codeOfValues = finalObject[item];
+                        gItem.isValid = true;
+                      }
+
+                      if (event.validateFlag) {
+                        gItem.oldValue = event.value;
+                        event.oldValue = event.value;
+                        event.validateFlag = false;
+                      }
+                    }
+
+                    this.set_item_config(values[0], 'msgError', '', 'current_record');
+                    let ret = this.set_item_value(event, values[0], 'current_record', finalObject[item]);
+
+                    if (ret == "item not found") {
+                      noItemList = noItemList + values[0] + ", ";
+                    }
+                    // }
+                  } else {
+                    if (values[0].replaceAll(":", "").toLowerCase() == event.item_name.toLowerCase()) {
+                      let gItem = this.get_item(values[0], 'current_record');
+
+                      let chips = [];
+                      if (finalObject[item].indexOf("^") > -1) {
+                        chips = finalObject[item].split("^");
+                      } else {
+                        chips[0] = finalObject[item]
+                      }
+
+                      event.displayChips = chips;
+
+                      if (gItem) {
+                        event.value = finalObject[item];
+                        gItem.DcodeOfValues = finalObject[item];
+                        gItem.codeOfValues = finalObject[item];
+
+                        gItem.isValid = true;
+
+                        if (event.validateFlag) {
+                          gItem.oldValue = event.value;
+                          event.oldValue = event.value;
+                          event.validateFlag = false;
+                        }
+
+                      }
+                    }
+
+                    this.set_item_config(values[0], 'msgError', '', 'current_record');
+                    let ret = this.set_item_value(event, values[0], 'current_record', finalObject[item]);
+                    if (ret == "item not found") {
+                      noItemList = noItemList + values[0] + ", ";
+                    }
+
+                  }
+                  //   this.set_item_value(values[0], event.indexcount ? event.indexcount : event.indexCount, finalObject[item]);
+                  if (finalObject[item]) {
                     let chips = [];
                     if (finalObject[item].indexOf("^") > -1) {
                       chips = finalObject[item].split("^");
                     } else {
                       chips[0] = finalObject[item]
                     }
-
-                    event.displayChips = chips;
-
-                    if (gItem) {
-                      event.value = finalObject[item];
-                      gItem.DcodeOfValues = finalObject[item];
-                      gItem.codeOfValues = finalObject[item];
-                      gItem.isValid = true;
-                    }
-
-                    if (event.validateFlag) {
-                      gItem.oldValue = event.value;
-                      event.oldValue = event.value;
-                      event.validateFlag = false;
-                    }
+                    this.set_item_config(values[0], 'displayChips', chips, 'current_record');
                   }
-
-                  this.set_item_config(values[0], 'msgError', '', 'current_record');
-                  let ret = this.set_item_value(event, values[0], 'current_record', finalObject[item]);
-
-                  if (ret == "item not found") {
-                    noItemList = noItemList + values[0] + ", ";
-                  }
-                  // }
-                } else {
-                  if (values[0].replaceAll(":", "").toLowerCase() == event.item_name.toLowerCase()) {
-                    let gItem = this.get_item(values[0], 'current_record');
-
-                    let chips = [];
-                    if (finalObject[item].indexOf("^") > -1) {
-                      chips = finalObject[item].split("^");
-                    } else {
-                      chips[0] = finalObject[item]
-                    }
-
-                    event.displayChips = chips;
-
-                    if (gItem) {
-                      event.value = finalObject[item];
-                      gItem.DcodeOfValues = finalObject[item];
-                      gItem.codeOfValues = finalObject[item];
-
-                      gItem.isValid = true;
-
-                      if (event.validateFlag) {
-                        gItem.oldValue = event.value;
-                        event.oldValue = event.value;
-                        event.validateFlag = false;
-                      }
-
-                    }
-                  }
-
-                  this.set_item_config(values[0], 'msgError', '', 'current_record');
-                  let ret = this.set_item_value(event, values[0], 'current_record', finalObject[item]);
-                  if (ret == "item not found") {
-                    noItemList = noItemList + values[0] + ", ";
-                  }
-
                 }
-                //   this.set_item_value(values[0], event.indexcount ? event.indexcount : event.indexCount, finalObject[item]);
-                if (finalObject[item]) {
-                  let chips = [];
-                  if (finalObject[item].indexOf("^") > -1) {
-                    chips = finalObject[item].split("^");
-                  } else {
-                    chips[0] = finalObject[item]
-                  }
-                  this.set_item_config(values[0], 'displayChips', chips, 'current_record');
-                }
+              }
+
+
+              if (flag) {
+                noLovField = noLovField + values[1] + ",";
               }
             }
 
 
-            if (flag) {
-              noLovField = noLovField + values[1] + ",";
-            }
-          }
+
+          } else {
+            if (event.objLovData) {
+              for (let lVal of event.objLovData) {
+                if (values[1] && values[1].indexOf(".") > -1) {
+                  values[1] = values[1].split(".")[1];
+                }
+                if (lVal.key && values[1] && (lVal.key.toLowerCase() == values[1].toLowerCase())) {
+                  flag = false;
+                  if (values[0] && values[0].indexOf(".") > -1) {
+                    if (values[0].split(".")[1].toLowerCase() == event.item_name.toLowerCase()) {
+                      let gItem = this.get_item(values[0], 'current_record');
+                      if (gItem) {
+                        gItem.value = lVal.value;
+                        event.value = lVal.value;
+                        gItem.DcodeOfValues = lVal.value;
+                        gItem.codeOfValues = lVal.value;
+
+                        gItem.isValid = true;
+
+                        if (event.validateFlag) {
+                          gItem.oldValue = event.value;
+                          event.oldValue = event.value;
+                          event.validateFlag = false;
+                        }
+
+                        if (gItem.mirrored_items) {
+                          this.set_mirror_values(gItem);
+                        }
+
+                        // this.check_hold(values[0], lVal.value);
 
 
 
-        } else {
-          if (event.objLovData) {
-            for (let lVal of event.objLovData) {
-              if (values[1] && values[1].indexOf(".") > -1) {
-                values[1] = values[1].split(".")[1];
-              }
-              if (lVal.key && values[1] && (lVal.key.toLowerCase() == values[1].toLowerCase())) {
-                flag = false;
-                if (values[0] && values[0].indexOf(".") > -1) {
-                  if (values[0].split(".")[1].toLowerCase() == event.item_name.toLowerCase()) {
-                    let gItem = this.get_item(values[0], 'current_record');
-                    if (gItem) {
-                      gItem.value = lVal.value;
-                      event.value = lVal.value;
-                      gItem.DcodeOfValues = lVal.value;
-                      gItem.codeOfValues = lVal.value;
-
-                      gItem.isValid = true;
-
-                      if (event.validateFlag) {
-                        gItem.oldValue = event.value;
-                        event.oldValue = event.value;
-                        event.validateFlag = false;
                       }
 
-                      if (gItem.mirrored_items) {
-                        this.set_mirror_values(gItem);
-                      }
 
-                      // this.check_hold(values[0], lVal.value);
-
-
-
-                    }
-
-
-                  } else {
-
-                    this.set_item_config(values[0], 'msgError', '', 'current_record');
-                    let ret = this.set_item_value(event, values[0], 'current_record', lVal.value);
-
-                    if (ret == "item not found") {
-                      noItemList = noItemList + values[0] + ", ";
                     } else {
-                      // this.check_hold(values[0], lVal.value);
+
+                      this.set_item_config(values[0], 'msgError', '', 'current_record');
+                      let ret = this.set_item_value(event, values[0], 'current_record', lVal.value);
+
+                      if (ret == "item not found") {
+                        noItemList = noItemList + values[0] + ", ";
+                      } else {
+                        // this.check_hold(values[0], lVal.value);
 
 
-                    }
-                  }
-                } else {
-                  if (values[0] && values[0].replaceAll(":", "").toLowerCase() == event.item_name.toLowerCase()) {
-                    let gItem = this.get_item(values[0], 'current_record');
-                    if (gItem) {
-                      gItem.value = lVal.value;
-                      event.value = lVal.value;
-                      gItem.DcodeOfValues = lVal.value;
-                      gItem.codeOfValues = lVal.value;
-
-                      gItem.isValid = true;
-
-                      if (event.validateFlag) {
-                        gItem.oldValue = event.value;
-                        event.oldValue = event.value;
-                        event.validateFlag = false;
                       }
-
-                      if (gItem.mirrored_items) {
-                        this.set_mirror_values(gItem);
-                      }
-                      // this.check_hold(values[0], lVal.value);
-
-
                     }
                   } else {
+                    if (values[0] && values[0].replaceAll(":", "").toLowerCase() == event.item_name.toLowerCase()) {
+                      let gItem = this.get_item(values[0], 'current_record');
+                      if (gItem) {
+                        gItem.value = lVal.value;
+                        event.value = lVal.value;
+                        gItem.DcodeOfValues = lVal.value;
+                        gItem.codeOfValues = lVal.value;
 
-                    this.set_item_config(values[0], 'msgError', '', 'current_record');
-                    let ret = this.set_item_value(event, values[0], 'current_record', lVal.value);
+                        gItem.isValid = true;
 
-                    if (ret == "item not found") {
-                      noItemList = noItemList + values[0] + ", ";
+                        if (event.validateFlag) {
+                          gItem.oldValue = event.value;
+                          event.oldValue = event.value;
+                          event.validateFlag = false;
+                        }
+
+                        if (gItem.mirrored_items) {
+                          this.set_mirror_values(gItem);
+                        }
+                        // this.check_hold(values[0], lVal.value);
+
+
+                      }
                     } else {
-                      // this.check_hold(values[0], lVal.value);
+
+                      this.set_item_config(values[0], 'msgError', '', 'current_record');
+                      let ret = this.set_item_value(event, values[0], 'current_record', lVal.value);
+
+                      if (ret == "item not found") {
+                        noItemList = noItemList + values[0] + ", ";
+                      } else {
+                        // this.check_hold(values[0], lVal.value);
 
 
+                      }
                     }
                   }
                 }
               }
-            }
-            if (flag) {
-              noLovField = noLovField + values[1] + ",";
+              if (flag) {
+                noLovField = noLovField + values[1] + ",";
+              }
             }
           }
         }
       }
     }
 
-    // if (checkDimFlag) {
-    this.check_dim_hold(event);
-    // }
+
 
     if (noLovField) {
       let str = "Following lov coloumns not found :- " + noLovField;
@@ -8218,18 +8510,47 @@ export class LhsLibService {
     }
   }
 
-  check_hold(name, value, fullName) {
+  check_hold(event, name, fullName) {
 
-    let gItem = this.get_item(fullName, 'current_record');
-    let isHold = this.get_hold_value(name, value);
-    if (isHold) {
-      let str = `This master value has been put on hold by ${isHold.HOLDBY} since ${isHold.FROM_DATE} ${isHold.HOLD_REMARK ? 'for reason "' + isHold.HOLD_REMARK + '".' : '.'}`
-      gItem.isValid = false;
-      gItem.forcedInvalid = true;
+    // let gItem = this.get_item(fullName, 'current_record');
+    // let isHold = this.get_hold_value(name, value);
+    // if (isHold) {
+    //   let str = `This master value has been put on hold by ${isHold.HOLDBY} since ${isHold.FROM_DATE} ${isHold.HOLD_REMARK ? 'for reason "' + isHold.HOLD_REMARK + '".' : '.'}`
+    //   // gItem.isValid = false;
+    //   // gItem.forcedInvalid = true;
+    //   gItem.value = "";
+    //   // gItem.msgError = str
+    //   this.msgbox(gItem, str, "raise");
+    // }
 
-      gItem.msgError = str
-      this.msgbox(gItem, str, "raise");
+    let oName = event.apps_page_frame_seqid + "." + event.item_name;
+    if (event.objLovData) {
+      for (let lVal of event.objLovData) {
+        if (fullName && fullName.indexOf(".") > -1) {
+          fullName = fullName.split(".")[1];
+        }
+        if (lVal.key && fullName && (lVal.key.toLowerCase() == fullName.toLowerCase())) {
+
+          let isHold = this.get_hold_value(fullName, lVal.value);
+          if (isHold) {
+            let str = `This master value has been put on hold by ${isHold.HOLDBY} since ${isHold.FROM_DATE} ${isHold.HOLD_REMARK ? 'for reason "' + isHold.HOLD_REMARK + '".' : '.'}`
+
+            let gItem = this.get_item(oName, 'current_record');
+            if (gItem) {
+              gItem.value = "";
+              gItem.codeOfValues = "";
+              gItem.DcodeOfValues = "";
+              // gItem.oldValue = "";
+
+              this.msgbox(event, str, "raise");
+              break;
+            }
+          }
+        }
+      }
     }
+
+
   }
 
   check_dim_hold(event) {
@@ -8250,8 +8571,8 @@ export class LhsLibService {
           let dimArr = dim_distinct_str.split(";");
 
           if (dimArr.find(x => x.toLowerCase() == alternateName.toLowerCase())) {
-            let value = this.get_item_value(fullName, event.indexcount);
-            this.check_hold(alternateName, value, fullName);
+            // let value = this.get_item_value(fullName, event.indexcount);
+            this.check_hold(event, alternateName, fullName);
           }
         }
       }
@@ -8575,14 +8896,14 @@ export class LhsLibService {
         for (let itemGroup of tableRows[rowIndex]) {
           if (itemGroup.Level5 && itemGroup.Level5.length > 0) {
             for (let item of itemGroup.Level5) {
-              this.set_config(name, item, paraName, paraValue, frame.apps_page_frame_seqid,frame.apps_page_no)
+              this.set_config(name, item, paraName, paraValue, frame.apps_page_frame_seqid, frame.apps_page_no)
               //For pipe detect
               // itemGroup.Level5 = [...itemGroup.Level5];
             }
           } else {
             if (itemGroup && itemGroup.length > 0) {
               for (let item of itemGroup) {
-                this.set_config(name, item, paraName, paraValue, frame.apps_page_frame_seqid,frame.apps_page_no)
+                this.set_config(name, item, paraName, paraValue, frame.apps_page_frame_seqid, frame.apps_page_no)
                 //For pipe detect
                 // itemGroup = [...itemGroup];
 
@@ -8598,7 +8919,7 @@ export class LhsLibService {
       for (let itemGroup of frameLevel4) {
         if (itemGroup.Level5 && itemGroup.Level5.length > 0) {
           for (let item of itemGroup.Level5) {
-            this.set_config(name, item, paraName, paraValue, frame.apps_page_frame_seqid,frame.apps_page_no)
+            this.set_config(name, item, paraName, paraValue, frame.apps_page_frame_seqid, frame.apps_page_no)
             //For pipe detect
             // itemGroup.Level5 = [...itemGroup.Level5];
 
@@ -8607,7 +8928,7 @@ export class LhsLibService {
         } else {
           if (itemGroup && itemGroup.length > 0) {
             for (let item of itemGroup) {
-              this.set_config(name, item, paraName, paraValue, frame.apps_page_frame_seqid,frame.apps_page_no)
+              this.set_config(name, item, paraName, paraValue, frame.apps_page_frame_seqid, frame.apps_page_no)
               //For pipe detect
               // itemGroup = [...itemGroup];
             }
@@ -8622,14 +8943,14 @@ export class LhsLibService {
           for (let itemGroup of tableData) {
             if (itemGroup.Level5 && itemGroup.Level5.length > 0) {
               for (let item of itemGroup.Level5) {
-                this.set_config(name, item, paraName, paraValue, frame.apps_page_frame_seqid,frame.apps_page_no)
+                this.set_config(name, item, paraName, paraValue, frame.apps_page_frame_seqid, frame.apps_page_no)
 
 
 
                 if (item.containerRowss && item.containerRowss.length > 0) {
                   for (let cGrp of item.containerRowss) {
                     for (let cItem of cGrp.Level5) {
-                      this.set_config(name, cItem, paraName, paraValue, frame.apps_page_frame_seqid,frame.apps_page_no)
+                      this.set_config(name, cItem, paraName, paraValue, frame.apps_page_frame_seqid, frame.apps_page_no)
 
                     }
                   }
@@ -8640,7 +8961,7 @@ export class LhsLibService {
             } else {
               if (itemGroup && itemGroup.length > 0) {
                 for (let item of itemGroup) {
-                  this.set_config(name, item, paraName, paraValue, frame.apps_page_frame_seqid,frame.apps_page_no)
+                  this.set_config(name, item, paraName, paraValue, frame.apps_page_frame_seqid, frame.apps_page_no)
                   //For pipe detect
                   // itemGroup= [...itemGroup];
                 }
@@ -8657,7 +8978,7 @@ export class LhsLibService {
             if (itemGroup.Level5 && itemGroup.Level5.length > 0) {
               for (let item of itemGroup.Level5) {
                 if ((frame && itemName.toUpperCase() == "ALL") || (itemName ? ((itemName == item.apps_item_seqid) || (item.item_name && itemName && (itemName.toLowerCase() == item.item_name.toLowerCase()))) : true)) {
-                  this.set_config(name, item, paraName, paraValue, frame.apps_page_frame_seqid,frame.apps_page_no);
+                  this.set_config(name, item, paraName, paraValue, frame.apps_page_frame_seqid, frame.apps_page_no);
                   this.isSetDimension(item, paraName, frame.apps_page_frame_seqid);
                   //For pipe detect
                   // itemGroup.Level5 = [...itemGroup.Level5];
@@ -8668,7 +8989,7 @@ export class LhsLibService {
               if (itemGroup && itemGroup.length > 0) {
                 for (let item of itemGroup) {
                   if ((frame && itemName.toUpperCase() == "ALL") || (itemName ? ((itemName == item.apps_item_seqid) || (item.item_name && itemName && (itemName.toLowerCase() == item.item_name.toLowerCase()))) : true)) {
-                    this.set_config(name, item, paraName, paraValue, frame.apps_page_frame_seqid,frame.apps_page_no);
+                    this.set_config(name, item, paraName, paraValue, frame.apps_page_frame_seqid, frame.apps_page_no);
                     this.isSetDimension(item, paraName, frame.apps_page_frame_seqid)
                     //For pipe detect
                     // itemGroup= [...itemGroup];
@@ -9649,11 +9970,11 @@ export class LhsLibService {
             //     itemName
             //   };
             // }
-            if (item.aliases && ((item.item_visible_flag == 'T' && item.item_enable_flag == 'T')|| (item.aliases.includes('^') && item.item_enable_flag == 'T')) && item.item_type != 'RIGHT_CLICK') {
+            if (item.aliases && ((item.item_visible_flag == 'T' && item.item_enable_flag == 'T') || (item.aliases.includes('^') && item.item_enable_flag == 'T')) && item.item_type != 'RIGHT_CLICK') {
               let isItemActive = true;
-              if((item.aliases.includes('^') && item.item_enable_flag == 'T') || (item.item_visible_flag == 'T' && item.item_enable_flag == 'T)')){
+              if ((item.aliases.includes('^') && item.item_enable_flag == 'T') || (item.item_visible_flag == 'T' && item.item_enable_flag == 'T)')) {
                 isItemActive = true;
-              }else{
+              } else {
                 isItemActive = false;
               }
               itmAlias = {
@@ -9699,7 +10020,7 @@ export class LhsLibService {
 
 
             if (itmAlias) {
-              let aliaskey=item.aliases.includes('^')?item.aliases.split('^')[0]:item.aliases;
+              let aliaskey = item.aliases.includes('^') ? item.aliases.split('^')[0] : item.aliases;
               let key = 'ALT_' + aliaskey.toUpperCase();
               // if (indexes.byAliases[key] && indexes.byAliases[key].page_no == frame.apps_page_no) {
               //   indexes.byAliases[key].value.push(itmAlias)
@@ -9750,9 +10071,9 @@ export class LhsLibService {
 
         if (frame) {
           this.processDataServ.calculateTableRows(frame);
-           if(frame.tabAtive){
+          if (frame.tabAtive) {
             this.toggleTable(frame)
-           }
+          }
         }
       }
       this.calculateFrames = {}
@@ -10084,12 +10405,12 @@ export class LhsLibService {
     }
   }
 
- set_aliese_altkey(item, frameId, page_no) {
+  set_aliese_altkey(item, frameId, page_no) {
     if (item.aliases && item.item_type != 'RIGHT_CLICK') {
       let isItemActive = true;
-      if((item.aliases.includes('^') && item.item_enable_flag == 'T') || (item.item_visible_flag == 'T' && item.item_enable_flag == 'T)')){
+      if ((item.aliases.includes('^') && item.item_enable_flag == 'T') || (item.item_visible_flag == 'T' && item.item_enable_flag == 'T)')) {
         isItemActive = true;
-      }else{
+      } else {
         isItemActive = false;
       }
       let itmAlias = {
@@ -10097,10 +10418,10 @@ export class LhsLibService {
         itemName: item.item_name,
         isItemActive
       };
-      let aliaskey=item.aliases.includes('^')?item.aliases.split('^')[0]:item.aliases;
+      let aliaskey = item.aliases.includes('^') ? item.aliases.split('^')[0] : item.aliases;
       let key = 'ALT_' + aliaskey.toUpperCase();
       let getkey = this.object_mast._object_indexes.byAliases[key];
-      if((item.item_visible_flag == 'T' && item.item_enable_flag == 'T')||(item.aliases.includes('^') && item.item_enable_flag == 'T')) {
+      if ((item.item_visible_flag == 'T' && item.item_enable_flag == 'T') || (item.aliases.includes('^') && item.item_enable_flag == 'T')) {
         if (getkey) {
           let keyvalue = getkey.find(list => list.page_no == page_no);
           if (keyvalue && keyvalue.value) {
@@ -10129,7 +10450,7 @@ export class LhsLibService {
       } else {
         if (getkey) {
           let keyvalue = getkey.find(list => list.page_no == page_no);
-          if(keyvalue && keyvalue.value){
+          if (keyvalue && keyvalue.value) {
             keyvalue.value = keyvalue.value.filter(value => !(value.itemName == item.item_name && value.frameSeqid == frameId))
           }
         }
@@ -10138,35 +10459,35 @@ export class LhsLibService {
     }
     return;
   }
-  
-  toggleTable(frame,isHeader?) {
-     let x=frame.tabAtive.x;
-    let index=frame.tabAtive.index;
-    let itm=frame.tabAtive.itm;
-    if (itm.item_sub_type == 'TAB_OPEN') { } else {
-    
-    /*  let tHWidth: any = document.getElementsByClassName('thWidth');
-      // console.log(tHWidth);
-      if (tHWidth && tHWidth.length > 0) {
-        let width = tHWidth[0].clientWidth;
-        if (this.thFlag) {
-          for (let t of tHWidth) {
-            if (width < t.clientWidth) {
-              width = t.clientWidth;
 
-              this.thWidth = {
-                'min-width': width + 2 + 'px',
-                'max-width': width + 2 + 'px',
-                'width': width + 2 + 'px'
+  toggleTable(frame, isHeader?) {
+    let x = frame.tabAtive.x;
+    let index = frame.tabAtive.index;
+    let itm = frame.tabAtive.itm;
+    if (itm.item_sub_type == 'TAB_OPEN') { } else {
+
+      /*  let tHWidth: any = document.getElementsByClassName('thWidth');
+        // console.log(tHWidth);
+        if (tHWidth && tHWidth.length > 0) {
+          let width = tHWidth[0].clientWidth;
+          if (this.thFlag) {
+            for (let t of tHWidth) {
+              if (width < t.clientWidth) {
+                width = t.clientWidth;
+  
+                this.thWidth = {
+                  'min-width': width + 2 + 'px',
+                  'max-width': width + 2 + 'px',
+                  'width': width + 2 + 'px'
+                }
               }
             }
+            this.thFlag = false;
           }
           this.thFlag = false;
-        }
-        this.thFlag = false;
-      }*/
-      if(isHeader){
-        
+        }*/
+      if (isHeader) {
+
         for (let rows of frame.canvasRows) {
           for (let i = 0; i < rows[x].Level5.length; i++) {
             if (i == index) {
@@ -10184,7 +10505,7 @@ export class LhsLibService {
             frame.headers[x].Level5[i].sepFrame = 'HIDE';
           }
         }
-  
+
       }
 
       if (frame.summary_rows && frame.summary_rows.length > 0) {
