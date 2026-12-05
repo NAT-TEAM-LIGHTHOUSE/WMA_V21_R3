@@ -18,6 +18,7 @@ export class ParameterframeComponent implements OnInit {
   wscp:any
   wsdpcl:any
   page_no:any
+  frame:any
   constructor(private globalObjects:GlobalObjectsService) {
     if(this.globalObjects.frameFlag){
       return applyLoggingDecorator(this,"parameterFrame")
@@ -26,7 +27,13 @@ export class ParameterframeComponent implements OnInit {
 
   ngOnInit() {
    console.log(this.object_mast);
-
+     for(let pageFrame of this.object_mast.Level2){
+      for(let frame of pageFrame.Level3){
+        if(frame?.apps_page_frame_seqid?.includes('-PARA')){
+          this.frame=frame;
+        }
+      }
+    }
   }
 
 }

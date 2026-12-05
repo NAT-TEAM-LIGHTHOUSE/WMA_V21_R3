@@ -4757,7 +4757,7 @@ export class LhsLibService {
       if (!flag) {
         dataArr.push(col);
       }
-      dataArr.push(col);
+      // dataArr.push(col);
     }
 
     return dataArr;
@@ -6090,18 +6090,26 @@ export class LhsLibService {
   seprateData(frame, tableRows) {
     let tabRows: any = [];
     let sepKey = [];
+    let colorsList=['#fde2d4','#daf1fd','#fdfdda','#e5e5fd','#ffe8e2','#ece3fd','#dbfdef','#fff9e5','#ecfdec','#fde9fd']
+    let count=0;
     let frameLvel4 = frame.apexFrameLevel4 ? frame.apexFrameLevel4 : frame.Level4
     for (let itemGroup of frameLvel4) {
       if (itemGroup.Level5 && itemGroup.Level5.length > 0 && itemGroup.Level5[0].item_type == 'FRAME_SEPARATOR') {
         if (frame.apps_frame_type == 'TABLE' || frame.apps_frame_type == 'ENTRY_TABLE' || frame.temp_frame_type == 'TABLE' || frame.temp_frame_type == 'ENTRY_TABLE') {
           if (itemGroup.Level5[0].item_visible_flag == 'T') {
+            itemGroup.Level5[0].colorCode=colorsList[count]
             sepKey.push(itemGroup);
             frame.showTd = "SHOW";
+            count++;
+            if(colorsList.length==count){
+              count=0;
+            }
           }
         } else {
           sepKey.push(itemGroup);
           frame.showTd = "SHOW";
         }
+        
 
       }
     }
@@ -6145,7 +6153,9 @@ export class LhsLibService {
                 if (itemGroup.Level5[0] && itemGroup.Level5[0].item_seqno && itemGroup.Level5[0].item_seqno.indexOf(".") > -1) {
                   if (itemGroup.Level5[0].item_seqno.split(".")[0] == kGrp.item_seqno) {
                     for (let item of itemGroup.Level5) {
-
+                      if(kGrp.colorCode){
+                        item.colorCode=kGrp.colorCode;
+                      }
                       if (kGrp.item_sub_type == 'TAB_VERTICAL' || kGrp.item_sub_type == 'TAB_HORIZONTAL' || kGrp.item_sub_type == 'COLLAPSE') {
                         item.isSeprated = {
                           sepratorId: kGrp.apps_item_seqid,

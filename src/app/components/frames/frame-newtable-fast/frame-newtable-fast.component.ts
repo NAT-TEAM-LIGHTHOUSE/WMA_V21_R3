@@ -29,11 +29,12 @@ import { FormatMaskPipe } from 'src/app/pipes/format-mask-pipe';
 import { TableColumnToolComponent } from '../../frameModule/table-column-tool/table-column-tool.component';
 import { FocusDirective } from 'src/app/directives/focus-directive';
 import { CdEngineService } from 'src/app/services/cd-engine-service.service';
+import { MergeLevel5Pipe } from 'src/app/pipes/merge-level5-pipe';
 // import { FormatMaskPipe } from 'src/app/pipes/format-mask.pipe';
 
 @Component({
   standalone: true,
-  imports: [STANDALONE_IMPORTS, ItemsComponent, TableToolsComponent, ParaTextComponent, PaginationComponent, FrameAiDataComponent, FormatMaskPipe, TableColumnToolComponent, FocusDirective],
+  imports: [STANDALONE_IMPORTS, MergeLevel5Pipe,ItemsComponent, TableToolsComponent, ParaTextComponent, PaginationComponent, FrameAiDataComponent, FormatMaskPipe, TableColumnToolComponent, FocusDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-frame-newtable-fast',
   templateUrl: './frame-newtable-fast.component.html',

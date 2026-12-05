@@ -58,7 +58,8 @@
                           class="action-icon" name="search-outline"></ion-icon></ion-button>
                       <ng-container *ngIf="frame.tableRows && frame.tableRows[frame.active_row]">
                         <ng-container *ngFor="let itemGroup of frame.tableRows[frame.active_row]">
-                          <ng-container *ngFor="let item of itemGroup.Level5">
+                          <ng-container *ngFor="let items of itemGroup.Level5">
+                            @let item = items | mergeLevel5: (frame.apexFrameLevel4?.length ? frame.apexFrameLevel4 : frame.Level4);
                             <ng-container
                               *ngIf="item.item_type == 'FRAME_BUTTON_ICON' && item.item_visible_flag == 'T'">
                               <app-items [item]="item" [wscp]="wscp_send_input" [frame_type]="frame.apps_frame_type"
@@ -369,7 +370,8 @@
                       <!-- NORMAL -->
                       <ng-container *ngIf="!isFrameSeparator(itemGroup)">
 
-                        <ng-container *ngFor="let cell of itemGroup.Level5">
+                        <ng-container *ngFor="let cells of itemGroup.Level5">
+                          @let cell = cells | mergeLevel5: (frame.apexFrameLevel4?.length ? frame.apexFrameLevel4 : frame.Level4);
                           <ng-container *ngIf="isCellVisible(cell)">
 
                             <td (click)="itemClicked(cell, tableData, rowindex)" [ngStyle]="cellStyle(cell)"
@@ -400,8 +402,8 @@
                         <ng-container *ngFor="let sep of itemGroup.Level5">
                           <ng-container *ngIf="sep.sepFrame === 'SHOW'">
                             <ng-container *ngFor="let inner of sep.containerRowss">
-                              <ng-container *ngFor="let cell of inner.Level5">
-
+                              <ng-container *ngFor="let cells of inner.Level5">
+                                @let cell = cells | mergeLevel5: (frame.apexFrameLevel4?.length ? frame.apexFrameLevel4 : frame.Level4);
                                 <ng-container *ngIf="isCellVisible(cell)">
 
                                   <td (click)="itemClicked(cell, tableData, rowindex)" [ngStyle]="cellStyle(cell)"

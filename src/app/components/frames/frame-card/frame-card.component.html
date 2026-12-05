@@ -18,11 +18,11 @@
           [frame]='frame'></app-frame-canvas-filter>
       </div>
       <div class="card-frame-head">
-        <ion-row *ngIf="frame.apps_page_frame_name && !frame.showCollapse">
+        <ion-row *ngIf="!frame.showCollapse">
           <ion-col [size]="searchFlag ? 12 : 12" style="padding-bottom: 0;" [hidden]="frame.cardFlag">
             <div class="frame_card_head">
               <h1 class="frame-name position-relative">
-                <div>{{frame.apps_page_frame_name}}
+                <div *ngIf="frame.apps_page_frame_name">{{frame.apps_page_frame_name}}
                   <span style="margin-left: 10px;"
                     *ngIf="globalObjects.toggleDevloperMode()">[{{frame.apps_page_frame_seqid}}][{{frame.frame_alias}}]
                     <ion-icon class="code-btn" color="primary" name="information-circle-outline"
@@ -493,11 +493,11 @@
           [frame]='frame'></app-frame-canvas-filter>
       </div>
       <div class="card-frame-head">
-        <ion-row *ngIf="frame.apps_page_frame_name && !frame.showCollapse">
+        <ion-row *ngIf="!frame.showCollapse">
           <ion-col [size]="searchFlag ? 12 : 12" style="padding-bottom: 0;" [hidden]="frame.cardFlag">
             <div class="frame_card_head">
               <h1 class="frame-name position-relative">
-                <div>{{frame.apps_page_frame_name}}
+                <div *ngIf="frame.apps_page_frame_name">{{frame.apps_page_frame_name}}
                   <span style="margin-left: 10px;"
                     *ngIf="globalObjects.toggleDevloperMode()">[{{frame.apps_page_frame_seqid}}][{{frame.frame_alias}}]
                     <ion-icon class="code-btn" color="primary" name="information-circle-outline"
@@ -960,11 +960,11 @@
           [frame]='frame'></app-frame-canvas-filter>
       </div>
       <div class="card-frame-head">
-        <ion-row *ngIf="frame.apps_page_frame_name && !frame.showCollapse">
+        <ion-row *ngIf="!frame.showCollapse">
           <ion-col [size]="searchFlag ? 6 : 12" style="padding-bottom: 0;" [hidden]="frame.cardFlag">
             <div class="frame_card_head">
               <h1 class="frame-name position-relative">
-                <div>{{frame.apps_page_frame_name}}
+                <div *ngIf="frame.apps_page_frame_name">{{frame.apps_page_frame_name}}
                   <span style="margin-left: 10px;"
                     *ngIf="globalObjects.toggleDevloperMode()">[{{frame.apps_page_frame_seqid}}][{{frame.frame_alias}}]
                     <ion-icon class="code-btn" color="primary" name="information-circle-outline"
@@ -1370,11 +1370,11 @@
           [frame]='frame'></app-frame-canvas-filter>
       </div>
       <div class="card-frame-head">
-        <ion-row *ngIf="frame.apps_page_frame_name && !frame.showCollapse">
+        <ion-row *ngIf="!frame.showCollapse">
           <ion-col [size]="searchFlag ? 12 : 12" style="padding-bottom: 0;" [hidden]="frame.cardFlag">
             <div class="frame_card_head">
               <h1 class="frame-name position-relative">
-                <div>{{frame.apps_page_frame_name}}
+                <div *ngIf="frame.apps_page_frame_name">{{frame.apps_page_frame_name}}
                   <span style="margin-left: 10px;"
                     *ngIf="globalObjects.toggleDevloperMode()">[{{frame.apps_page_frame_seqid}}][{{frame.frame_alias}}]
                     <ion-icon class="code-btn" color="primary" name="information-circle-outline"
@@ -1809,11 +1809,11 @@
     <div class="non-collapse-table-wrapper" id="uploadimage_card">
 
       <div class="card-frame-head">
-        <ion-row *ngIf="frame.apps_page_frame_name && !frame.showCollapse">
+        <ion-row *ngIf="!frame.showCollapse">
           <ion-col [size]="searchFlag ? 12 : 12" style="padding-bottom: 0;" [hidden]="frame.cardFlag">
             <div class="frame_card_head">
               <h1 class="frame-name position-relative">
-                <div>{{frame.apps_page_frame_name}}
+                <div *ngIf="frame.apps_page_frame_name">{{frame.apps_page_frame_name}}
                   <span style="margin-left: 10px;"
                     *ngIf="globalObjects.toggleDevloperMode()">[{{frame.apps_page_frame_seqid}}][{{frame.frame_alias}}]
                     <ion-icon class="code-btn" color="primary" name="information-circle-outline"

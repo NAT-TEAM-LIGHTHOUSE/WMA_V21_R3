@@ -32,6 +32,7 @@ import { TableColumnToolComponent } from '../../frameModule/table-column-tool/ta
 import { TableGroupFilterComponent } from '../../frameModule/table-group-filter/table-group-filter.component';
 import { CdEngineService } from 'src/app/services/cd-engine-service.service';
 import { MergeLevel5Pipe } from 'src/app/pipes/merge-level5-pipe';
+// import { TableMultiTabComponent } from '../../frameModule/table-multi-tab/table-multi-tab.component';
 
 
 @Component({
@@ -3586,6 +3587,11 @@ export class FrameNewTableComponent implements OnInit, AfterViewInit, DoCheck {
         index: index,
         itm: itm
       }
+      this.frame.tabAtive = {
+        x: x,
+        index: index,
+        itm: itm
+      }
       let tHWidth: any = document.getElementsByClassName('thWidth');
       if (tHWidth && tHWidth.length > 0) {
         let width = tHWidth[0].clientWidth;
@@ -5246,6 +5252,11 @@ export class FrameNewTableComponent implements OnInit, AfterViewInit, DoCheck {
         index: index,
         itm: itm
       }
+      this.frame.tabAtive = {
+        x: x,
+        index: index,
+        itm: itm
+      }
       let tHWidth: any = document.getElementsByClassName('thWidth');
       // console.log(tHWidth);
       if (tHWidth && tHWidth.length > 0) {
@@ -5330,6 +5341,11 @@ export class FrameNewTableComponent implements OnInit, AfterViewInit, DoCheck {
   getMaskedValue(value) {
     if (!value) return '';
     return '*'.repeat(value.length);
+  }
+  isTableTAble=false
+  tabTablecall(){
+    this.isTableTAble=!this.isTableTAble
+    
   }
 }
 
