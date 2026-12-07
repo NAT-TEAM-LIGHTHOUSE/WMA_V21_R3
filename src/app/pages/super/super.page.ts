@@ -1190,7 +1190,7 @@ export class SuperPage implements OnInit, OnDestroy {
       reqData.wscp.g_theme_name = (this.globalobjects.appLayout == 'mordern-leagacy' || this.globalobjects.appLayout == 'mordern-leagacy75') ? 'MODERN' : 'LEGACY';
 
       return new Promise((resolve, reject) => {
-        this.dataService.postData("S2U", reqData).then((res: any) => {
+        this.dataService.postData("S2U", reqData).then(async(res: any) => {
           let data: any = res;
           if (data.responseStatus && data.responseStatus.includes("success")) {
             this.object_arr = data.responseData;
@@ -1227,6 +1227,9 @@ export class SuperPage implements OnInit, OnDestroy {
                 //   this.afterGetObjectConfig(objMast, reqData, 'P');
                 // }
 
+                if (objMast.after_get_object_config == "Y") {
+                  await this.getLib(reqData);
+                }
 
                 let offlineObjectCode: any;
                 this.wscp.apps_working_mode = objMast.apps_working_mode;
@@ -1371,7 +1374,7 @@ export class SuperPage implements OnInit, OnDestroy {
     }
   }
 
-  afterGetObjectConfig(objMast, reqData, flag?) {
+  async afterGetObjectConfig(objMast, reqData, flag?) {
     try {
 
       if (this.globalobjects.logFlag) {
@@ -1411,6 +1414,8 @@ export class SuperPage implements OnInit, OnDestroy {
 
       // objMast.distinctItemsArr = [];
       objMast.global_parameter_map = new Map<string, any>();
+
+
 
       for (let object of objMast.Level2) {
         for (let frame of object.Level3) {
@@ -1706,9 +1711,7 @@ export class SuperPage implements OnInit, OnDestroy {
 
       this.lhs_lib.object_mast._object_indexes = this.lhs_lib.buildItemIndexes(this.lhs_lib.object_mast);
 
-      if (this.object_mast.after_get_object_config == "Y") {
-        this.getLib(reqData, flag);
-      }
+
 
 
       // this.afterDestroy();
@@ -1847,15 +1850,15 @@ export class SuperPage implements OnInit, OnDestroy {
   }
 
 
-  getLib(reqData, flag?) {
+  async getLib(reqData, flag?) {
     reqData.wscp.service_type = "after_get_object_config";
     reqData.wscp.apps_working_mode = flag;
     reqData.wsdp = [];
     reqData.wsdpcl = [];
-    reqData.wscp.object_code = this.object_mast.object_code;
+    // reqData.wscp.object_code = this.object_mast.object_code;
 
-    reqData.wscp = this.generate_wscp({}, reqData.wscp);
-    this.dataService.postData("S2U", reqData).then((res: any) => {
+    // reqData.wscp = this.generate_wscp({}, reqData.wscp);
+    return this.dataService.postData("S2U", reqData).then(async (res: any) => {
       let data = res;
       // this.ngZone.run(() => {
       //   this.cdr.detectChanges();
@@ -1863,13 +1866,15 @@ export class SuperPage implements OnInit, OnDestroy {
       if (data.responseStatus && data.responseStatus.includes("success")) {
         let objData = this.globalobjects.setPageInfo(data.responseData);
         if (objData.Level1 && objData.Level1.length > 0 && objData.Level1[0]['status'] == 'J') {
-          this.generatAllFrameJson(objData.Level1, reqData.wscp);
+          await this.generatAllFrameJson(objData.Level1, reqData.wscp);
           let data = objData.Level1;
           let isRep = data.find(x => x.para_type == 'RE');
           if (isRep) {
-            this.getLib(reqData, flag);
+            await this.getLib(reqData, flag);
           }
         }
+
+        return;
       } else {
         alert(data.responseMsg);
       }
@@ -2594,11 +2599,11 @@ export class SuperPage implements OnInit, OnDestroy {
         if (frame.search) {
           delete frame['search']
         }
-        
+
       }
-      if(frame.tabAtive){
-          delete frame['tabAtive']
-        }
+      if (frame.tabAtive) {
+        delete frame['tabAtive']
+      }
       if (frame.apps_frame_type != 'TABLE') {
         frame.headers = [];
       }
@@ -13969,7 +13974,7 @@ export class SuperPage implements OnInit, OnDestroy {
       reqData.wscp.object_code = objMast.object_code;
     }
 
-    await this.dataService.postData("S2U", reqData).then((res: any) => {
+    await this.dataService.postData("S2U", reqData).then(async (res: any) => {
       let data: any = res;
       // this.ngZone.run(() => {
       //   this.cdr.detectChanges();
@@ -13986,20 +13991,22 @@ export class SuperPage implements OnInit, OnDestroy {
 
 
         if (objData.Level1 && objData.Level1.length > 0 && objData.Level1[0]['status'] == 'J') {
-          this.generatAllFrameJson(objData.Level1, reqData.wscp);
+          await this.generatAllFrameJson(objData.Level1, reqData.wscp);
           let data = objData.Level1;
           let isRep = data.find(x => x.para_type == 'RE');
           if (isRep) {
-            this.afterParaFunc(reqData, flag);
+            await this.afterParaFunc(reqData, flag);
           }
 
         }
 
         if (data.responseHead && data.responseHead.length > 0) {
-          this.generatAllFrameJson(data.responseHead, event, true);
+          await this.generatAllFrameJson(data.responseHead, event, true);
         }
 
       }
+
+      return;
       // this.ngZone.run(() => {
       //   this.cdr.detectChanges();
       // })
