@@ -2160,6 +2160,9 @@ export class LhsLibService {
 
 
                 }
+                 if(paraName && paraName.toLowerCase() == "item_visible_flag" && frame.showTd && frame.showTd == "SHOW"){
+                  this.processDataServ.afterTableRows(frame,frame.from_record,frame.to_record);
+                }
 
                 if (frame.summary_flag) {
                   // let frameName = this.get_frame_config(frame.apps_page_frame_seqid);
@@ -2368,7 +2371,9 @@ export class LhsLibService {
                   }
 
                 }
-
+                 if(paraName && paraName.toLowerCase() == "item_visible_flag" && frame.showTd && frame.showTd == "SHOW"){
+                  this.processDataServ.afterTableRows(frame,frame.from_record,frame.to_record);
+                }
                 if (frame.summary_flag) {
                   // let frameName = this.get_frame_config(frame.apps_page_frame_seqid);
                   // this.processDataServ.calculateTableRows(frameName);
