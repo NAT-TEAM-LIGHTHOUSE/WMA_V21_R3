@@ -12875,6 +12875,13 @@ export class SuperPage implements OnInit, OnDestroy {
                   // else {
                   //   this.focusNextItem(itName, index);
                   // }
+
+                  // START wRITE BY ARTI FOR FOCUSING ON THE ITEM AFTER LOV VALIDATION
+                  this.globalobjects.focusedItem = {}
+                  this.globalobjects.focusedItem.name = event.apps_page_frame_seqid + "." + event.item_name;
+                  this.globalobjects.focusedItem.index = event.indexcount;
+                  // END wRITE BY ARTI FOR FOCUSING ON THE ITEM AFTER LOV VALIDATION
+
                   this.onChange(event);
 
                   // return;

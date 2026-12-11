@@ -867,22 +867,27 @@ export class FrameTreeTableComponent implements OnInit, OnDestroy {
     }
   getDataForGraph(fileType, shareType) {
 
-    let obj = {
-      frame: this.frame,
-      wscp_send_input: this.wscp_send_input,
-      l_where_str: this.l_where_str,
-      wsdp: this.wsdp,
-      userDetails: this.userDetails,
-      wsdpcl: this.wsdpcl,
-      selectedExportDataType: this.selectedExportDataType,
-      summaryRow: this.summaryRow,
-      pdfheads: this.pdfheads,
-      footerRowFlag: this.footerRowFlag,
-      excelHeading: this.excelHeading,
-      excelheads: this.excelheads,
-      excelCol: this.excelCol
-    }
-    this.commonMethod.getDataForGraph(fileType, shareType, obj,this.frame.app_page_frame_seqid)
+    // let obj = {
+    //   frame: this.frame,
+    //   wscp_send_input: this.wscp_send_input,
+    //   l_where_str: this.l_where_str,
+    //   wsdp: this.wsdp,
+    //   userDetails: this.userDetails,
+    //   wsdpcl: this.wsdpcl,
+    //   selectedExportDataType: this.selectedExportDataType,
+    //   summaryRow: this.summaryRow,
+    //   pdfheads: this.pdfheads,
+    //   footerRowFlag: this.footerRowFlag,
+    //   excelHeading: this.excelHeading,
+    //   excelheads: this.excelheads,
+    //   excelCol: this.excelCol
+    // }
+    // this.commonMethod.getDataForGraph(fileType, shareType, obj,this.frame.app_page_frame_seqid)
+     let toolsExport={
+      selectedExportDataType:this.selectedExportDataType
+    } 
+    
+    this.commonMethod.getDataForGraph(fileType,shareType,toolsExport, this.frame.apps_page_frame_seqid)
     return
   }
 

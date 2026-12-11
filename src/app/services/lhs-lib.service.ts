@@ -2887,7 +2887,13 @@ export class LhsLibService {
             }
           } else {
             if (frameName) {
-              return frame[paraName.toLowerCase()] = paraValue;
+              if(paraName=="apps_frame_type" && (paraValue=="TABLE" || paraValue=="ENTRY_TABLE" || paraValue=="HORIZONTAL_TABLE" || paraValue=="CARD")){
+                frame[paraName.toLowerCase()] = paraValue;
+                this.processDataServ.afterTableRows(frame);
+                return frame.apps_frame_type;
+               }else{
+                return frame[paraName.toLowerCase()] = paraValue;
+               }
             }
           }
 
