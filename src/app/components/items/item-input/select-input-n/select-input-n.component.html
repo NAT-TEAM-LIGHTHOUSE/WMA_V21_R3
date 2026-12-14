@@ -168,8 +168,8 @@
        <ion-row>
          <ion-col [size]="">
            <div class="selct-input-div" >
-            <ion-select id="id" class="box_top_input" [(ngModel)]="selectinput.value" interface="popover"
-           (ionChange)="selectModel = selectinput.value;onChange(selectModel);" (click)="itemClicked(selectinput)"
+            <ion-select id="id" class="box_top_input" [(ngModel)]="selectinput.value" interface="popover" 
+           (ionChange)="selectModel = selectinput.value;onChange(selectModel);" (click)="itemClicked(selectinput, true)"
            [disabled]="selectinput.item_enable_flag && selectinput.item_enable_flag == 'F'">
            <ion-select-option *ngFor="let c of selectinput.dropdownList" [value]="c.val" [selected]="selectinput.value == c.val">
              {{c.key}} </ion-select-option>
@@ -324,8 +324,8 @@
 
     </ion-col>
     <div class="selct-input-div">
-       <ion-select id="id" class="box_top_input" [(ngModel)]="selectinput.value" interface="popover"
-      (ionChange)="selectModel = selectinput.value;onChange(selectModel);" (click)="itemClicked(selectinput)"
+       <ion-select id="id" class="box_top_input" [(ngModel)]="selectinput.value" interface="popover" [interfaceOptions]="selectPopoverOptions"
+      (ionChange)="selectModel = selectinput.value;onChange(selectModel);" (click)="itemClicked(selectinput, true)"
       [disabled]="selectinput.item_enable_flag && selectinput.item_enable_flag == 'F'">
       <ion-select-option *ngFor="let c of selectinput.dropdownList" [value]="c.val" [selected]="selectinput.value == c.val">
         {{c.key}} </ion-select-option>
@@ -373,8 +373,8 @@
 
   <ng-container *ngIf="selectinput.item_sub_type == 'DROP_DOWN_CB_BOX_TOP'">
     <div class="selct-input-div">
-    <ion-select multiple id="id" class="box_top_input" [(ngModel)]="selectinput.valueArr" interface="popover"
-      (ionChange)="onChange(selectinput.valueArr);" (clear)="clearValue($event)" (click)="itemClicked(selectinput)"
+    <ion-select multiple id="id" class="box_top_input" [(ngModel)]="selectinput.valueArr" interface="popover" [interfaceOptions]="selectPopoverOptions"
+      (ionChange)="onChange(selectinput.valueArr);" (clear)="clearValue($event)" (click)="itemClicked(selectinput, true)"
       [disabled]="selectinput.item_enable_flag && selectinput.item_enable_flag == 'F'">
 
       <ion-select-option *ngFor="let c of selectinput.dropdownList" [value]="c.val" [selected]="selectModel == c.val">

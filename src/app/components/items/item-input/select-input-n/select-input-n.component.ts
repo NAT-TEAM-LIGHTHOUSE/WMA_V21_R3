@@ -31,6 +31,8 @@ export class SelectInputNComponent implements OnInit, OnDestroy {
   @Input() frameSeqId:any
   @ViewChild('ngSelectComponent') ngSelectComponent: NgSelectComponent;
 
+  selectPopoverOptions = { side: 'bottom' as const, alignment: 'start' as const };
+
   event: any;
 
   item_sub_type = '';
@@ -841,11 +843,15 @@ export class SelectInputNComponent implements OnInit, OnDestroy {
     console.log(this.selectModel);
   }
 
-  itemClicked(item) {
+  itemClicked(item, deferEmit = false) {
     if (item.value) {
       this.selectinput.oldValue = item.value;
     }
     this.selectinput.itemClicked = 'pre';
+    if (deferEmit) {
+      setTimeout(() => this.emitPass.emit(this.selectinput));
+      return;
+    }
     this.emitPass.emit(this.selectinput)
   }
 
