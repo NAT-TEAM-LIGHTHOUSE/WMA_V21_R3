@@ -5013,14 +5013,14 @@ export class SuperPage implements OnInit, OnDestroy {
           if (componentProps.activeTabIndex == index) {
             for (let dt of this.lhs_lib.adata) {
               if (index == dt.index) {
-                dt.breadcrumbBar.push({ ...this.breadCrumsuper, iud_seqid: this.object_mast.iud_seqid })
+                dt.breadcrumbBar.push({ ...this.breadCrumsuper, iud_seqid: this.object_mast.iud_seqid, ...(componentProps.page_no ? {currentpageNo: componentProps.page_no} : {page_no: true}) })
               }
             }
           }
         } else if (!tabTag.childNodes[0].hasAttribute("hidden")) {
           for (let dt of this.lhs_lib.adata) {
             if (index == dt.index) {
-              dt.breadcrumbBar.push({ ...this.breadCrumsuper, iud_seqid: this.object_mast.iud_seqid })
+              dt.breadcrumbBar.push({ ...this.breadCrumsuper, iud_seqid: this.object_mast.iud_seqid, ...(componentProps.page_no ? {currentpageNo: componentProps.page_no} : {page_no: true}) })
             }
           }
         }
@@ -20028,14 +20028,19 @@ export class SuperPage implements OnInit, OnDestroy {
     for (let dt of this.lhs_lib.adata) {
       if (dt.active && dt.object.object_code === this.object_mast.object_code) {
         if (dt.breadcrumbBar && dt.breadcrumbBar.length > 0) {
-          if (dt.breadcrumbBar[dt.breadcrumbBar.length - 1].apps_page_no == (this.page_no + 1).toString()) {
+          if (dt.breadcrumbBar[dt.breadcrumbBar.length - 1].currentpageNo == this.page_no) {
             return true;
+          }else{
+            if(dt.breadcrumbBar[dt.breadcrumbBar.length - 1].page_no && dt.breadcrumbBar[dt.breadcrumbBar.length - 1].apps_page_no == (this.page_no + 1).toString()){
+              return true;
+            }
           }
         } else {
           return true;
         }
       }
     }
+   
     return false;
   }
 
@@ -20072,25 +20077,27 @@ export class SuperPage implements OnInit, OnDestroy {
       if (shortkey_name) {
         if (shortkey_name.value && shortkey_name.value.length > 0) {
           if (shortkey_name.value.length == 1) {
-            let item = this.lhs_lib.get_item(shortkey_name.value[0].frameSeqid + "." + shortkey_name.value[0].itemName, 'current_record');
-            this.globalobjects.toggle_shortcutkey_tooltip.set(false);
-            this.itemClicked(item);
+            if(shortkey_name.value[0].isItemActive){
+              let item = this.lhs_lib.get_item(shortkey_name.value[0].frameSeqid + "." + shortkey_name.value[0].itemName, 'current_record');
+              this.globalobjects.toggle_shortcutkey_tooltip.set(false);
+              this.itemClicked(item);
+            }
           } else {
             let value: any = {};
-            if (this.shortcutkey_count && this.shortcutkey_count.key == combo) {
-              this.shortcutkey_count.count = this.shortcutkey_count.count + 1;
-              if (this.shortcutkey_count.count > (shortkey_name.value.length - 1)) {
-                this.shortcutkey_count.count = 0;
-              }
-              value = shortkey_name.value[this.shortcutkey_count.count];
-            } else {
-              this.shortcutkey_count = {
+             if (this.shortcutkey_count && this.shortcutkey_count.key == combo) {
+
+             }else{
+               this.shortcutkey_count = {
                 key: combo,
                 count: 0
               };
-              value = shortkey_name.value[0];
+              
+             }
+            value = this.isShortcutKeyActive(this.shortcutkey_count.count,shortkey_name)
+             
+            if(value && value.isItemActive){
+              this.lhs_lib.go_item_from_alt(value.frameSeqid + "." + value.itemName, 'current_record', true);
             }
-            this.lhs_lib.go_item_from_alt(value.frameSeqid + "." + value.itemName, 'current_record', true);
           }
         } else {
           return;

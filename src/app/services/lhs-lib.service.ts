@@ -2161,7 +2161,8 @@ export class LhsLibService {
 
                 }
                  if(paraName && paraName.toLowerCase() == "item_visible_flag" && frame.showTd && frame.showTd == "SHOW"){
-                  this.processDataServ.afterTableRows(frame,frame.from_record,frame.to_record);
+                  // this.processDataServ.afterTableRows(frame,frame.from_record,frame.to_record);
+                  this.seprateData_A(frame.canvasRows);
                 }
 
                 if (frame.summary_flag) {
@@ -2372,7 +2373,9 @@ export class LhsLibService {
 
                 }
                  if(paraName && paraName.toLowerCase() == "item_visible_flag" && frame.showTd && frame.showTd == "SHOW"){
-                  this.processDataServ.afterTableRows(frame,frame.from_record,frame.to_record);
+                  // this.processDataServ.afterTableRows(frame,frame.from_record,frame.to_record);;bnhiu
+                  // frame.canvasRows=this.seprateData(frame, tableRows);
+                        this.seprateData_A(frame.canvasRows);
                 }
                 if (frame.summary_flag) {
                   // let frameName = this.get_frame_config(frame.apps_page_frame_seqid);
@@ -9983,7 +9986,7 @@ export class LhsLibService {
             // }
             if (item.aliases && ((item.item_visible_flag == 'T' && item.item_enable_flag == 'T') || (item.aliases.includes('^') && item.item_enable_flag == 'T')) && item.item_type != 'RIGHT_CLICK') {
               let isItemActive = true;
-              if ((item.aliases.includes('^') && item.item_enable_flag == 'T') || (item.item_visible_flag == 'T' && item.item_enable_flag == 'T)')) {
+              if ((item.aliases.includes('^') && item.item_enable_flag == 'T') || (item.item_visible_flag == 'T' && item.item_enable_flag == 'T')) {
                 isItemActive = true;
               } else {
                 isItemActive = false;
@@ -10531,5 +10534,48 @@ export class LhsLibService {
       }
     }
     // this.cdr.detectChanges();
+  }
+
+  seprateData_A(tableRows) {
+    let a = 0;
+    for (let tableData of tableRows) {
+      for (let itemGroup of tableData) {
+        if (itemGroup.Level5 && itemGroup.Level5.length > 0) {
+          for (let item of itemGroup.Level5) {
+            if (item.item_type != "FRAME_BUTTON_ICON" && item.item_type != "FRAME_SEPARATOR") {
+              let val;
+              if (item.display_setting_str) {
+                if (typeof (item.display_setting_str) == 'object') {
+                  val = item.display_setting_str['width'];
+                } else {
+                  let strObj = JSON.parse(item.display_setting_str);
+                  val = strObj['width'];
+                }
+              }
+
+              if (val) { } else {
+                val = 100 + "px";
+              }
+              if (item.item_visible_flag == 'T') {
+                let freezTd = {
+                  "width": val,
+                  "min-width": val,
+                  "max-width": val,
+                  "left": a + "px",
+                  "z-index": "10",
+                  "position": "sticky",
+                  "top": "0"
+                }
+                // item.freezStyle = JSON.parse(JSON.stringify(freezTd));
+                item.freezStyle = { ...freezTd };
+                a = a + parseInt(val.replace("px", ""));
+
+              }
+            }
+          }
+        }
+      }
+    }
+
   }
 }
