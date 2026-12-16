@@ -21,6 +21,7 @@ import { FormatMaskPipe } from '../pipes/format-mask-pipe';
 import { SearchFilterRawPipe } from '../pipes/search-filter-raw-pipe';
 import { CdEngineService } from './cd-engine-service.service';
 import { MergeLevel5Pipe } from '../pipes/merge-level5-pipe';
+import { DomSanitizer } from '@angular/platform-browser';
 // import { applyLoggingDecorator } from './decorator-application';
 
 @Injectable({
@@ -56,7 +57,7 @@ export class LhsLibService {
   private processDataServ: any;
 
   constructor(private globalObjects: GlobalObjectsService, private events: Events, private popOverCtrl: PopoverController, private batteryStatus: BatteryStatus, private pipemyRaw: SearchFilterRawPipe, private formatMastPipe: FormatMaskPipe, private formatMastNewPipe: InputFormatMaskPipe, private cdEngine: CdEngineService,
-    private pipemy: SearchfilterPipe, private colFilter: ColumnfilterPipe, private colRawFilter: FilterColumnDataPipe, private encryptDecrypt: EncryptionService, @Inject(PLATFORM_ID) private platformId: Object, private ngZone: NgZone, private mergelevel5: MergeLevel5Pipe) {
+    private pipemy: SearchfilterPipe, private colFilter: ColumnfilterPipe, private colRawFilter: FilterColumnDataPipe, private encryptDecrypt: EncryptionService, @Inject(PLATFORM_ID) private platformId: Object, private ngZone: NgZone, private mergelevel5: MergeLevel5Pipe,private sanitizer: DomSanitizer) {
 
     if (!this.processDataServ) {
       this.processDataServ = new ProcessDataService(this, this.globalObjects, this.pipemy, this.pipemyRaw, this.cdEngine, this.colFilter, this.colRawFilter, this.formatMastNewPipe, this.ngZone);
@@ -6935,6 +6936,11 @@ export class LhsLibService {
       }
     }
 
+    if(item.item_type == 'EMBEDDED_LINK') {
+      this.loadVideo(item)
+    }
+
+
     if (!item.value) {
 
       delete item['displaychips'];
@@ -10577,5 +10583,27 @@ export class LhsLibService {
       }
     }
 
+  }
+
+   loadVideo(item) {
+    if(item.value){
+      
+      const videoId = this.extractVideoId(item.value);
+      if (videoId) {
+        const url = `https://www.youtube.com/embed/${videoId}?disablekb=1&controls=0`;
+        item.videoUrlWithParams = this.sanitizer.bypassSecurityTrustResourceUrl(url);
+
+      } else {
+        // this.videoUrlWithParams = undefined;
+        item.videoUrlWithParams = this.sanitizer.bypassSecurityTrustResourceUrl(item.value);
+        
+      }
+    }
+    
+  }
+
+  private extractVideoId(url: string): string {
+    const videoIdMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);
+    return videoIdMatch ? videoIdMatch[1] : '';
   }
 }

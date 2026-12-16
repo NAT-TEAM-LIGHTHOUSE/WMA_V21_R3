@@ -6,8 +6,8 @@
               <!-- <input type="text" class="form-control" id="videoUrl" (change)="loadVideo(streamEvent.value)" [(ngModel)]="streamEvent.value" placeholder="Enter YouTube video URL"> -->
           </div>
           <!-- <button class="btn btn-primary " style="margin: 10px;" (click)="loadVideo()">Load</button> -->
-          <div *ngIf="videoUrlWithParams">
-              <iframe class="embed-responsive-item" [src]="videoUrlWithParams" allowfullscreen style="width: 100%;"></iframe>
+          <div *ngIf="streamEvent.videoUrlWithParams">
+              <iframe class="embed-responsive-item" [src]="streamEvent.videoUrlWithParams" allowfullscreen style="width: 100%;"></iframe>
           </div>
      
 </div>

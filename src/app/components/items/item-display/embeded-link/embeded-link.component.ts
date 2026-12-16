@@ -39,13 +39,14 @@ export class EmbededLinkComponent implements OnInit {
       const videoId = this.extractVideoId(vidUrl);
       if (videoId) {
         const url = `https://www.youtube.com/embed/${videoId}?disablekb=1&controls=0`;
-        this.videoUrlWithParams = this.sanitizer.bypassSecurityTrustResourceUrl(url);
-        console.log(this.videoUrlWithParams);
+        // this.videoUrlWithParams = this.sanitizer.bypassSecurityTrustResourceUrl(url);
+        this.streamEvent.videoUrlWithParams = this.sanitizer.bypassSecurityTrustResourceUrl(url);
+        console.log(this.streamEvent.videoUrlWithParams);
       } else {
         // this.videoUrlWithParams = undefined;
-        this.videoUrlWithParams = this.sanitizer.bypassSecurityTrustResourceUrl(vidUrl);
-        
-        console.log(this.videoUrlWithParams);
+        // this.videoUrlWithParams = this.sanitizer.bypassSecurityTrustResourceUrl(vidUrl);
+        this.streamEvent.videoUrlWithParams = this.sanitizer.bypassSecurityTrustResourceUrl(vidUrl);
+        console.log(this.streamEvent.videoUrlWithParams);
       }
     }
     
