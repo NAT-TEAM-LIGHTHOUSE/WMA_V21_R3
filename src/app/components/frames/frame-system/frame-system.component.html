@@ -2,7 +2,7 @@
 
   <ion-grid>
     <ion-row >
-    <ion-col size="12" class="mt-2" style="background: #ffffff;border-radius: 3px;border:1px solid rgb(212, 212, 212);">
+    <ion-col size="12" class="mt-2" style="background: var(--white);border-radius: 3px;border:1px solid rgba(212, 212, 212, 0.671);">
       <div class="frame-head">
         <div class="frame-name" style="margin-left:7px; padding: 11px 0px !important;font-size: 16px !important;">
          <ion-icon class="frame_head_icon" name="grid"></ion-icon> {{frame.apps_page_frame_name}}<ion-icon
@@ -256,9 +256,13 @@
               <ng-container *ngFor="let item of items.Level5">
                 <ng-container *ngIf="item.item_type == 'BUTTON' && item.item_visible_flag == 'T'">
                    @let input_item = item | mergeLevel5:frame.Level4;
-              <ion-button class="form-seq-menu-chips-container" (click)="itemClicked(input_item)" [disabled]="item.item_enable_flag == 'F'"> 
+              <!-- <ion-button class="form-seq-menu-chips-container" (click)="itemClicked(input_item)" [disabled]="item.item_enable_flag == 'F'"> 
               {{item.prompt_name}}
-            </ion-button>
+            </ion-button> -->
+            <div class="form-seq-menu-chips-container" [title]="item.prompt_name" (click)="itemClicked(input_item)" [disabled]="item.item_enable_flag == 'F'">
+              {{item.prompt_name}}
+              
+            </div>
            
                 </ng-container>
                 </ng-container>
