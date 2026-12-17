@@ -386,7 +386,7 @@ export class AppComponent {
       this.cdEngine.detect();
     };
 
-    if (this.globalObjects.toggleDevloperMode()) {
+    if (this.isDefaultDeveloperModeEnvironment()) {
       toggleDeveloperMode();
       return;
     }
@@ -401,6 +401,15 @@ export class AppComponent {
 
     // this.cdr.detectChanges();
 
+  }
+
+  private isDefaultDeveloperModeEnvironment(): boolean {
+    if (this.platform.is('android') || this.platform.is('ios') || !isPlatformBrowser(this.platformId)) {
+      return false;
+    }
+
+    const url = window.location.href.toString();
+    return ["TOOL", "UAT", "TEST", "DEV", "localhost"].some(environment => url.includes(environment));
   }
 
 
@@ -619,17 +628,10 @@ export class AppComponent {
       this.geoOrgCode = this.userDetails.geo_org_code;
     }
 
-    if (this.platform.is('android') || this.platform.is('ios')) { }
-    else {
-      if (!isPlatformBrowser(this.platformId)) return;
-      if (window.location.href.toString().includes("TOOL") || window.location.href.toString().includes("UAT") || window.location.href.toString().includes("TEST") ||
-
-       window.location.href.toString().includes("DEV")) {
-        this.globalObjects.toggleDevloperMode.set(true);
-        this.globalObjects.getLocalDBData = false;
-      }
+    if (this.isDefaultDeveloperModeEnvironment()) {
+      this.globalObjects.toggleDevloperMode.set(true);
+      this.globalObjects.getLocalDBData = false;
     }
-      // window.location.href.toString().includes("localhost") ||
 
     this.events.subscribe("entity_name", (data) => {
       this.userDetails = this.globalObjects.getLocallData("userDetails");

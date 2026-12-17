@@ -89,7 +89,7 @@ export class GlobalObjectsService {
   public fontype = "";
   public networkType: any;
   public networkSpeed: any;
-  public dataEncryptFlag: boolean = false;
+  public dataEncryptFlag: boolean = true;
   public epaCheckFlag : boolean = false;
   isRecording: boolean = false;
   speechdata: string;
@@ -3983,12 +3983,6 @@ export class GlobalObjectsService {
 
 
   getUserRights(onApproved?: () => void) {
-    if (this.toggleDevloperMode()) {
-      this.approveStatus = true;
-      onApproved?.();
-      return;
-    }
-
     this.approveStatus = false;
     let server_url = this.getLocallData("server_url1");
     let data = {
