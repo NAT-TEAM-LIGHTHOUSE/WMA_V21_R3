@@ -399,6 +399,13 @@ serverAppBuildDate:any;
       return;
     }
 
+    if (this.globalObjects.isDeveloperEnvironment()) {
+      this.applyDeveloperMode(true);
+      toggle.checked = true;
+      this.cdr.detectChanges();
+      return;
+    }
+
     if (!this.globalObjects.dataEncryptFlag || !this.globalObjects.developerAccessFlag) {
       this.applyDeveloperMode(true);
       return;

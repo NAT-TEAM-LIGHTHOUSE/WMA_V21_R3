@@ -386,6 +386,11 @@ export class AppComponent {
       this.cdEngine.detect();
     };
 
+    if (this.globalObjects.isDeveloperEnvironment()) {
+      toggleDeveloperMode();
+      return;
+    }
+
     if (!this.globalObjects.dataEncryptFlag || !this.globalObjects.developerAccessFlag) {
       toggleDeveloperMode();
       return;
