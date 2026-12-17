@@ -990,3 +990,62 @@ h1 span{
 }
 
 }
+
+#EpaModalOpen{
+    --width: 30%;
+        --height: 30vh;
+.header-md{
+    box-shadow:none;
+}
+    ion-header ion-toolbar{
+        --box-shadow:none; 
+        background: #dcdcdc00;
+    --background: #dadada00;
+    /* align-items: center; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0px 0px;
+    color: #0b0b0b;
+    font-weight: 500;
+    font-size: 16px;
+
+    ion-title{
+      text-align: center;
+    font-weight: 500;
+    font-size: 20px;
+        padding: 10px 0px 5px 0px;
+    }
+
+    }
+
+    p{
+        font-size: 18px;
+    text-align: center;
+        margin: 10% auto;
+    }
+
+    ion-content{
+        --width:600px;
+        --height:500px;
+        --min-width:600px;
+        --min-height:500px;
+
+    }
+    ion-button{
+        color: #1951b0;
+    --color: #1951b0;
+    font-size: 17px;
+    --padding-end: 0px !important;
+    --padding-start: 0px !important;
+    }
+    
+}
+
+
+@media screen and (max-width: 776px){
+    #EpaModalOpen{
+    --width: 90%;
+        --height: 30vh;
+    }
+}

@@ -28,11 +28,12 @@ import { FilterColumnDataPipe } from 'src/app/pipes/filter-column-data.pipe';
 import { LoadingController, ToastController,  ModalController } from '@ionic/angular/standalone';
 // import { IonicModule } from '@ionic/angular/standalone';
 import { NgOtpInputModule } from 'ng-otp-input';
+ import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 @Directive({
   selector: "[focusDir]"
 })
 export class FocusDirectiveLogin {
-
   dataService: DataService;
   constructor(private globalObjects: GlobalObjectsService,@Inject(PLATFORM_ID) private platformId: Object) {
     if (this.globalObjects.pagesFlag) {
@@ -72,6 +73,7 @@ export class FocusDirectiveLogin {
 })
 export class LoginPage implements OnInit {
   @ViewChild('autofocus') searchbar: IonInput;
+  isEpaModalOpen = false;
   loginCredentials: any = {};
   flagForDisableLoginButton = 0;
   appkeyFlag: any;
@@ -95,7 +97,7 @@ export class LoginPage implements OnInit {
   msgShowotp: any = ""
 msgShowotpEM_2FA:boolean=false
   constructor(
-    private alertCtrl: AlertController, private encryption: EncryptionService,
+    private alertCtrl: AlertController, private encryption: EncryptionService,private http: HttpClient,
     private router: Router, public globalObjects: GlobalObjectsService, public backgroundService: BackgroundService, public popOverCtrl: PopoverController,
     public userAuth: UserauthenticationService, public dataService: DataService, private iab: InAppBrowser,
     public menuCtrl: MenuController, public platform: Platform, private route: ActivatedRoute,@Inject(PLATFORM_ID) private platformId: Object) {
@@ -145,7 +147,10 @@ msgShowotpEM_2FA:boolean=false
     }
   }
 
-  doLogin() {
+  async doLogin() {
+    if (this.globalObjects.epaCheckFlag && !(await this.preLogin())) {
+      return;
+    }
     if (this.openFullscreenOnLogin) {
       void this.globalObjects.openFullscreenForCurrentScreen();
     }
@@ -194,8 +199,11 @@ msgShowotpEM_2FA:boolean=false
       }
     }
 
+    
+  
 
-     if (this.globalObjects.simpleLoginProcess) {
+
+    if (this.globalObjects.simpleLoginProcess) {
       url = 'login?userId=' + (this.loginCredentials.user_code).trim() + '&password=' + encodeURIComponent(encyprtPassword) +
         '&deviceId=' + encodeURIComponent(this.globalObjects.device.uuid) + '&deviceName=' + encodeURIComponent(this.globalObjects.device.model)
         + '&notificationToken=' + encodeURIComponent(token) + "&appKey=" + appKey + "&appkeyValidationFlag=" + deviceValidation + "&OTPFlag=" + loginFlag
@@ -210,6 +218,30 @@ msgShowotpEM_2FA:boolean=false
         + "&latitude=" + encodeURIComponent(latitude) + "&longitude=" + encodeURIComponent(longitude) + "&platform=" + encodeURIComponent(platform)
         + "&location=" + encodeURIComponent(JSON.stringify(loc_address)) + "&appName=" + encodeURIComponent(this.globalObjects.wmaAppName) + "&callingType=PARENT_APPKEY_LOGIN" + "&loginUrl=" + (this.globalObjects.loginUrl);
     }
+
+if(this.globalObjects.epaCheckFlag){
+    let deviceName = this.globalObjects.device.model ? this.globalObjects.device.model : this.globalObjects.epaData.deviceName;
+     let deviceIP = this.globalObjects.epaData.physicalIp ? this.globalObjects.epaData.realIp : this.globalObjects.epaData.physicalIp;
+      let deviceId = this.globalObjects.device.uuid ? this.globalObjects.device.uuid : this.globalObjects.epaData.deviceId;
+let macAddress = this.globalObjects.epaData.mac;
+let epaFlag = this.globalObjects.epaCheckFlag ? 'T' : 'F';
+
+  if (this.globalObjects.simpleLoginProcess) {
+   url = 'login?userId=' + (this.loginCredentials.user_code).trim() + '&password=' + encodeURIComponent(encyprtPassword) + '&macAddress=' + encodeURIComponent(macAddress) + '&epaFlag=' + encodeURIComponent(epaFlag)
+    + '&deviceId=' + encodeURIComponent(deviceId) + '&deviceName=' + encodeURIComponent(deviceName) + '&deviceIp='+ encodeURIComponent(deviceIP) 
+     + '&notificationToken=' + encodeURIComponent(token) + "&appKey=" + appKey + "&appkeyValidationFlag=" + deviceValidation + "&OTPFlag=" + loginFlag
+     + "&entityCodeStr=" + encodeURIComponent(entityCodeStr) + "&appCode=" + encodeURIComponent(this.globalObjects.getLocallData('appCode'))
+     + "&latitude=" + encodeURIComponent(latitude) + "&longitude=" + encodeURIComponent(longitude) + "&platform=" + encodeURIComponent(platform)
+     + "&location=" + encodeURIComponent(JSON.stringify(loc_address)) + "&appName=" + encodeURIComponent(this.globalObjects.wmaAppName) + "&callingType=APPKEY_LOGIN" +"&loginUrl="+ (this.globalObjects.loginUrl);
+ } else {
+   url = 'validateUser?userId=' + (this.loginCredentials.user_code).trim() + '&password=' + encodeURIComponent(encyprtPassword) + '&macAddress=' + encodeURIComponent(macAddress) + '&epaFlag=' + encodeURIComponent(epaFlag)
+     + '&deviceId=' + encodeURIComponent(deviceId) + '&deviceName=' + encodeURIComponent(deviceName) + '&deviceIp='+ encodeURIComponent(deviceIP) 
+     + '&notificationToken=' + encodeURIComponent(token) + "&appKey=" + appKey + "&appkeyValidationFlag=" + deviceValidation + "&OTPFlag=" + loginFlag
+     + "&entityCodeStr=" + encodeURIComponent(entityCodeStr) + "&appCode=" + encodeURIComponent(this.globalObjects.getLocallData('appCode'))
+     + "&latitude=" + encodeURIComponent(latitude) + "&longitude=" + encodeURIComponent(longitude) + "&platform=" + encodeURIComponent(platform)
+     + "&location=" + encodeURIComponent(JSON.stringify(loc_address)) + "&appName=" + encodeURIComponent(this.globalObjects.wmaAppName) + "&callingType=PARENT_APPKEY_LOGIN" + "&loginUrl=" + (this.globalObjects.loginUrl);
+ }
+}
 
 
 
@@ -854,8 +886,13 @@ msgShowotpEM_2FA:boolean=false
       }
     }
 
+    let deviceName = this.globalObjects.device.model ? this.globalObjects.device.model : this.globalObjects.epaData.deviceName;
+     let deviceIP =  this.globalObjects.epaData.realIp;
+      let deviceId = this.globalObjects.device.uuid ? this.globalObjects.device.uuid : this.globalObjects.epaData.deviceId;
+      let macAddress = this.globalObjects.epaData.mac;
 
-    url = 'loginMs?deviceId=' + encodeURIComponent(this.globalObjects.device.uuid) + '&deviceName=' + encodeURIComponent(this.globalObjects.device.model)
+
+    url = 'loginMs?deviceId=' + encodeURIComponent(deviceId) + '&deviceName=' + encodeURIComponent(deviceName) + '&deviceIp=' + encodeURIComponent(deviceIP) + '&macAddress=' + encodeURIComponent(macAddress)
       + '&notificationToken=null' + "&appKey=" + appKey + "&appkeyValidationFlag=" + deviceValidation + "&OTPFlag=" + loginFlag
       + "&entityCodeStr=" + encodeURIComponent(entityCodeStr) + "&appCode=" + encodeURIComponent(this.globalObjects.getLocallData('appCode'))
       + "&latitude=" + encodeURIComponent(latitude) + "&longitude=" + encodeURIComponent(longitude) + "&platform=" + encodeURIComponent(platform)
@@ -1089,5 +1126,36 @@ msgShowotpEM_2FA:boolean=false
   terminate()
   {
     this.userAuth.isProcessingLogin=false;
+  }
+
+  retryEpaCheck() {
+    this.isEpaModalOpen = false;
+    void this.doLogin();
+  }
+
+  downloadEpa() {
+    if (isPlatformServer(this.platformId)) return;
+    window.open('http://wma.lighthouseindia.com/downloads/LighthouseEPA.exe', '_blank', 'noopener');
+  }
+
+
+
+  // login check
+  async preLogin(): Promise<boolean> {
+    const url = "https://localhost:47821/v1/health";
+
+    try {
+      const data = await firstValueFrom(this.http.get<any>(url));
+      if (data?.status !== 'ok') {
+        this.isEpaModalOpen = true;
+        return false;
+      }
+
+      this.globalObjects.epaData = data;
+      return true;
+    } catch {
+      this.isEpaModalOpen = true;
+      return false;
+    }
   }
 }

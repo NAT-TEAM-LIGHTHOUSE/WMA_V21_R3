@@ -102,7 +102,7 @@ serverAppBuildDate:any;
   ngOnInit() {
 
 
-    // this.getServerAppInfo();
+    this.getServerAppInfo();
     //     import CryptoJS from 'crypto-js';
 
     const secretKey = 'mySecretKey123'; // your encryption key123
@@ -399,7 +399,7 @@ serverAppBuildDate:any;
       return;
     }
 
-    if (!this.globalObjects.dataEncryptFlag) {
+    if (!this.globalObjects.dataEncryptFlag || !this.globalObjects.developerAccessFlag) {
       this.applyDeveloperMode(true);
       return;
     }

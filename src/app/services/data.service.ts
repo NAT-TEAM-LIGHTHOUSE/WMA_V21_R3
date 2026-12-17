@@ -14,6 +14,7 @@ import { applyLoggingDecorator } from './decorator-application';
 import { catchError, filter, merge, Observable, of, take } from 'rxjs';
 import { isPlatformServer } from '@angular/common';
 
+
 // var CryptoJS = require("crypto-js");
 import * as CryptoJS from 'crypto-js';
 import { EncryptionService } from './encryption.service';
@@ -420,11 +421,11 @@ export class DataService {
     }
 
 
-    if (this.globalObjects.dataEncryptFlag) {
-      if (dataToSend.wscp) {
+       if (this.globalObjects.dataEncryptFlag) {
+      if (dataToSend.wscp && !this.globalObjects.toggleDevloperMode()) {
         dataToSend.wscp = { enc: this.encryption.encryptData(dataToSend.wscp) };
       }
-      if (dataToSend.wslp) {
+      if (dataToSend.wslp && !this.globalObjects.toggleDevloperMode()) {
         dataToSend.wslp = { enc: this.encryption.encryptData(dataToSend.wslp) };
       }
     }

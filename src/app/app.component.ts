@@ -386,7 +386,7 @@ export class AppComponent {
       this.cdEngine.detect();
     };
 
-    if (!this.globalObjects.dataEncryptFlag) {
+    if (!this.globalObjects.dataEncryptFlag || !this.globalObjects.developerAccessFlag) {
       toggleDeveloperMode();
       return;
     }
@@ -619,11 +619,12 @@ export class AppComponent {
       if (!isPlatformBrowser(this.platformId)) return;
       if (window.location.href.toString().includes("TOOL") || window.location.href.toString().includes("UAT") || window.location.href.toString().includes("TEST") ||
 
-        window.location.href.toString().includes("localhost") || window.location.href.toString().includes("DEV")) {
+       window.location.href.toString().includes("DEV")) {
         this.globalObjects.toggleDevloperMode.set(true);
         this.globalObjects.getLocalDBData = false;
       }
     }
+      // window.location.href.toString().includes("localhost") ||
 
     this.events.subscribe("entity_name", (data) => {
       this.userDetails = this.globalObjects.getLocallData("userDetails");
@@ -2368,7 +2369,5 @@ if(url.includes("getDependentValue") && this.globalObjects.dataEncryptFlag){
   }
 
 }
-
-
 
 

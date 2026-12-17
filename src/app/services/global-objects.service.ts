@@ -90,6 +90,7 @@ export class GlobalObjectsService {
   public networkType: any;
   public networkSpeed: any;
   public dataEncryptFlag: boolean = false;
+  public epaCheckFlag : boolean = false;
   isRecording: boolean = false;
   speechdata: string;
   countfortextband3d: number;
@@ -132,10 +133,13 @@ export class GlobalObjectsService {
   public toggleDevloperMode = signal(false);
   public refCursorMode: boolean = true;
   public noU2sFlag: boolean = false;
+
   urlencryptFlag: any = true;
   propertiesFlag: any = true;
   public toggleDevloperModePro: boolean = false;
+  public developerAccessFlag: boolean = false;
   recordsFound: any;
+  public epaData : any
   recordsFoundText: string;
   listTyle: string;
   toggleSound: boolean = false;

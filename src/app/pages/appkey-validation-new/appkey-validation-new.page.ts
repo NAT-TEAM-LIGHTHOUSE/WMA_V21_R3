@@ -146,6 +146,7 @@ export class AppkeyValidationNewPage implements OnInit {
       if (resData.responseStatus == "success") {
         var msg = responseMsg.split("#");
 
+
         let existKey = this.searchedAppKey.find(x => x == appkey);
         if (existKey) { } else {
           this.searchedAppKey.push(appkey);
@@ -153,6 +154,15 @@ export class AppkeyValidationNewPage implements OnInit {
 
         this.globalObjects.setDataLocally("autoAppKey", this.searchedAppKey);
         this.globalObjects.parentAppkey = appkey;
+        if(resData.responseData.epa_mendatory_flag =='T'){
+        this.globalObjects.epaCheckFlag = true;
+      }
+      if(resData.responseData.developer_mode_flag =='T'){
+        this.globalObjects.developerAccessFlag = true ;
+         }
+        //  if(resData.responseData.epa_mendatory_flag =='F'){
+        //   this.globalObjects.epaCheckFlag = false;
+        // }
         this.globalObjects.setDataLocally("parentAppkey", appkey);
         if (this.plt.is('android') || this.plt.is('ios')) {
           this.events.publish('generateToken');

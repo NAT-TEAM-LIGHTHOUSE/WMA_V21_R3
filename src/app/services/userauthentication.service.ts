@@ -8,6 +8,7 @@ import { Events } from './events';
 import { GlobalObjectsService } from './global-objects.service';
 import { applyLoggingDecorator } from './decorator-application';
 // import { EncryptDecryptService } from './encrypt-decrypt.service';
+import { Title } from '@angular/platform-browser';
 import { EncryptionService } from './encryption.service';
 import { UsersettingPage } from '../pages/usersetting/usersetting.page';
 import { ResetPasswordComponent } from '../components/layout/reset-password/reset-password.component';
@@ -25,7 +26,7 @@ export class UserauthenticationService {
   isProcessingLogin: boolean = false;
 
   constructor(private globalObjects: GlobalObjectsService, private dataService: DataService, private platform: Platform, private popOverCtrl: PopoverController,
-    private backgroundService: BackgroundService, private encryption: EncryptionService, private navCtrl: NavController, private router: Router, private modalCtrl: ModalController,
+    private backgroundService: BackgroundService,private title : Title, private encryption: EncryptionService, private navCtrl: NavController, private router: Router, private modalCtrl: ModalController,
     private events: Events) {
     if (this.globalObjects.serviceFlag) {
       return applyLoggingDecorator(this, "userauthentication-service")
@@ -147,8 +148,13 @@ export class UserauthenticationService {
           encyprtPassword = this.encryption.encryptData(this.loginCredentials.password);
         }
       }
-      let url = 'login?userId=' + (this.loginCredentials.user_code).trim() + '&password=' + encodeURIComponent(encyprtPassword) +
-        '&deviceId=' + encodeURIComponent(this.globalObjects.device.uuid) + '&deviceName=' + encodeURIComponent(this.globalObjects.device.model)
+        let deviceName = this.globalObjects.device.model ? this.globalObjects.device.model : this.globalObjects.epaData.deviceName;
+     let deviceIP = this.globalObjects.epaData.physicalIp ? this.globalObjects.epaData.realIp : this.globalObjects.epaData.physicalIp;
+      let deviceId = this.globalObjects.device.uuid ? this.globalObjects.device.uuid : this.globalObjects.epaData.deviceId;
+let macAddress = this.globalObjects.epaData.mac;
+
+      let url = 'login?userId=' + (this.loginCredentials.user_code).trim() + '&password=' + encodeURIComponent(encyprtPassword) + '&deviceIp='+ encodeURIComponent(deviceIP)+
+        '&deviceId=' + encodeURIComponent(deviceId) + '&deviceName=' + encodeURIComponent(deviceName) + '&macAddress='+ encodeURIComponent(macAddress)
         + '&notificationToken=' + encodeURIComponent(token) + "&appKey=" + appKey + "&appkeyValidationFlag=" + deviceValidation + "&OTPFlag=" + loginFlag
         + "&entityCodeStr=" + encodeURIComponent(entityCodeStr) + "&appCode=" + encodeURIComponent(this.globalObjects.getLocallData('appCode'))
         + "&latitude=" + encodeURIComponent(latitude) + "&longitude=" + encodeURIComponent(longitude) + "&platform=" + encodeURIComponent(platform)
@@ -402,6 +408,10 @@ export class UserauthenticationService {
               appData.resData = resData;
              let group_code = resData.g_group_code ? resData.g_group_code : "";
              this.globalObjects.setDataLocally("g_group_code", group_code);
+             if (group_code) {
+               const staticAppName = document.title.split('|')[0].trim();
+               this.title.setTitle(`${staticAppName} | ${group_code}`);
+             }
               var appArr: any = this.globalObjects.getLocallData("appDataMain");
               if (appArr) {
                 let isExsist = false;
