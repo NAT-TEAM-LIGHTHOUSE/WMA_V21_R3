@@ -386,7 +386,7 @@ export class AppComponent {
       this.cdEngine.detect();
     };
 
-    if (this.globalObjects.isDeveloperEnvironment()) {
+    if (this.globalObjects.toggleDevloperMode()) {
       toggleDeveloperMode();
       return;
     }
