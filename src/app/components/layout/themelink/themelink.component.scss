@@ -94,8 +94,8 @@
     width: 50px;
     margin: 10px 10px 10px 0px;
     height: 30px;
-    background: #ffffff;
-    border: 1px solid #d6d6d6;
+    background: var(--white);
+    border: 1px solid #d6d6d68f;
     text-align: center;
     border-radius: 3px;
     padding: 3px 0px;
@@ -431,6 +431,11 @@ ion-segment-button {
   display: none;
 }
 
+.black-theme-btn {
+  background: #000;
+ 
+}
+
 .all-theme-btn {
   background: #392567;
 }
@@ -478,7 +483,10 @@ ion-segment-button {
   background: #EFEFEF;
 
 }
+.black-bgtheme-btn {
+  background: #333333;
 
+}
 
 .segment-button-checked.ion-segment-button {
   border-bottom: 4px solid #575757;

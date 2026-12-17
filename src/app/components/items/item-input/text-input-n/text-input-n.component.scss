@@ -28,10 +28,10 @@ ion-input{
         border: 1px solid var(--sidebar-primary-icon-hover-bg);
         margin-right: 5px;
         padding: 1px 5px;
-        font-size: var(--font10);
+        font-size: var(--font12);
         border-radius: 18px;
         white-space: nowrap;
-        margin: 2px 0px 4px 5px;
+        margin: 1px 0px 4px 5px;
         display: flex;
         height: 18px;
         align-items: center;
@@ -68,7 +68,7 @@ ion-item {
     color: var(--text-dark);
     font-size: var(--font14);
     ///padding: 14px 10px;
-    background: #fff;
+    background: var(--white);
    // margin-top: 3px;
 
 }
@@ -81,7 +81,7 @@ ion-item {
     right: 1px;
     z-index: 9;
     top: 7px;
-    background: #fff;
+    background: var(--white);
 
     span{
         place-content: center;
@@ -307,7 +307,7 @@ ion-item ion-input.un_input[ng-reflect-readonly="true"] {
             border-right: 0;
             background: var(--white);
             border-color: #c9e2ff;
-            color: #000;
+            color: var(--text-dark);
             font-size: var(--font14);
             margin-right: 2px;
         }

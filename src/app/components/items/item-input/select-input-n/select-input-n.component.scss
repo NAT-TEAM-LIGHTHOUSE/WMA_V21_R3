@@ -6,7 +6,7 @@
     color: var(--text-dark);
     font-size: var(--font14);
     padding: 0px 0px;  //1.2px 0px;
-    background: #fff !important;
+     background: var(--white) !important;
    
 }
 :host(.item-label-floating), :host(.item-label-stacked) {
@@ -17,6 +17,7 @@
     position: relative;
     display: block;
     height: 21px;
+    color: var(--text-dark);
     }
    
 

@@ -2,7 +2,7 @@
 
   <div class="dim-container f" style="position:relative;">
     <div class="selected-value" *ngIf="textinput.displayChips && textinput.displayChips.length > 0">
-      <a class="selected-chip" *ngFor="let e of textinput.displayChips; let i = index;">
+      <a class="selected-chip" [title]="e" *ngFor="let e of textinput.displayChips; let i = index;">
         <span (click)="openLov()">{{e}}</span>
         <ion-icon color="secondary" name="close" (click)="removeValue(i)"></ion-icon>
       </a>
@@ -84,7 +84,7 @@
 
                   <!-- Div for multi lov data start -->
                   <div class="selected-value" *ngIf="textinput.displayChips && textinput.displayChips.length > 0">
-                    <a class="selected-chip" *ngFor="let e of textinput.displayChips; let i = index;">
+                    <a class="selected-chip" [title]="e" *ngFor="let e of textinput.displayChips; let i = index;">
                       <span (click)="openLov()">{{e}}</span>
                       <ion-icon name="close" (click)="removeValue(i)"></ion-icon>
                     </a>
@@ -196,7 +196,7 @@
 
             <!-- Div for multi lov data start -->
             <div class="selected-value" *ngIf="textinput.displayChips && textinput.displayChips.length > 0">
-              <a class="selected-chip" *ngFor="let e of textinput.displayChips; let i = index;">
+              <a class="selected-chip" [title]="e" *ngFor="let e of textinput.displayChips; let i = index;">
                 <span (click)="openLov()">{{e}}</span>
                 <ion-icon color="secondary" name="close" (click)="removeValue(i)"></ion-icon>
               </a>
@@ -254,7 +254,7 @@
 
 
               <div class="selected-value" *ngIf="textinput.displayChips && textinput.displayChips.length > 0">
-                <a class="selected-chip" *ngFor="let e of textinput.displayChips; let i = index;">
+                <a class="selected-chip" [title]="e" *ngFor="let e of textinput.displayChips; let i = index;">
                   <span (click)="openLov()">{{e}}</span>
                   <ion-icon color="secondary" name="close" (click)="removeValue(i)"></ion-icon>
                 </a>
@@ -318,7 +318,7 @@
             <div class="ul_top__mobs">
               <!-- Div for multi lov data start -->
               <div class="selected-value" *ngIf="textinput.displayChips && textinput.displayChips.length > 0">
-                <a class="selected-chip" *ngFor="let e of textinput.displayChips; let i = index;">
+                <a class="selected-chip" [title]="e" *ngFor="let e of textinput.displayChips; let i = index;">
                   <span (click)="openLov()">{{e}}</span>
                   <ion-icon color="secondary" name="close" (click)="removeValue(i)"></ion-icon>
                 </a>
@@ -393,7 +393,7 @@
 
                   <!-- Div for multi lov data start -->
                   <div class="selected-value" *ngIf="textinput.displayChips && textinput.displayChips.length > 0">
-                    <a class="selected-chip" *ngFor="let e of textinput.displayChips; let i = index;">
+                    <a class="selected-chip" [title]="e" *ngFor="let e of textinput.displayChips; let i = index;">
                       <span (click)="openLov()">{{e}}</span>
                       <ion-icon color="secondary" name="close" (click)="removeValue(i)"></ion-icon>
                     </a>
@@ -469,7 +469,7 @@
         <!-- Normal Text Input start -->
         <div class="dim-container f" style="position:relative;">
           <div class="selected-value" *ngIf="textinput.displayChips && textinput.displayChips.length > 0">
-            <a class="selected-chip" *ngFor="let e of textinput.displayChips; let i = index;">
+            <a class="selected-chip" [title]="e" *ngFor="let e of textinput.displayChips; let i = index;">
               <span (click)="openLov()">{{e}}</span>
               <ion-icon color="secondary" name="close" (click)="removeValue(i)"></ion-icon>
             </a>
@@ -533,7 +533,7 @@
                 <!-- Div for multi lov data start -->
                 <div class="selected-value" *ngIf="textinput.displayChips && textinput.displayChips.length > 0"
                   [ngStyle]="textinput.display_setting_str">
-                  <a class="selected-chip" *ngFor="let e of textinput.displayChips; let i = index;">
+                  <a class="selected-chip" [title]="e" *ngFor="let e of textinput.displayChips; let i = index;">
                     <span (click)="openLov()">{{e}}</span>
                     <ion-icon name="close" (click)="removeValue(i)"></ion-icon>
                   </a>
@@ -598,7 +598,7 @@
 
               <div class="input-group" style="display: flex; flex-wrap: nowrap;flex-wrap: nowrap;">
                 <div class="selected-value" *ngIf="textinput.displayChips && textinput.displayChips.length > 0">
-                  <a class="selected-chip" *ngFor="let e of textinput.displayChips; let i = index;">
+                  <a class="selected-chip" [title]="e" *ngFor="let e of textinput.displayChips; let i = index;">
                     <span (click)="openLov()">{{e}}</span>
                     <ion-icon color="secondary" name="close" (click)="removeValue(i)"></ion-icon>
                   </a>
@@ -656,7 +656,7 @@
               <div class="input-div" style="display:flex">
                 <!-- Div for multi lov data start -->
                 <div class="selected-value" *ngIf="textinput.displayChips && textinput.displayChips.length > 0">
-                  <a class="selected-chip" *ngFor="let e of textinput.displayChips; let i = index;">
+                  <a class="selected-chip" [title]="e" *ngFor="let e of textinput.displayChips; let i = index;">
                     <span (click)="openLov()">{{e}}</span>
                     <ion-icon color="secondary" name="close" (click)="removeValue(i)"></ion-icon>
                   </a>
@@ -737,7 +737,7 @@
             </ng-container>
            
             <div class="selected-value" *ngIf="textinput.displayChips && textinput.displayChips.length > 0">
-              <a class="selected-chip" *ngFor="let e of textinput.displayChips; let i = index;">
+              <a class="selected-chip" [title]="e" *ngFor="let e of textinput.displayChips; let i = index;">
                 <span (click)="openLov()">{{e}}</span>
                 <ion-icon color="secondary" name="close" (click)="removeValue(i)"></ion-icon>
               </a>
@@ -809,7 +809,7 @@
 
                 <!-- Div for multi lov data start -->
                 <div class="selected-value" *ngIf="textinput.displayChips && textinput.displayChips.length > 0">
-                  <a class="selected-chip" *ngFor="let e of textinput.displayChips; let i = index;">
+                  <a class="selected-chip" [title]="e" *ngFor="let e of textinput.displayChips; let i = index;">
                     <span (click)="openLov()">{{e}}</span>
                     <ion-icon color="secondary" name="close" (click)="removeValue(i)"></ion-icon>
                   </a>
@@ -852,7 +852,7 @@
             <div class="input-group bg-input-2">
               <!-- Div for multi lov data start -->
               <div class="selected-value" *ngIf="textinput.displayChips && textinput.displayChips.length > 0">
-                <a class="selected-chip" *ngFor="let e of textinput.displayChips; let i = index;">
+                <a class="selected-chip" [title]="e" *ngFor="let e of textinput.displayChips; let i = index;">
                   <span (click)="openLov()">{{e}}</span>
                   <ion-icon name="close" (click)="removeValue(i)"></ion-icon>
                 </a>

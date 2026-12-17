@@ -281,16 +281,16 @@ ul.first_row{
             position: sticky;
             top: 0;
             z-index: 9;
-            background: #ffffff;
+            background: var(--white);
         }
         th{
             position: sticky;
     top: 0;
     z-index: 9;
-    background: rgb(233, 233, 233) ;
+    background: var(--table-bg-header);
 
     ion-input{
-        background: #ffffff;
+        background: var(--white);
     }
         }
 
@@ -346,10 +346,10 @@ ul.first_row{
         
         }
         tr:nth-child(even){
-            background: rgb(233 233 233) !important;
+            background: rgb(233 233 233 / 77%) !important;
         }
         tr:nth-child(odd){
-            background:rgb(255, 255, 255) !important;
+            background:var(--white) !important;
         }
     }
 }
@@ -435,11 +435,11 @@ summary:has(.chip_container .chip){
 
 .notfound-img-empty{
     div {
-    color: #292929;
+    color: var(--text-dark);
      font-size: 14px;
     span{
-    background: #e9e9e9;
-    color: #292929;
+    background: #e9e9e9a9;
+    color: var(--text-dark);
     font-size: 14px;
     padding: 5px 8px;
     font-weight: 400;

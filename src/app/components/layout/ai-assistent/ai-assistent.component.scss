@@ -136,7 +136,7 @@
     font-size: 25px;
     font-weight: 600;
     margin: 8px 0px 8px 0px;
-    color: #272727;
+    color: var(--text-dark);
     // background: linear-gradient(45deg, #d30971, #9b2aff);
     // -webkit-background-clip: text;
     // background-clip: text;
@@ -144,7 +144,7 @@
     }
     p{
       font-size: 16px;
-      color: var(--secondary-text-color);
+      color: var(--primary-text-color);
       margin: 0px;
      
     }
@@ -226,7 +226,7 @@
         }
         p{
             font-size: 14px;
-            color: var(--secondary-text-color);
+            color: var(--primary-text-color);
             margin: 0px;
         }
 
@@ -378,6 +378,9 @@
           &:hover{
               background: var(--blue-light-4);
           }
+     }
+     p{
+        color: var(--text-dark);
      }
   }  
   .video_iframe{

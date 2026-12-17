@@ -856,6 +856,10 @@ $secondary-text: var(--text-light-1);
     margin-left: 0.7em;
     margin-top: 10px;
         background-image: none !important;
+
+        &[style*="background-color"]{
+          color:#000 !important;
+        }
   }
 
   ion-label {

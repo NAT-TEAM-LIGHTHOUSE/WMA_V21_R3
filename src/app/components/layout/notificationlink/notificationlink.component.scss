@@ -16,10 +16,10 @@
         font-weight: 400;
         color: var(--blackNew);
         margin-bottom: 0;
-        position: fixed;
-        top: 12vh;
-        left: 16%;
-        margin-top: 0;
+        // position: fixed;
+        // top: 12vh;
+        // left: 16%;
+        // margin-top: 0;
         cursor: pointer;
         &:hover{
             color: var(--blue-new);
@@ -28,10 +28,10 @@
     .notification-list{
         margin-bottom: 10px;
         .card{
-        border-color: #E4E4E4;
-        border-radius: 3px;
-       // width: 424px;
-        height: auto;
+        border-color: #e4e4e4a6;
+    border-radius: 3px;
+    height: auto;
+    background: var(--white);
         .card-body{
         .card-title{
             font-size: var(--font14);

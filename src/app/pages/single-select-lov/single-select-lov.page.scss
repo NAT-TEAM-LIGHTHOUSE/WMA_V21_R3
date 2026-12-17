@@ -1,5 +1,5 @@
 .lov-main-cont{
-  border: 1px solid #CDCDCD;
+  border: 1px solid #cdcdcdab;
   border-radius: 5px;  
   overflow: hidden;
   
@@ -20,6 +20,8 @@
 
 .page-single-select-lov
 {
+  --background: var(--white);
+  background: var(--white);
     ion-item
     {
         --min-height:30px;
@@ -37,7 +39,7 @@
     }
 }
 .toolbar-text-btn {
-  border: 1px solid #c3c3c3 ;
+  border: 1px solid #c3c3c3a1 ;
   padding: 0px 10px;
   border-radius: 3px;
   height: 30px;
@@ -45,6 +47,7 @@
   margin-right: 0px;
   font-weight: 500;
   font-size: 14px;
+  color: var(--text-dark);
 cursor: pointer;
   &:hover{
     border: 1px solid var(--blue-new) !important;
@@ -131,11 +134,11 @@ ion-toolbar{
     }
   }
   .input-head{
-    background: #fff;
-    border: 1px solid #ddd;
+    background: var(--white);
+    border: 1px solid #ddddddb2;
     ion-input{
-      color: #2d2d2d;
-      border: 1px solid #ccc;
+      color: var(--text-dark);
+      border: 1px solid #cccccca1;
       height: 27px;
       --padding-top: 4px;
       --padding-bottom: 0;
@@ -146,7 +149,7 @@ ion-toolbar{
 
 
   .pagination-tab {
-    border: 1px solid #dddddd;
+    border: 1px solid #dddddda6;
     font-size: var(--font12);
     height: 35px;
     &-offrecord {
@@ -227,7 +230,7 @@ ion-toolbar{
                 overflow: hidden;
                 position: relative;
                 width: 100%;
-                border: 1px solid #ffffff;
+                border: 1px solid #ffffffb2;
                 font-size: var(--font11);
             }
   
@@ -241,7 +244,7 @@ ion-toolbar{
                 --background:none !important;
                 background: none !important;
                 --box-shadow:none !important;
-                color: #373737;
+                color: var(--blackNew);
                 --padding-start:1px;
                 --padding-end:1px;
                 font-size: var(--font9) !important;

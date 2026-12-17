@@ -143,8 +143,9 @@ nav .nav-tabs {
         color: var(--blue-new);
 
         &.active {
-            background: var(--blue-new);
+            background: var(--toolbar);
             color: #fff;
+            border-color: #ffffff70;
         }
     }
 }

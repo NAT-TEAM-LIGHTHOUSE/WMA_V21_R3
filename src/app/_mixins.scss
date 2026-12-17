@@ -63,6 +63,7 @@
             display: inline-block;
             height: 21px !important;
               margin: 3px 0px;
+                  color: var(--text-dark);
         }
     }
 }
@@ -372,6 +373,8 @@
 
     //   .left2-title .action-btn-section,
       .kpi_frametab6-4,
+      .kpi_frametab12-6,
+      .kpi_frametab12-4,
       .kpi_frametab12-8,
       .kpi_frametab_dash{
         .code-btn[name="information-circle-outline"]{
@@ -964,12 +967,17 @@ app-my-tab{
  
 //display_table details
 @mixin tableDetails(){
+    .modal-body{
+     app-doubleclick ion-toolbar{
+        --background: var(--white);
+      }
+    }
     .table_modal {
        
       
         ion-title {
           font-size: var(--font16);
-          color: #1c1c1c;
+          color: var(--text-dark);
           text-align: left;
           font-weight: 700;
         }
@@ -1026,7 +1034,7 @@ app-my-tab{
           tbody {
             tr {
               &:nth-child(even) {
-                background-color: whitesmoke;
+                background-color:#f5f5f569;
               }
             }
           }
@@ -1181,6 +1189,7 @@ app-my-tab{
         .inner-padding {
             --padding-start: 0px !important;
             --padding-end: 0px !important;
+            --background: var(--white); 
         }
        
     }
@@ -2073,13 +2082,13 @@ app-frame-external-iframe:has(.active_fullscreen),
        top: 0px !important;
        bottom: 0 !important;
        left:0px !important;
-       background: #ffffff;
+       background: var(--white) ;
        height: 100% !important;
        width: 100% !important;
        padding-top: 45px !important;
 .offcanvas-body{
     .bg-shrink {
-        --background: #ffffff !important;
+        --background: var(--white) !important;
        }
 }
 
@@ -3311,9 +3320,9 @@ ion-toolbar.ios ion-buttons[slot=end]{
     right: 0 !important;
     bottom: 0 !important;
     padding: 40px 15px 10px 15px !important;
-    background: #efefef !important;
+    background: var(--white) !important;
     .bg-shrink {
-        --background: #efefef !important;
+        --background: var(--white) !important;
     }
     .new-reminder {
         top: 48px !important;
@@ -3388,9 +3397,9 @@ ion-toolbar.ios ion-buttons[slot=end]{
     right: 0 !important;
     bottom: 0 !important;
     padding: 10px 15px !important;
-    background: #efefef !important;
+    background: var(--white) !important;
     .bg-shrink {
-        --background: #efefef !important;
+        --background: var(--white) !important;
     }  
     .offcanvas-body {
         scrollbar-width: none;
