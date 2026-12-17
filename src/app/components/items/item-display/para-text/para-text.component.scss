@@ -33,6 +33,7 @@
 .timeline-p{
     // font-size: var(--font14);
     font-weight: 500;
+    color: var(--text-dark);
    
 }
 // .timeline-p{
@@ -136,6 +137,7 @@
         align-items: center;
         ion-label{
           font-weight: 500;
+          color: var(--text-dark);
         }
       }
     }

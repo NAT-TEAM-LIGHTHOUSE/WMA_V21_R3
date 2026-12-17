@@ -11,9 +11,9 @@
 //    }
 // }
 .static_collapse{
-  background: #ffffff;
+  background: var(--white);
     padding: 5px 10px;
-    border: 1px solid #cdcdcd;
+    border: 1px solid #cdcdcda9;
     margin: 5px 3px;
     border-radius: 3px;
 }
@@ -21,12 +21,12 @@
 
 .topinput_header{
   margin: 0px 5px 0px 5px;
-  border: 1px solid #dbdbdb;
+  border: 1px solid #dbdbdbb0;
   border-radius: 3px;
   overflow: hidden;
   .topinput{
     display: flex;
-    background: #fff;
+    background: var(--white);
     border: 0px solid #d9d9d9;
     height: var(--globtn);
     align-items: center;
@@ -38,16 +38,14 @@
       font-size: var(--font13);
       --padding-bottom:0px;
       --padding-top:0px;
-
-
-      
+      color: var(--text-dark); 
     }
 
     
     ion-button{
       cursor: pointer;
-     --background:#ffffff;
-     background:#ffffff;
+     --background:var(--white);
+     background:var(--white);
      color:var(--blackNew);
      --padding-start: 5px;
      --padding-end: 5px;
@@ -55,8 +53,8 @@
       --box-shadow:none;
       width:25px;
       &:hover{
-        --background:#ffffff !important;
-     background:#ffffff !important;
+        --background:var(--white) !important;
+     background:var(--white) !important;
      color:var(--blackNew) !important;
       }
     }
@@ -66,7 +64,7 @@
     margin: 0px 0px 0px 0px;
     width: auto;
     font-weight: 500 !important;
-    --background: #ededed;
+    --background: #ededed7d;
      color: var(--blackNew);
      --border-radius: 0px !important;
     &:hover{
@@ -1239,8 +1237,8 @@ blockquote {
     right: 61px;
     width: 212px;
    // height:100%;
-    background: #ffffff;
-    box-shadow: 0px 2px 22px #d7d7d7 !important;
+    background: var(--white);
+    box-shadow: 0px 2px 22px #d7d7d7ce !important;
     border-radius: 5px;
     display: flex;
     flex-direction: column;

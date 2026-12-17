@@ -30,6 +30,15 @@
 &:has(.theme-black){
    --bgtheme-default: #444444 !important;
 }
+app-usersetting,
+app-appkey-validation-new,
+app-login{
+  --blackNew:#242424;
+  --form-label: var(--blackNew);
+  --primary-text-color:var(--blackNew);
+  --white:#ffffff;
+}
+
 
 --font9:0.563rem; //var(--font9)
 --font10:0.625rem; //var(--font10)
@@ -764,7 +773,7 @@
 }
 
  .theme-black {
-    --blackNew:#ffffff;
+    --blackNew:#e0e0e3;
     --bgtheme-default:#444444;
     --table-bg-header: #636363;
     --table-border: #CDCDCD;
@@ -773,7 +782,7 @@
     --table-icon-color: #bacde1;
     --table-highlighter-color: #bacde1;
     --table-row-color: #bacde1;
-    --table-active:#fdfcb296;
+    --table-active:#4d87e4;
     // table end
 
     // border start
@@ -792,27 +801,27 @@
     --sidebar-primary-icon-bg: #181818;
     --sidebar-primary-icon-text: #f5f5f5;
     --sidebar-primary-icon-hover-bg: #faf6e09c;
-    --sidebar-primary-icon-hover-text: #e9e633fb;
+    --sidebar-primary-icon-hover-text: #4d87e4;
   
 
-    --ion-color-primary: #eac007;
+    --ion-color-primary: #2E6ADF;
     --ion-color-secondary: #e9e9e9;
     --toolbar:#7a7a7a;
-    --blue-new: #eac007;
+    --blue-new: #2E6ADF;
     --blue: #111111;
-    --blue-light-1: #f5fc9d5e;
-    --blue-light-2: #f9feb05e;
+    --blue-light-1: #9dbefc5e;
+    --blue-light-2: #b0d2fe5e;
     // --blue-light-2: #f0a4a4;
-    --blue-light-4: #e6feb04a;
-    --blue-light-5: #fcfde66b;
-    --blue-light-6: #fffff1ad;
-    --text-dark: var(--blackNew);
+    --blue-light-4: #b0d4fe4a;
+    --blue-light-5: #e6f2fd6b;
+    --blue-light-6: #f1f8ff73;//#f1f8ffad;
+    --text-dark: #ffffff;
     --text-light-1: #ebeaea;
     --blue-bg-light: rgba(245, 245, 245, 0.19);
     --grey: #98a2ae;
     --grey-4: #d5d5d5;
     --form-label: #f0efef;
-    --grey-5: #d5d5d5;
+    --grey-5:#868686; //#d5d5d5;
     --dark-grey-0: #6a7077;
     --dark-grey-1: #35383c;
     --dark-grey-2: #505f6e;
@@ -842,10 +851,57 @@
     --dark-red:#b62731;
     --red:#ff0000;
     --green:#2ccc32;
+
+      --chart-text-color: #f8f9fa;
+  --chart-grid-color: #495057;
+  --chart-background: #212529;
+  --chart-tooltip-bg: #343a40;
+
+
+
+
+/* Light theme */
+.amCharts {
+  filter: none;
+}
+
+/* Dark theme */
+ .amCharts {
+  filter: invert(0.94) hue-rotate(180deg);
+}
+
+.amCharts {
+  color-scheme: dark;
+}
+
+ .amCharts svg text {
+  fill: #f8f9fa;
+}
+
+ .amCharts svg line {
+  stroke: #495057;
+}
+
+
+
+
     
+table .tfooter tr td{
+  background:#484848 !important;
+}
+.tab-menu-large .img-container .img-circle img{
+  filter:invert(1);
+}
+
+    .alert-wrapper{
+      background: var(--white);
+    }
+   .api_button_section img {
+    filter: brightness(1) invert(0);
+   }
 
     .theme-segment {
-        .red-theme-btn {
+        .black-theme-btn {
           &::before {
             content: "";
             position: absolute;
@@ -945,6 +1001,15 @@ background: var(--table-bg-header) !important;
 
 .global_search_table table tr:nth-child(even) {
     background: rgb(60 60 60) !important;
+}
+
+.left2-title img{
+  filter: invert(1);
+}
+app-para-text{
+  ion-label img{
+    filter: invert(1);
+  }
 }
 
 }

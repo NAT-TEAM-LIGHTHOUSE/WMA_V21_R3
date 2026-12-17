@@ -17,8 +17,8 @@
              text-overflow: ellipsis;
              overflow: hidden;
              width: 100%;
-             background: #f9f9f9;
-             border-bottom: 1px solid #f3f3f3;
+             background: var(--white);
+             border-bottom: 1px solid #f3f3f3a6;
 
              &:hover{
                 background-color: var(--blue-light-4);
@@ -34,7 +34,7 @@
 
 
         li:first-child{ 
-            background: #e7e7e7 !important;
+            background: #a9a9a9 !important;
             padding-left: 5px;
             padding: 25px 0px 7px 14px !important;
             position: sticky;

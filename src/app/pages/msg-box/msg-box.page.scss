@@ -1,3 +1,8 @@
+ion-content{
+    --background: var(--white);
+    background: var(--white);
+}
+
 .alert-box{
     text-align: center;
     margin: 0px 0px 0px 0px;
@@ -5,6 +10,7 @@
     position: relative;
     border: 2px solid var(--dark-gray);
     border-radius: 2px;
+    background: var(--white);
 
 }
 .model-msg{

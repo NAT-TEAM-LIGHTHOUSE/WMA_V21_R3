@@ -96,7 +96,7 @@
 }
 ::-webkit-scrollbar {
     width: 8px ;
-    height: 12px !important;
+    height: 10px !important;
 }
 ::-webkit-scrollbar-track {
     background: #ebebeb !important
@@ -451,7 +451,7 @@ ion-toolbar.ios {
         overflow-y: visible;
         height: 100%;
         padding: 5px 5px 0px 5px;
-        background: #fff;
+        background: var(--white);
 
         //      &::before
         // {

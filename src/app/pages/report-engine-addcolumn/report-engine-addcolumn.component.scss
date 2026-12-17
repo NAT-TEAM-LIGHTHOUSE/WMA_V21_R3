@@ -82,6 +82,7 @@ th{
    }
    td{
     padding:8px 10px;
+    color:var(--text-dark);
     // ion-checkbox{
     //     margin-bottom: -7px;
     // }
@@ -96,6 +97,7 @@ th{
     border: 1px solid #dddddd;
     border-radius: 5px;
     margin: 0px 8px 0px 0px;
+    color: var(--text-dark);
     }
     ion-icon{
         font-size: var(--font13);

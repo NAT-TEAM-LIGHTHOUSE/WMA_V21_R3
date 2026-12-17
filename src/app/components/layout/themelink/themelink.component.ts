@@ -54,7 +54,10 @@ fontSizeArray = [
       class: "pink-theme-btn",
       value: "theme-Aquablue"
     },
-    
+    {
+      class: "black-theme-btn",
+      value: "theme-black"
+    },
     // {
     //   class: "yellow-theme-btn",
     //   value: "theme-yellow"
@@ -82,6 +85,10 @@ fontSizeArray = [
     {
       class: "voilet-bgtheme-btn",
       value: "bgtheme-voilet"
+    },
+    {
+      class: "black-bgtheme-btn",
+      value: "bgtheme-black"
     },
     // {
     //   class: "pink-bgtheme-btn",
@@ -117,7 +124,7 @@ fontSizeArray = [
     },
     {
       class: "mordern-leagacy75-btn",
-      value: "mordern-leagacy75",
+      value: "mordern-leagacy mordern-leagacy75",
       theme: "theme-red",
       title: "Lighthouse Mordern-Leagacy Theme"
     }

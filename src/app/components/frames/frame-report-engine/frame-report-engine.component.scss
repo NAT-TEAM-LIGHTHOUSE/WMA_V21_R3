@@ -11,7 +11,7 @@
     --box-shadow: none;
     position: absolute;
     left: -16px;
-    top: -11px;
+    // top: -11px;
 
 }
 
@@ -30,7 +30,7 @@
     }
 
     &_tab {
-        background: #ffffff;
+        background: var(--white);
         .summary_tab_icon{
             width: 20px !important;
             height: 20px !important;
@@ -152,9 +152,10 @@
             &_action {
                 opacity: 0;
                 display: flex;
+                align-items: center;
                 width: 100px;
                 margin-left: -35px;
-                background: #f4f4f4;
+                // background: rgba(239, 239, 239, 0.6784313725);
                 z-index: 9;
 
                 ion-icon {
@@ -432,9 +433,10 @@
             font-weight: 500;
             box-shadow: none !important;
             background: none;
+            color:var(--text-dark);
             border-bottom: 1px solid #dddddd;
            position: relative;
-           background: #efefef;
+           background: #efefef7d;
             &::after{
                 position: absolute;
     width: 15px;
@@ -450,6 +452,7 @@
     .accordion-item{
         border-radius: 0px;
         border:0px !important;
+        background: var(--white);
     }
     .accordion-body{
         padding:0px 0px;
@@ -494,7 +497,7 @@
             font-size: var(--font13);
             margin: 0px 5px;
             padding: 5px;
-            background: #ededed;
+            background: #dddddda8;
             white-space: nowrap;
             text-overflow: ellipsis;
             overflow: hidden;

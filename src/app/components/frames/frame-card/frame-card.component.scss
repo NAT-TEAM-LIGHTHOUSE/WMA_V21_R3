@@ -139,7 +139,7 @@ border-radius: 3px;
         border: 1px solid #c1c1c1;
         padding: 3px;
         border-radius: 4px !important;
-        background: #fff ;
+        background: var(--white) ;
       }
       &:hover{
         ion-icon{

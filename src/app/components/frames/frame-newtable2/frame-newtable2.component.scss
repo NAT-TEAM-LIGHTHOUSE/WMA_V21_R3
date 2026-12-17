@@ -136,7 +136,7 @@ height:28px;
 }
 
 .table-frame-filter {
-  background-color: #ffffff;
+  background-color: var(--white);
  // height: 35px;
   //display: grid;
 
@@ -231,7 +231,7 @@ height:28px;
                 border: 1px solid #c1c1c1;
                 padding: 3px;
                 border-radius: 4px !important;
-                background: #fff ;
+                background: var(--white) ;
               }
 
               &:hover{
@@ -687,7 +687,7 @@ margin:0px 0px !important;
   //  white-space: nowrap !important;
     min-height: 1.5rem !important;
     height: 1.5rem !important;
-    padding: 0px 5px ;
+    padding: 2px 5px ;
     border-width: 0px 0px 0px 0;
     border-color: var(--table-border);
     color: var(--blackNew);
@@ -704,6 +704,7 @@ margin:0px 0px !important;
     ion-label{
       font-size: var(--font12) !important;
     font-weight: 400 ;
+        color: var(--text-dark);
     }
      table td{
       border:0px !important;
@@ -1082,7 +1083,7 @@ background: #949494 !important;
       position: fixed;
       bottom: 21px;
       left: 0px;
-      background-color: #f5f5f5;
+      background-color: rgb(245 245 245 / 66%);
       display: flex;
       align-items: center;
       padding: 1px 7px;
@@ -1155,7 +1156,7 @@ background: #949494 !important;
 table td {
 min-height: 1rem !important; 
 height: 1rem !important;
-padding: 0px 5px !important;
+padding: 2px 5px !important;
 }
 }
 @media only screen and (min-width:1280px) and (max-width:1366px){
