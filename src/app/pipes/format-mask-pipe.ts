@@ -6,11 +6,11 @@ import { LhsLibService } from '../services/lhs-lib.service';
 })
 @Pipe({
   name: 'formatMask',
-  standalone : true
+  standalone: true
 })
 export class FormatMaskPipe implements PipeTransform {
 
- symbolArr = [",", "~", " ", "!", "@", "#", "$", "%", "^", "&", "*", "-", "=", "|", ":", "/", "?"];
+  symbolArr = [",", "~", " ", "!", "@", "#", "$", "%", "^", "&", "*", "-", "=", "|", ":", "/", "?"];
 
 
   private lhs_lib: LhsLibService
@@ -79,16 +79,16 @@ export class FormatMaskPipe implements PipeTransform {
         value = value.toString();
         if (value && value.indexOf(formatSymbol) > -1) {
           value = value.replaceAll(formatSymbol, "");
-        } else {
-          if (value && value.indexOf(formatSymbol) > -1) {
-            value = value.replaceAll(formatSymbol, "");
-          }
+        }
+      } else {
+        if (value && value.indexOf(formatSymbol) > -1) {
+          value = value.replaceAll(formatSymbol, "");
         }
       }
 
       if (value < 0) {
         // value = -1 * value;
-        value = value.replace("-","");
+        value = value.replace("-", "");
         isNegative = true;
       }
 

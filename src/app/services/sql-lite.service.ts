@@ -63,7 +63,7 @@ export class SqlLiteService {
   }
 
   getById(id, table): Promise<any> {
-    console.log("checking in local db");
+    // console.log("checking in local db");
     return new Promise((resolve, reject) => {
       if ((this.platform.is('android') || this.platform.is('ios')) && this.dbInstance) {
         this.dbInstance.executeSql(`SELECT * FROM ${table} WHERE id = ?`, [id]).then(res => {
@@ -428,7 +428,7 @@ export class SqlLiteService {
   }
 
   getLocalById(id, table): Promise<any> {
-    console.log("checking in local db");
+    // console.log("checking in local db");
     return new Promise((resolve, reject) => {
       if ((this.platform.is('android') || this.platform.is('ios')) && this.dbInstance) {
         this.dbInstance.executeSql(`SELECT * FROM ${table} WHERE id like ?`, ['%' + id + '%']).then(res => {

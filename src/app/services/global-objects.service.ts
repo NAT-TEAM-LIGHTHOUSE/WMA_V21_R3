@@ -2513,16 +2513,16 @@ export class GlobalObjectsService {
 
   async converToBase64(file: any): Promise<string> {
     try {
-      console.log('file:', file);
-      console.log('file type:', typeof file);
-      console.log('is Blob:', file instanceof Blob);
-      console.log('file size:', file.size);
-      console.log('file name:', file.name);
-      console.log('file type:', file.type);
+      // console.log('file:', file);
+      // console.log('file type:', typeof file);
+      // console.log('is Blob:', file instanceof Blob);
+      // console.log('file size:', file.size);
+      // console.log('file name:', file.name);
+      // console.log('file type:', file.type);
 
       const arrayBuffer = await file.arrayBuffer();
 
-      console.log('arrayBuffer size:', arrayBuffer.byteLength);
+      // console.log('arrayBuffer size:', arrayBuffer.byteLength);
 
       const bytes = new Uint8Array(arrayBuffer);
 
@@ -2541,8 +2541,8 @@ export class GlobalObjectsService {
       const result =
         `data:${file.type || 'application/pdf'};base64,${base64}`;
 
-      console.log('Base64 created');
-      console.log('Base64 length:', result.length);
+      // console.log('Base64 created');
+      // console.log('Base64 length:', result.length);
 
       return result;
 

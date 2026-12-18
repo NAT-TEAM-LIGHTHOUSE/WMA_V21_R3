@@ -6,23 +6,23 @@ import { LhsLibService } from '../services/lhs-lib.service';
 // })
 @Pipe({
   name: 'inputFormatMask',
-    standalone: true
+  standalone: true
 })
 export class InputFormatMaskPipe implements PipeTransform {
   symbolArr = [",", "~", " ", "!", "@", "#", "$", "%", "^", "&", "*", "-", "=", "|", ":", "/", "?"];
 
   private lhs_lib: LhsLibService;
-  
 
-  constructor(private injector: Injector) { 
-    
+
+  constructor(private injector: Injector) {
+
   }
 
   transform(value: any, input: any): any {
     let isNegative: boolean = false;
     if (!value) return value;
 
-    if(!this.lhs_lib){
+    if (!this.lhs_lib) {
       this.lhs_lib = this.injector.get(LhsLibService)
     }
 
@@ -40,8 +40,8 @@ export class InputFormatMaskPipe implements PipeTransform {
         new_format_mast = '999999,99,99,999';
       } else if (G_AMT_FORMAT == 'M') {
         new_format_mast = '99999,999,999,999';
-      } 
-      else if(G_CURRENCY_DECIMAL){
+      }
+      else if (G_CURRENCY_DECIMAL) {
         new_format_mast = new_format_mast.split(".")[0];
       }
 
@@ -65,7 +65,7 @@ export class InputFormatMaskPipe implements PipeTransform {
 
 
 
-    
+
     let isValid = true;
 
     if (formatMast && value != undefined && value != null) {
@@ -80,25 +80,25 @@ export class InputFormatMaskPipe implements PipeTransform {
           }
         }
 
-      
 
-         if (typeof (value) == 'number') {
+
+        if (typeof (value) == 'number') {
           value = value.toString();
           if (value && value.indexOf(formatSymbol) > -1) {
             value = value.replaceAll(formatSymbol, "");
-          } 
-        } else {
-            if (value && value.indexOf(formatSymbol) > -1) {
-              value = value.replaceAll(formatSymbol, "");
-            }
           }
+        } else {
+          if (value && value.indexOf(formatSymbol) > -1) {
+            value = value.replaceAll(formatSymbol, "");
+          }
+        }
 
 
-         if (value < 0) {
-        // value = -1 * value;
-        value = value.replace("-","");
-        isNegative = true;
-      }
+        if (value < 0) {
+          // value = -1 * value;
+          value = value.replace("-", "");
+          isNegative = true;
+        }
 
         let d = value.replaceAll(formatSymbol, "").split(".")[0];
         let format = formatMast;
@@ -173,10 +173,10 @@ export class InputFormatMaskPipe implements PipeTransform {
           }
         }
 
-       if (isNegative) {
-        // wholeVal = (parseFloat(wholeVal) * -1).toString();
-        wholeVal = "-" + wholeVal;
-      }
+        if (isNegative) {
+          // wholeVal = (parseFloat(wholeVal) * -1).toString();
+          wholeVal = "-" + wholeVal;
+        }
 
         if (formatMast.indexOf(".") > -1) {
           tempValue = wholeVal + "." + decimalVal;
@@ -184,7 +184,7 @@ export class InputFormatMaskPipe implements PipeTransform {
           tempValue = wholeVal;
         }
 
-        
+
         return { value: tempValue, isValid: isValid };
       } else if (input.datatype && input.datatype.includes('VARCHAR')) {
         let str = "";

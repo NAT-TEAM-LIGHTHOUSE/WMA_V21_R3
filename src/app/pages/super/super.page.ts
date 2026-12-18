@@ -7470,7 +7470,7 @@ export class SuperPage implements OnInit, OnDestroy {
           // c = c.replaceAll("event.", "ev.");
           c = c.replaceAll("this.", "supercomp.");
           let fun = this.dynamic_func.registerFunction(c)
-          console.log(fun);
+          // console.log(fun);
           //  c = c.replaceAll("oajs", "ajs");
           //   c = c.replaceAll("gajs", "ajs");
           // console.log(c);
@@ -7534,9 +7534,9 @@ export class SuperPage implements OnInit, OnDestroy {
           event = { ...event };
           // c = c.replaceAll("event.", "ev.");
           c = c.replaceAll("this.", "supercomp.");
-          console.log(c);
+          // console.log(c);
           let fun = this.dynamic_func.registerFunction(c)
-          console.log(fun);
+          // console.log(fun);
           // eval.call(this, c);
         } catch (err) {
           alert(err);
