@@ -385,6 +385,11 @@ export class AppComponent {
       this.globalObjects.getLocalDBData = !this.globalObjects.toggleDevloperMode();
       this.cdEngine.detect();
     };
+    const setDeveloperMode = (enabled: boolean) => {
+      this.globalObjects.toggleDevloperMode.set(enabled);
+      this.globalObjects.getLocalDBData = !enabled;
+      this.cdEngine.detect();
+    };
 
     if (this.isDefaultDeveloperModeEnvironment()) {
       toggleDeveloperMode();
@@ -396,8 +401,13 @@ export class AppComponent {
       return;
     }
 
+    if (this.globalObjects.toggleDevloperMode()) {
+      setDeveloperMode(false);
+      return;
+    }
+
     this.globalObjects.approveStatus = false;
-    this.globalObjects.getUserRights(toggleDeveloperMode);
+    this.globalObjects.getUserRights(() => setDeveloperMode(true));
 
     // this.cdr.detectChanges();
 
@@ -409,7 +419,7 @@ export class AppComponent {
     }
 
     const url = window.location.href.toString();
-    return ["TOOL", "UAT", "TEST", "DEV", "localhost"].some(environment => url.includes(environment));
+    return ["TOOL", "UAT", "TEST", "DEV"].some(environment => url.includes(environment));
   }
 
 

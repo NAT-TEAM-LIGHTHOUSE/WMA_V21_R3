@@ -203,21 +203,6 @@ msgShowotpEM_2FA:boolean=false
   
 
 
-    if (this.globalObjects.simpleLoginProcess) {
-      url = 'login?userId=' + (this.loginCredentials.user_code).trim() + '&password=' + encodeURIComponent(encyprtPassword) +
-        '&deviceId=' + encodeURIComponent(this.globalObjects.device.uuid) + '&deviceName=' + encodeURIComponent(this.globalObjects.device.model)
-        + '&notificationToken=' + encodeURIComponent(token) + "&appKey=" + appKey + "&appkeyValidationFlag=" + deviceValidation + "&OTPFlag=" + loginFlag
-        + "&entityCodeStr=" + encodeURIComponent(entityCodeStr) + "&appCode=" + encodeURIComponent(this.globalObjects.getLocallData('appCode'))
-        + "&latitude=" + encodeURIComponent(latitude) + "&longitude=" + encodeURIComponent(longitude) + "&platform=" + encodeURIComponent(platform)
-        + "&location=" + encodeURIComponent(JSON.stringify(loc_address)) + "&appName=" + encodeURIComponent(this.globalObjects.wmaAppName) + "&callingType=APPKEY_LOGIN" +"&loginUrl="+ (this.globalObjects.loginUrl);
-    } else {
-      url = 'validateUser?userId=' + (this.loginCredentials.user_code).trim() + '&password=' + encodeURIComponent(encyprtPassword) +
-        '&deviceId=' + encodeURIComponent(this.globalObjects.device.uuid) + '&deviceName=' + encodeURIComponent(this.globalObjects.device.model)
-        + '&notificationToken=' + encodeURIComponent(token) + "&appKey=" + appKey + "&appkeyValidationFlag=" + deviceValidation + "&OTPFlag=" + loginFlag
-        + "&entityCodeStr=" + encodeURIComponent(entityCodeStr) + "&appCode=" + encodeURIComponent(this.globalObjects.getLocallData('appCode'))
-        + "&latitude=" + encodeURIComponent(latitude) + "&longitude=" + encodeURIComponent(longitude) + "&platform=" + encodeURIComponent(platform)
-        + "&location=" + encodeURIComponent(JSON.stringify(loc_address)) + "&appName=" + encodeURIComponent(this.globalObjects.wmaAppName) + "&callingType=PARENT_APPKEY_LOGIN" + "&loginUrl=" + (this.globalObjects.loginUrl);
-    }
 
 if(this.globalObjects.epaCheckFlag){
     let deviceName = this.globalObjects.device.model ? this.globalObjects.device.model : this.globalObjects.epaData.deviceName;
@@ -241,6 +226,23 @@ let epaFlag = this.globalObjects.epaCheckFlag ? 'T' : 'F';
      + "&latitude=" + encodeURIComponent(latitude) + "&longitude=" + encodeURIComponent(longitude) + "&platform=" + encodeURIComponent(platform)
      + "&location=" + encodeURIComponent(JSON.stringify(loc_address)) + "&appName=" + encodeURIComponent(this.globalObjects.wmaAppName) + "&callingType=PARENT_APPKEY_LOGIN" + "&loginUrl=" + (this.globalObjects.loginUrl);
  }
+}else{
+    if (this.globalObjects.simpleLoginProcess) {
+      url = 'login?userId=' + (this.loginCredentials.user_code).trim() + '&password=' + encodeURIComponent(encyprtPassword) +
+        '&deviceId=' + encodeURIComponent(this.globalObjects.device.uuid) + '&deviceName=' + encodeURIComponent(this.globalObjects.device.model)
+        + '&notificationToken=' + encodeURIComponent(token) + "&appKey=" + appKey + "&appkeyValidationFlag=" + deviceValidation + "&OTPFlag=" + loginFlag
+        + "&entityCodeStr=" + encodeURIComponent(entityCodeStr) + "&appCode=" + encodeURIComponent(this.globalObjects.getLocallData('appCode'))
+        + "&latitude=" + encodeURIComponent(latitude) + "&longitude=" + encodeURIComponent(longitude) + "&platform=" + encodeURIComponent(platform)
+        + "&location=" + encodeURIComponent(JSON.stringify(loc_address)) + "&appName=" + encodeURIComponent(this.globalObjects.wmaAppName) + "&callingType=APPKEY_LOGIN" +"&loginUrl="+ (this.globalObjects.loginUrl);
+    } else {
+      url = 'validateUser?userId=' + (this.loginCredentials.user_code).trim() + '&password=' + encodeURIComponent(encyprtPassword) +
+        '&deviceId=' + encodeURIComponent(this.globalObjects.device.uuid) + '&deviceName=' + encodeURIComponent(this.globalObjects.device.model)
+        + '&notificationToken=' + encodeURIComponent(token) + "&appKey=" + appKey + "&appkeyValidationFlag=" + deviceValidation + "&OTPFlag=" + loginFlag
+        + "&entityCodeStr=" + encodeURIComponent(entityCodeStr) + "&appCode=" + encodeURIComponent(this.globalObjects.getLocallData('appCode'))
+        + "&latitude=" + encodeURIComponent(latitude) + "&longitude=" + encodeURIComponent(longitude) + "&platform=" + encodeURIComponent(platform)
+        + "&location=" + encodeURIComponent(JSON.stringify(loc_address)) + "&appName=" + encodeURIComponent(this.globalObjects.wmaAppName) + "&callingType=PARENT_APPKEY_LOGIN" + "&loginUrl=" + (this.globalObjects.loginUrl);
+    }
+
 }
 
 
