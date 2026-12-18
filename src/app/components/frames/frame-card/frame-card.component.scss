@@ -1338,3 +1338,37 @@ p{
    display: initial !important;
 }
 }
+
+.card-collapse {
+  .card_main_body {
+    border: 1px solid #d4d4d4ab;
+    border-radius: 10px;
+   overflow: hidden;
+  }
+
+  .card_main_body_header {
+    padding: 10px;
+    background: var(--blue-light-4);
+
+    p,h6{
+     color: var(--text-dark);
+    }
+    
+  }
+
+  .right_body ion-icon {
+    margin: 0px !important;
+    width: 25px;
+    height: 25px;
+    text-align: center;
+    border-radius: 5px;
+    font-size: 1.3em;
+    line-height: 28px !important;
+    color: var(--blue-new);
+    position: relative;
+    background: var(--blue-light-5);
+    cursor: pointer;
+    border: 1px solid #bababab0;
+  }
+
+}
