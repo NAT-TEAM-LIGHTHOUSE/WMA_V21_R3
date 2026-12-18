@@ -89,7 +89,7 @@ export class GlobalObjectsService {
   public fontype = "";
   public networkType: any;
   public networkSpeed: any;
-  public dataEncryptFlag: boolean = true;
+  public dataEncryptFlag: boolean = false;
   public epaCheckFlag : boolean = false;
   isRecording: boolean = false;
   speechdata: string;
@@ -161,7 +161,7 @@ export class GlobalObjectsService {
   summaryPlainData: any = [];
   attachmentArr: any = [];
   sidemenuDate: any;
-  simpleLoginProcess: boolean = true; //(true)=> for Appkey login process && (false)=> jump to direct login page like ARS / jyoti
+  simpleLoginProcess: boolean = false; //(true)=> for Appkey login process && (false)=> jump to direct login page like ARS / jyoti
   // parentAppkey = "MIEPLESS";
   // parentAppkey = "MIEPLESS";
   // parentAppkey = "L.NOVAWMA";
@@ -182,7 +182,7 @@ export class GlobalObjectsService {
   // parentAppkey = "KISCOESS";
   // parentAppkey = "NOVA";
   // parentAppkey ="VILV72";
-  parentAppkey = "L.V7CERP";
+  parentAppkey = "D.WMANAT";
   // parentAppkey = "TPCLCRM";
   //  parentAppkey = "METAERPPO";
 
