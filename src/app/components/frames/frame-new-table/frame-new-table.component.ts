@@ -5025,8 +5025,8 @@ export class FrameNewTableComponent implements OnInit, AfterViewInit, DoCheck {
     // let tableidAi=fullscreen_idai+"table";
 
     if (statusai == '1') {
-      this.col9 = "4";
-      this.col6 = "8";
+      this.col9 = "4"; 
+      this.col6 = "8"; 
       this.isAIUsed = true;
       let elementai = document.getElementById(fullscreen_idai);
       // this.chatMessages.push({ sender: 'ai', text: '"Welcome to TableGPT! Explore table' });
