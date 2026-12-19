@@ -1000,9 +1000,9 @@
     </ng-container>
 
   </ion-col>
-  <ion-col size="3" class="ai_section" style="display: none;">
+  <ion-col [size]="col6" class="ai_section" style="display: none;">
     <ng-container *ngIf="isAIUsed">
-      <app-frame-ai-data [frame]="frametable" [selectedText]="selectedText"></app-frame-ai-data>
+      <app-frame-ai-data [frame]="frametable" [selectedText]="selectedText" (emitpassai)="frameaiSize($event)"></app-frame-ai-data>
     </ng-container>
   </ion-col>
 </ion-row>

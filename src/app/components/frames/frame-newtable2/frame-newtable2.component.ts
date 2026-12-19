@@ -99,6 +99,7 @@ export class FrameNewtable2Component implements OnInit, AfterViewInit {
   private longPressTimer: any;
   loading: boolean = false;
   col9: any;
+  col6: any = '8';
   loadMoreFlag: string;
   summaryRow: any[];
 
@@ -4983,7 +4984,19 @@ export class FrameNewtable2Component implements OnInit, AfterViewInit {
     this.emitPass.emit(event)
   }
 
+  frameaiSize(event) {
+    // alert(event.expand_flag);
+    //console.log("event ai ",event.expand_flag);
+    if (event.expand_flag == true) {
+      this.col9 = 8;
+      this.col6 = 4;
+    } else {
 
+      this.col9 = 4;
+      this.col6 = 8;
+
+    }
+  }
   aifullScreen(frametable: any, statusai) {
     // console.log(frametable);
     // this.frametable=JSON.parse(JSON.stringify(frametable));
@@ -4993,7 +5006,8 @@ export class FrameNewtable2Component implements OnInit, AfterViewInit {
     // let tableidAi=fullscreen_idai+"table";
 
     if (statusai == '1') {
-      this.col9 = "9";
+        this.col9 = "4"; 
+      this.col6 = "8"; 
       this.isAIUsed = true;
       let elementai = document.getElementById(fullscreen_idai);
       // this.chatMessages.push({ sender: 'ai', text: '"Welcome to TableGPT! Explore table' });
@@ -5016,6 +5030,7 @@ export class FrameNewtable2Component implements OnInit, AfterViewInit {
       document.getElementById(fullscreen_idai + "aiscreen_btn2").style.border = "2px solid #2e6adf";
     } else {
       this.col9 = "";
+      this.col6 = "";
       let elementai = document.getElementById(fullscreen_idai);
       //  this.chatMessages = [];
       //  tableidAi="";
