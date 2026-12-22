@@ -1190,7 +1190,7 @@ export class SuperPage implements OnInit, OnDestroy {
       reqData.wscp.g_theme_name = (this.globalobjects.appLayout == 'mordern-leagacy' || this.globalobjects.appLayout == 'mordern-leagacy75') ? 'MODERN' : 'LEGACY';
 
       return new Promise((resolve, reject) => {
-        this.dataService.postData("S2U", reqData).then(async(res: any) => {
+        this.dataService.postData("S2U", reqData).then(async (res: any) => {
           let data: any = res;
           if (data.responseStatus && data.responseStatus.includes("success")) {
             this.object_arr = data.responseData;
@@ -5013,14 +5013,14 @@ export class SuperPage implements OnInit, OnDestroy {
           if (componentProps.activeTabIndex == index) {
             for (let dt of this.lhs_lib.adata) {
               if (index == dt.index) {
-                dt.breadcrumbBar.push({ ...this.breadCrumsuper, iud_seqid: this.object_mast.iud_seqid, ...(componentProps.page_no ? {currentpageNo: componentProps.page_no} : {page_no: true}) })
+                dt.breadcrumbBar.push({ ...this.breadCrumsuper, iud_seqid: this.object_mast.iud_seqid, ...(componentProps.page_no ? { currentpageNo: componentProps.page_no } : { page_no: true }) })
               }
             }
           }
         } else if (!tabTag.childNodes[0].hasAttribute("hidden")) {
           for (let dt of this.lhs_lib.adata) {
             if (index == dt.index) {
-              dt.breadcrumbBar.push({ ...this.breadCrumsuper, iud_seqid: this.object_mast.iud_seqid, ...(componentProps.page_no ? {currentpageNo: componentProps.page_no} : {page_no: true}) })
+              dt.breadcrumbBar.push({ ...this.breadCrumsuper, iud_seqid: this.object_mast.iud_seqid, ...(componentProps.page_no ? { currentpageNo: componentProps.page_no } : { page_no: true }) })
             }
           }
         }
@@ -9827,6 +9827,22 @@ export class SuperPage implements OnInit, OnDestroy {
       value = str;
 
     }
+
+    if (value.toLowerCase().indexOf("app_execute_url(") > -1) {
+
+      var regex4 = new RegExp("app_execute_url", "ig");
+      var replace = "this.app_execute_url(event,";
+
+      let str = "";
+      let arr = value.match(regex4);
+      for (let a of arr) {
+        let fun = a + "("
+        str = value.replaceAll(replace, fun).replaceAll(fun, replace);
+      }
+      value = str;
+
+    }
+
     if (value.toLowerCase().indexOf("app_execute_api(") > -1) {
 
       var regex4 = new RegExp("app_execute_api", "ig");
@@ -9871,6 +9887,7 @@ export class SuperPage implements OnInit, OnDestroy {
       value = str;
 
     }
+
 
     if (value.toLowerCase().indexOf("app_execute_batch(") > -1) {
 
@@ -16224,6 +16241,45 @@ export class SuperPage implements OnInit, OnDestroy {
   }
 
 
+  async app_execute_url(event, param) {
+
+    try {
+      await this.dataService.get_url_data(param).then(async (res: any) => {
+        console.log(res);
+
+        let data = res;
+        if (data.responseStatus && data.responseStatus.includes("success")) {
+          let objData: any = {};
+          if (data.responseStatus.toLowerCase().includes("-rc")) {
+            objData.Level1 = this.globalobjects.setPageInfoNoS2U(data.responseData);
+          } else {
+            objData = this.globalobjects.setPageInfo(data.responseData);
+          }
+
+
+
+          if (objData.Level1 && objData.Level1.length > 0 && objData.Level1[0]['status'] == 'J') {
+            await this.generatAllFrameJson(objData.Level1, event);
+            // let data = objData.Level1;
+            // let isRep = data.find(x => x.para_type == 'RE');
+            // if (isRep) {
+            //   this.afterParaFunc(reqData, flag);
+            // }
+
+          }
+
+          if (data.responseHead && data.responseHead.length > 0) {
+            await this.generatAllFrameJson(data.responseHead, event, true);
+          }
+
+        }
+      })
+    } catch (err) {
+      console.log(err);
+    }
+  }
+
+
 
   //   toggleMenu(){
   // //     this.model = !this.model;
@@ -19659,6 +19715,8 @@ export class SuperPage implements OnInit, OnDestroy {
       evLower.includes('ws_call_api(') ||
       evLower.includes('app_execute_api(') ||
       evLower.includes('app_show_frame(') ||
+      evLower.includes('app_execute_url(') ||
+
       evLower.includes('app_execute_batch(') ||
       evLower.includes('app_gsp_service(') ||
       evLower.includes('get_item_search(') ||
@@ -20030,8 +20088,8 @@ export class SuperPage implements OnInit, OnDestroy {
         if (dt.breadcrumbBar && dt.breadcrumbBar.length > 0) {
           if (dt.breadcrumbBar[dt.breadcrumbBar.length - 1].currentpageNo == this.page_no) {
             return true;
-          }else{
-            if(dt.breadcrumbBar[dt.breadcrumbBar.length - 1].page_no && dt.breadcrumbBar[dt.breadcrumbBar.length - 1].apps_page_no == (this.page_no + 1).toString()){
+          } else {
+            if (dt.breadcrumbBar[dt.breadcrumbBar.length - 1].page_no && dt.breadcrumbBar[dt.breadcrumbBar.length - 1].apps_page_no == (this.page_no + 1).toString()) {
               return true;
             }
           }
@@ -20040,7 +20098,7 @@ export class SuperPage implements OnInit, OnDestroy {
         }
       }
     }
-   
+
     return false;
   }
 
@@ -20077,25 +20135,25 @@ export class SuperPage implements OnInit, OnDestroy {
       if (shortkey_name) {
         if (shortkey_name.value && shortkey_name.value.length > 0) {
           if (shortkey_name.value.length == 1) {
-            if(shortkey_name.value[0].isItemActive){
+            if (shortkey_name.value[0].isItemActive) {
               let item = this.lhs_lib.get_item(shortkey_name.value[0].frameSeqid + "." + shortkey_name.value[0].itemName, 'current_record');
               this.globalobjects.toggle_shortcutkey_tooltip.set(false);
               this.itemClicked(item);
             }
           } else {
             let value: any = {};
-             if (this.shortcutkey_count && this.shortcutkey_count.key == combo) {
+            if (this.shortcutkey_count && this.shortcutkey_count.key == combo) {
 
-             }else{
-               this.shortcutkey_count = {
+            } else {
+              this.shortcutkey_count = {
                 key: combo,
                 count: 0
               };
-              
-             }
-            value = this.isShortcutKeyActive(this.shortcutkey_count.count,shortkey_name)
-             
-            if(value && value.isItemActive){
+
+            }
+            value = this.isShortcutKeyActive(this.shortcutkey_count.count, shortkey_name)
+
+            if (value && value.isItemActive) {
               this.lhs_lib.go_item_from_alt(value.frameSeqid + "." + value.itemName, 'current_record', true);
             }
           }

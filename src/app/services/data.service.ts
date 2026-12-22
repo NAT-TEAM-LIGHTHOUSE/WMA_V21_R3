@@ -999,10 +999,11 @@ export class DataService {
         })
     })
   }
-  getDataA(url) {
+  
+  get_url_data(url) {
     return new Promise((resolve, reject) => {
 
-      this.http.get(url, { responseType: 'text' })
+      this.http.get(url)
         .subscribe(data => {
           resolve(data);
         }, err => {

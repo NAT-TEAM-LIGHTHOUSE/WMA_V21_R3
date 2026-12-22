@@ -59,6 +59,8 @@ export class DynamicEventEngine {
     },
 
     app_show_frame: { target: 'app_show_frame', awaitResult: true },
+    app_execute_url: { target: 'app_execute_url', prependEvent: true, awaitResult: true },
+
 
     app_execute_batch: {
       target: 'getData',
@@ -72,7 +74,7 @@ export class DynamicEventEngine {
       defaultArgs: ['gsp_service'],
       awaitResult: true,
     },
-    
+
     get_item_search: { target: 'lhs_lib.get_item_search' },
     set_item_search: { target: 'set_item_search', prependEvent: true },
     set_dp_for_cb: { target: 'set_dp_for_cb' },
@@ -217,7 +219,7 @@ export class DynamicEventEngine {
 
     set_error_msg: { target: 'set_error_msg' },
     remove_error_msg: { target: 'remove_error_msg' },
-    table_export: { target: 'table_export'},
+    table_export: { target: 'table_export' },
   };
 
 

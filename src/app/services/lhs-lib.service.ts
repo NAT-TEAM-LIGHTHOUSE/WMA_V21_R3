@@ -840,7 +840,7 @@ export class LhsLibService {
 
   }
 
-  set_mirror_values(mitem) {
+  set_mirror_values(mitem,isActive?) {
     let mirror_item = [];
     if (mitem.mirrored_items.indexOf(";") > -1) {
       mirror_item = mitem.mirrored_items.split(";");
@@ -872,6 +872,44 @@ export class LhsLibService {
         if (frame.apps_page_frame_seqid && (frame.apps_page_frame_seqid).charAt((frame.apps_page_frame_seqid).length - 1) == 'A' && !(frame.apps_page_frame_seqid).toLowerCase().includes("-para")) { }
         else {
 
+          
+
+          if (frame.tableRows && frame.tableRows.length > 0) {
+            let i = 0;
+            for (let tableData of frame.tableRows) {
+              if ((mitem.apps_page_frame_seqid == frame.apps_page_frame_seqid && mitem.indexcount == i) || (mitem.apps_page_frame_seqid != frame.apps_page_frame_seqid && !isActive)) {
+
+                // for (let itemGroup of tableData) {
+                let itemGroup = tableData[idx.level4Index];
+                if (itemGroup.Level5 && itemGroup.Level5.length > 0) {
+                  for (let item of itemGroup.Level5) {
+                    if (((name == item.apps_item_seqid) || (item.item_name && name && (name.toLowerCase() == item.item_name.toLowerCase())))) {
+                      // item.value = mitem.value;
+                      // item.isValid = true;
+                      // delete item['displaychips'];
+                      // delete item['displayChips'];
+
+                      // if (item.lov_code && item.value && item.click_events_str && item.click_events_str.toLowerCase().indexOf('open_multi_lov') > -1) {
+                      //   item.codeOfValues = item.value;
+                      //   item.displayChips = item.value.split("^");
+                      //   item.fromMulti = true;
+                      // }
+                      // // this.cdEngine.detect(item.apps_item_seqid + '_' + item.indexcount + '#' + frame.apps_page_frame_seqid);
+                      // this.refreshFrameItem[item.apps_item_seqid + '_' + (item.indexcount ?? 0) + '#' + frame.apps_page_frame_seqid] = "Y";
+
+                      this.setValue(item, mitem.value, frame.apps_frame_type, frame.apps_page_frame_seqid, null, false, null, true);
+                      //For pipe detect
+                      // itemGroup.Level5 = [...itemGroup.Level5];
+                      break;
+                    }
+                  }
+                }
+              }
+              i++;
+            }
+
+          }
+
           if (frame.Level4 && frame.Level4.length > 0) {
             // for (let itemGroup of frame.Level4) {
             let itemGroup = frame.Level4[idx.level4Index];
@@ -899,38 +937,6 @@ export class LhsLibService {
               }
               // }
             }
-          }
-
-          if (frame.tableRows && frame.tableRows.length > 0) {
-            for (let tableData of frame.tableRows) {
-
-              // for (let itemGroup of tableData) {
-              let itemGroup = tableData[idx.level4Index];
-              if (itemGroup.Level5 && itemGroup.Level5.length > 0) {
-                for (let item of itemGroup.Level5) {
-                  if (((name == item.apps_item_seqid) || (item.item_name && name && (name.toLowerCase() == item.item_name.toLowerCase())))) {
-                    // item.value = mitem.value;
-                    // item.isValid = true;
-                    // delete item['displaychips'];
-                    // delete item['displayChips'];
-
-                    // if (item.lov_code && item.value && item.click_events_str && item.click_events_str.toLowerCase().indexOf('open_multi_lov') > -1) {
-                    //   item.codeOfValues = item.value;
-                    //   item.displayChips = item.value.split("^");
-                    //   item.fromMulti = true;
-                    // }
-                    // // this.cdEngine.detect(item.apps_item_seqid + '_' + item.indexcount + '#' + frame.apps_page_frame_seqid);
-                    // this.refreshFrameItem[item.apps_item_seqid + '_' + (item.indexcount ?? 0) + '#' + frame.apps_page_frame_seqid] = "Y";
-
-                    this.setValue(item, mitem.value, frame.apps_frame_type, frame.apps_page_frame_seqid, null, false, null, true);
-                    //For pipe detect
-                    // itemGroup.Level5 = [...itemGroup.Level5];
-                    break;
-                  }
-                }
-              }
-            }
-
           }
 
         }
@@ -2891,13 +2897,13 @@ export class LhsLibService {
             }
           } else {
             if (frameName) {
-              if(paraName=="apps_frame_type" && (paraValue=="TABLE" || paraValue=="ENTRY_TABLE" || paraValue=="HORIZONTAL_TABLE" || paraValue=="CARD")){
+              if (paraName == "apps_frame_type" && (paraValue == "TABLE" || paraValue == "ENTRY_TABLE" || paraValue == "HORIZONTAL_TABLE" || paraValue == "CARD")) {
                 frame[paraName.toLowerCase()] = paraValue;
                 this.processDataServ.afterTableRows(frame);
                 return frame.apps_frame_type;
-               }else{
+              } else {
                 return frame[paraName.toLowerCase()] = paraValue;
-               }
+              }
             }
           }
 
@@ -6105,26 +6111,26 @@ export class LhsLibService {
   seprateData(frame, tableRows) {
     let tabRows: any = [];
     let sepKey = [];
-    let colorsList=['#fde2d4','#daf1fd','#fdfdda','#e5e5fd','#ffe8e2','#ece3fd','#dbfdef','#fff9e5','#ecfdec','#fde9fd']
-    let count=0;
+    let colorsList = ['#fde2d4', '#daf1fd', '#fdfdda', '#e5e5fd', '#ffe8e2', '#ece3fd', '#dbfdef', '#fff9e5', '#ecfdec', '#fde9fd']
+    let count = 0;
     let frameLvel4 = frame.apexFrameLevel4 ? frame.apexFrameLevel4 : frame.Level4
     for (let itemGroup of frameLvel4) {
       if (itemGroup.Level5 && itemGroup.Level5.length > 0 && itemGroup.Level5[0].item_type == 'FRAME_SEPARATOR') {
         if (frame.apps_frame_type == 'TABLE' || frame.apps_frame_type == 'ENTRY_TABLE' || frame.temp_frame_type == 'TABLE' || frame.temp_frame_type == 'ENTRY_TABLE') {
           if (itemGroup.Level5[0].item_visible_flag == 'T') {
-            itemGroup.Level5[0].colorCode=colorsList[count]
+            itemGroup.Level5[0].colorCode = colorsList[count]
             sepKey.push(itemGroup);
             frame.showTd = "SHOW";
             count++;
-            if(colorsList.length==count){
-              count=0;
+            if (colorsList.length == count) {
+              count = 0;
             }
           }
         } else {
           sepKey.push(itemGroup);
           frame.showTd = "SHOW";
         }
-        
+
 
       }
     }
@@ -6168,8 +6174,8 @@ export class LhsLibService {
                 if (itemGroup.Level5[0] && itemGroup.Level5[0].item_seqno && itemGroup.Level5[0].item_seqno.indexOf(".") > -1) {
                   if (itemGroup.Level5[0].item_seqno.split(".")[0] == kGrp.item_seqno) {
                     for (let item of itemGroup.Level5) {
-                      if(kGrp.colorCode){
-                        item.colorCode=kGrp.colorCode;
+                      if (kGrp.colorCode) {
+                        item.colorCode = kGrp.colorCode;
                       }
                       if (kGrp.item_sub_type == 'TAB_VERTICAL' || kGrp.item_sub_type == 'TAB_HORIZONTAL' || kGrp.item_sub_type == 'COLLAPSE') {
                         item.isSeprated = {
@@ -9672,8 +9678,8 @@ export class LhsLibService {
   }
   encrypt_value(value: any) {
     if (value) {
-      value = this.encryptDecrypt.encryptData(value);
-      return value;
+      let str = this.encryptDecrypt.encryptData(value);
+      return str;
     }
   }
 

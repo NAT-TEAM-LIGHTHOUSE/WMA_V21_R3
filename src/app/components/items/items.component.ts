@@ -299,8 +299,8 @@ export class ItemsComponent implements OnInit, OnDestroy {
       }
     }
 
-    if (this.item.mirrored_items && this.parentComponent.frame.active_row == this.item.itemcount) {
-      this.lhs_lib.set_mirror_values(this.item);
+    if (this.item.mirrored_items) {
+      this.lhs_lib.set_mirror_values(this.item,this.parentComponent.frame.active_row != this.item.itemcount);
     }
 
     if (this.item.on_load_events_str && this.item.on_load_events_str.toLowerCase().indexOf('populate_list(') < 0) {
