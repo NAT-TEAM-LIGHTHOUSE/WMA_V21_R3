@@ -91,6 +91,7 @@ export class GlobalObjectsService {
   public networkSpeed: any;
   public dataEncryptFlag: boolean = false;
   public epaCheckFlag : boolean = false;
+  public developerAccessFlag: boolean = false;
   isRecording: boolean = false;
   speechdata: string;
   countfortextband3d: number;
@@ -137,7 +138,7 @@ export class GlobalObjectsService {
   urlencryptFlag: any = true;
   propertiesFlag: any = true;
   public toggleDevloperModePro: boolean = false;
-  public developerAccessFlag: boolean = false;
+  
   recordsFound: any;
   public epaData : any
   recordsFoundText: string;
@@ -161,7 +162,7 @@ export class GlobalObjectsService {
   summaryPlainData: any = [];
   attachmentArr: any = [];
   sidemenuDate: any;
-  simpleLoginProcess: boolean = false; //(true)=> for Appkey login process && (false)=> jump to direct login page like ARS / jyoti
+  simpleLoginProcess: boolean = true; //(true)=> for Appkey login process && (false)=> jump to direct login page like ARS / jyoti
   // parentAppkey = "MIEPLESS";
   // parentAppkey = "MIEPLESS";
   // parentAppkey = "L.NOVAWMA";

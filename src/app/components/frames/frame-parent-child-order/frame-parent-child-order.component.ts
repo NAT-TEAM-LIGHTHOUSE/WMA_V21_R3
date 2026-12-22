@@ -1,4 +1,4 @@
-import { Component, OnInit,Input,Output,EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { DataService } from 'src/app/services/data.service';
 import { applyLoggingDecorator } from 'src/app/services/decorator-application';
 import { GlobalObjectsService } from 'src/app/services/global-objects.service';
@@ -11,8 +11,8 @@ import { DeveloperModeLogPage } from 'src/app/pages/developer-mode-log/developer
 import { ModalController } from '@ionic/angular/standalone';
 
 @Component({
-standalone : true,
-imports : [...STANDALONE_IMPORTS,ItemsComponent,TextInputNComponent],
+  standalone: true,
+  imports: [...STANDALONE_IMPORTS, ItemsComponent, TextInputNComponent],
   selector: 'app-frame-parent-child-order',
   templateUrl: './frame-parent-child-order.component.html',
   styleUrls: ['./frame-parent-child-order.component.scss'],
@@ -45,7 +45,7 @@ export class FrameParentChildOrderComponent implements OnInit {
   public show_filter: any = 'dontshow';
   public horizontal_table: any = 'Show';
   scrollFlag: boolean = false;
-  
+
   flagtoruncanvasfilter: boolean;
   noRecordMessage: any;
   getcanvasWCP: boolean = false;
@@ -60,83 +60,83 @@ export class FrameParentChildOrderComponent implements OnInit {
   userDetails: any;
   thead: any[];
   parentRows = [];
-   calcItemsArr = [];
-  summaryRow:any = [];
-    developerModeData: any;
-  constructor(public globalObjects:GlobalObjectsService,private dataservice:DataService,private events:Events,private lhs_lib:LhsLibService,private modalController: ModalController) {
+  calcItemsArr = [];
+  summaryRow: any = [];
+  developerModeData: any;
+  constructor(public globalObjects: GlobalObjectsService, private dataservice: DataService, private events: Events, private lhs_lib: LhsLibService, private modalController: ModalController) {
     this.userDetails = this.globalObjects.getLocallData("userDetails");
-    if(this.globalObjects.frameFlag){
-      return applyLoggingDecorator(this,"frame-parent-child-order")
+    if (this.globalObjects.frameFlag) {
+      return applyLoggingDecorator(this, "frame-parent-child-order")
     }
-   }
+  }
 
-  ngOnDestroy(){
+  ngOnDestroy() {
     this.events.unsubscribe(this.frame.apps_page_frame_seqid);
   }
   ngOnInit() {
 
-     this.developerModeData = {
+    this.developerModeData = {
       ws_seq_id: "",
       frame_seq_id: this.frame.apps_page_frame_seqid
     };
 
-      this.events.unsubscribe(this.frame.apps_page_frame_seqid);
+    this.events.unsubscribe(this.frame.apps_page_frame_seqid);
     this.events.subscribe(this.frame.apps_page_frame_seqid, (res) => {
       this.getDataNew();
- 
-    // this.getData();
-   let theaddata: any = [];
-    for (let itemGroup of this.frame.Level4) {
-      for (let itemMast of itemGroup.Level5) {
-        if (itemMast.item_sub_type != 'ONLY_VIEW_PARENT' && itemMast.item_sub_type != 'ONLY_VIEW_COUNT' && itemMast.item_visible_flag == 'T') {
 
-          if (itemMast.display_setting_str) {
-            if (typeof (itemMast.display_setting_str) === 'string') {
-              try {
-                itemMast.display_setting_str = JSON.parse(itemMast.display_setting_str);
-              } catch (e) {
-                this.globalObjects.presentAlert("Error in display_setting_str format...");
-                break;
+      // this.getData();
+      let theaddata: any = [];
+      for (let itemGroup of this.frame.Level4) {
+        for (let itemMast of itemGroup.Level5) {
+          if (itemMast.item_sub_type != 'ONLY_VIEW_PARENT' && itemMast.item_sub_type != 'ONLY_VIEW_COUNT' && itemMast.item_visible_flag == 'T') {
+
+            if (itemMast.display_setting_str) {
+              if (typeof (itemMast.display_setting_str) === 'string') {
+                try {
+                  itemMast.display_setting_str = JSON.parse(itemMast.display_setting_str);
+                } catch (e) {
+                  this.globalObjects.presentAlert("Error in display_setting_str format...");
+                  break;
+                }
               }
             }
-          }
-          if (itemMast.column_width) {
-            if (typeof (itemMast.column_width) === 'string') {
-              try {
-                itemMast.column_width = JSON.parse(itemMast.column_width);
-              } catch (e) {
-                this.globalObjects.presentAlert("Error in column_width format...");
-                break;
+            if (itemMast.column_width) {
+              if (typeof (itemMast.column_width) === 'string') {
+                try {
+                  itemMast.column_width = JSON.parse(itemMast.column_width);
+                } catch (e) {
+                  this.globalObjects.presentAlert("Error in column_width format...");
+                  break;
+                }
               }
             }
-          }
 
-          let head = {
-            prompt_name: itemMast.prompt_name,
-            display_setting_str: itemMast.display_setting_str,
-            column_width: itemMast.column_width
-          }
-          theaddata.push(head);
-        } if (itemMast.item_default_value) {
-          // itemMast.value = itemMast.item_default_value;
-          let obj = {
-            frame: this.frame,
-            wscp_send_input: this.wscp_send_input
-          };
+            let head = {
+              prompt_name: itemMast.prompt_name,
+              display_setting_str: itemMast.display_setting_str,
+              column_width: itemMast.column_width
+            }
+            theaddata.push(head);
+          } if (itemMast.item_default_value) {
+            // itemMast.value = itemMast.item_default_value;
+            let obj = {
+              frame: this.frame,
+              wscp_send_input: this.wscp_send_input
+            };
 
-        //  this.lhs_lib.setItemDefaultValue(itemMast, obj);
-         this.lhs_lib.setItemDefaultValue(this.frame)
-        }
-        if(itemMast.summary_flag){
-          if (itemMast.summary_flag.indexOf("S") > -1) {
-            this.calcItemsArr.push(itemMast.item_name);
-            this.summaryRow.push(JSON.parse(JSON.stringify(itemMast)));
+            //  this.lhs_lib.setItemDefaultValue(itemMast, obj);
+            this.lhs_lib.setItemDefaultValue(this.frame)
+          }
+          if (itemMast.summary_flag) {
+            if (itemMast.summary_flag.indexOf("S") > -1) {
+              this.calcItemsArr.push(itemMast.item_name);
+              this.summaryRow.push(JSON.parse(JSON.stringify(itemMast)));
+            }
           }
         }
       }
-    }
-    this.thead = theaddata;
-        
+      this.thead = theaddata;
+
     })
   }
 
@@ -314,14 +314,17 @@ export class FrameParentChildOrderComponent implements OnInit {
   itemClicked(event, rowsdata, i, j) {
     // event.wsdp = [];
     var rowindex;
-    if(rowsdata && rowsdata.length>0){
+    if (rowsdata && rowsdata.length > 0) {
       for (let dataRow of rowsdata) {
         if (dataRow.Level5[0].item_name == "ROWNUMBER") {
           rowindex = dataRow.Level5[0].value - 1;
         }
       }
     }
-    
+    delete this.frame['executing_index'];
+    this.frame.old_active_row = this.frame.active_row;
+    this.frame.active_row = event.indexcount;
+
     if (rowindex == undefined || this.frame.calenderflag) {
       rowindex = i;
     }
@@ -434,15 +437,39 @@ export class FrameParentChildOrderComponent implements OnInit {
       if(!rowindex){
         rowindex = i;
       } */
+      if (event.itemClicked == 'post' || event.itemClicked == 'load') {
+        let col = {};
+        if (this.frame.tableRows && this.frame.tableRows.length > 0) {
+          for (let itemGroup of rowsdata) {
+            if (itemGroup.Level5) {
+              for (let item of itemGroup.Level5) {
+                if (item.codeOfValues) {
+                  col[item.apps_item_seqid] = item.codeOfValues;
+                } else {
+                  col[item.apps_item_seqid] = item.value ? item.value.toString() : "";
+                }
+              }
+            }
+          }
+        }
+        event.wsdpcl = [];
+        event.wsdpcl.push(col);
+        this.wscp_send_input.apps_item_seqid = event.apps_item_seqid;
+        event.wscp = this.wscp_send_input;
+        event.itemIndex = rowindex;
+        event.wsdpcl = [];
+        event.wsdpcl[0] = this.lhs_lib.getWsdpcl(this.frame.tableRows[rowindex], event.itemIndex);
+        this.emitPass.emit(event);
+      }
 
-        
+
       if (event.dependent_column_str) {
         // this.wsdp = [];
         let wsdp = [];
         let dependent_column_arr = event.dependent_column_str.split("#")
         if (this.frame.tableRows) {
           let col = {};
-          if(rowsdata && rowsdata.length){
+          if (rowsdata && rowsdata.length) {
             for (let itemGroup of rowsdata) {
               if (itemGroup.Level5) {
                 for (let item of itemGroup.Level5) {
@@ -459,7 +486,7 @@ export class FrameParentChildOrderComponent implements OnInit {
                     item.value = this.globalObjects.autoCalculation(item.formula_str, rowsdata)
                     console.log(item);
                   }
-                  
+
                 }
               }
             }
@@ -577,69 +604,69 @@ export class FrameParentChildOrderComponent implements OnInit {
 
     let deci = 0;
     let breaks = false;
-    for(let item of this.summaryRow){
+    for (let item of this.summaryRow) {
       item.value = 0;
     }
-    if(this.calcItemsArr.length > 0){
+    if (this.calcItemsArr.length > 0) {
       for (let parentRow of this.parentRows) {
         for (let tabData of parentRow.parentRow) {
           for (let itemGrp of tabData) {
             for (let item of itemGrp.Level5) {
-              for(let itm of this.summaryRow){
-                if(item.item_name == itm.item_name){
+              for (let itm of this.summaryRow) {
+                if (item.item_name == itm.item_name) {
                   if (item.summary_flag.indexOf("#") > -1) {
                     let summ = item.summary_flag.split("#");
                     deci = summ[1];
                   }
-                  if(item.value){
-                    if(itm.value){
+                  if (item.value) {
+                    if (itm.value) {
                       itm.value = (parseFloat(itm.value) + parseFloat(item.value)).toFixed(deci);
-                    }else{
-                      itm.value =  parseFloat(item.value).toFixed(deci);
+                    } else {
+                      itm.value = parseFloat(item.value).toFixed(deci);
                     }
                   }
 
-                  if(itm.on_blur){
+                  if (itm.on_blur) {
                     let val = eval(itm.value)
-                    let formula = itm.on_blur.replaceAll('QTY_VALIDATION', val );
-                    let ret = this.globalObjects.onBlurEvent(itm,formula,tabData);
+                    let formula = itm.on_blur.replaceAll('QTY_VALIDATION', val);
+                    let ret = this.globalObjects.onBlurEvent(itm, formula, tabData);
 
-                    if(ret == 'error'){
+                    if (ret == 'error') {
                       item.value = "";
                       breaks = true;
                       break;
                     }
                   }
-                  
+
                 }
               }
-              if(breaks){
+              if (breaks) {
                 break;
               }
             }
-            if(breaks){
+            if (breaks) {
               break;
             }
           }
-          if(breaks){
+          if (breaks) {
             break;
           }
         }
-        if(breaks){
+        if (breaks) {
           break;
         }
-        if(breaks){
+        if (breaks) {
           break;
         }
       }
-     
+
     }
 
-    console.log("summery row data>>>>>>>>>>>>",this.summaryRow);
+    console.log("summery row data>>>>>>>>>>>>", this.summaryRow);
   }
- 
 
-  getDataNew(){
+
+  getDataNew() {
     let tableData = this.frame.tableData;
     let tableKey = [];
     if (tableData[0]) {
@@ -647,100 +674,102 @@ export class FrameParentChildOrderComponent implements OnInit {
       this.l_total_rows = parseFloat(tableData[0].TOTAL_ROWS);
     }
 
-          this.noRecordMessage = "";
+    this.noRecordMessage = "";
 
-          if (tableData.length > 0) {
-            for (let table of tableData) {
+    if (tableData.length > 0) {
+      let indexcount: number = -1;
+      for (let table of tableData) {
+        indexcount++;
+        let frameLevel4 = JSON.parse(JSON.stringify(this.frame.Level4))
+        for (let itemGroup of frameLevel4) {
+          for (let item of itemGroup.Level5) {
 
-              let frameLevel4 = JSON.parse(JSON.stringify(this.frame.Level4))
-              for (let itemGroup of frameLevel4) {
-                for (let item of itemGroup.Level5) {
-
-                  if (item.display_setting_str) {
-                    if (typeof (item.display_setting_str) === 'string') {
-                      try {
-                        item.display_setting_str = JSON.parse(item.display_setting_str);
-                      } catch (e) {
-                        this.globalObjects.presentAlert("Error in display_setting_str format...");
-                        break;
-                      }
-                    }
-                  }
-
-
-                  for (let key of tableKey) {
-                    if (item.item_name && item.item_name.toUpperCase() == key.toUpperCase()) {
-                      item.value = table[key]
-                    }
-                  }
+            if (item.display_setting_str) {
+              if (typeof (item.display_setting_str) === 'string') {
+                try {
+                  item.display_setting_str = JSON.parse(item.display_setting_str);
+                } catch (e) {
+                  this.globalObjects.presentAlert("Error in display_setting_str format...");
+                  break;
                 }
               }
+            }
 
-              for (let x of frameLevel4) {
-                for (let y of x.Level5) {
-                  if (y.item_sub_type == 'ONLY_VIEW_PARENT') {
-                    let itemRowKey = this.parentRows.find(x => x.parentKey == y.value);
-                    if (itemRowKey) {
 
-                      itemRowKey.cardRow = frameLevel4;
-                    } else {
-
-                      let obj = {
-                        parentKey: y.value,
-                        showTable: false,
-                        cardRow: frameLevel4
-                      }
-                      this.parentRows.push(obj)
-                    }
-                  }
-                }
+            item.indexcount = JSON.parse(JSON.stringify(indexcount));
+            for (let key of tableKey) {
+              if (item.item_name && item.item_name.toUpperCase() == key.toUpperCase()) {
+                item.value = table[key]
               }
-              // this.parentRows.push(itemRow);
-              this.tableRows.push(frameLevel4);
             }
           }
+        }
 
-          this.frame.tableRows = this.tableRows;
+        for (let x of frameLevel4) {
+          for (let y of x.Level5) {
+            if (y.item_sub_type == 'ONLY_VIEW_PARENT') {
+              let itemRowKey = this.parentRows.find(x => x.parentKey == y.value);
+              if (itemRowKey) {
 
-          this.parentRows.forEach(x => {
-            let row = [];
-            for (let tabData of this.frame.tableRows) {
-              for (let itemGrp of tabData) {
-                for (let item of itemGrp.Level5) {
-                  if (item.item_sub_type == "ONLY_VIEW_PARENT" && item.value == x.parentKey) {
-                    row.push(tabData);
-                    x.parentRow = row;
-                  }
+                itemRowKey.cardRow = frameLevel4;
+              } else {
+
+                let obj = {
+                  parentKey: y.value,
+                  showTable: false,
+                  cardRow: frameLevel4
                 }
+                this.parentRows.push(obj)
               }
             }
+          }
+        }
+        // this.parentRows.push(itemRow);
+        this.tableRows.push(frameLevel4);
+      }
+    }
 
-            if (row.length > 0) {
-              let tabData = row[0];
-              for (let itemGrp of tabData) {
-                for (let item of itemGrp.Level5) {
-                  if (item.item_visible_flag == 'T') {
+    this.frame.tableRows = this.tableRows;
 
-                  }
-                }
-              }
+    this.parentRows.forEach(x => {
+      let row = [];
+      for (let tabData of this.frame.tableRows) {
+        for (let itemGrp of tabData) {
+          for (let item of itemGrp.Level5) {
+            if (item.item_sub_type == "ONLY_VIEW_PARENT" && item.value == x.parentKey) {
+              row.push(tabData);
+              x.parentRow = row;
             }
+          }
+        }
+      }
 
-          })
-          console.log(this.parentRows);
+      if (row.length > 0) {
+        let tabData = row[0];
+        for (let itemGrp of tabData) {
+          for (let item of itemGrp.Level5) {
+            if (item.item_visible_flag == 'T') {
+
+            }
+          }
+        }
+      }
+
+    })
+    console.log(this.parentRows);
   }
 
-    async showDeveloperData() {
-      const modal = await this.modalController.create({
-        component: DeveloperModeLogPage,
-        cssClass: 'my-custom-class',
-        componentProps: {
-          data: this.developerModeData,
-          requestData: this.frame
-        }
-      });
-      return await modal.present();
-    }
+  async showDeveloperData() {
+    const modal = await this.modalController.create({
+      component: DeveloperModeLogPage,
+      cssClass: 'my-custom-class',
+      componentProps: {
+        data: this.developerModeData,
+        requestData: this.frame
+      }
+    });
+    return await modal.present();
+  }
 
   onEmitChange() {
     let event = {

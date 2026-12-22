@@ -204,7 +204,7 @@
                       *ngIf="input_item.item_sub_type != 'ONLY_VIEW_COUNT' && input_item.item_sub_type != 'ONLY_VIEW_PARENT' && input_item.item_visible_flag == 'T'">
                       <ng-container *ngIf="input_item.datatype=='NUMBER';else notNum">
                        <app-items [item]="input_item" [wscp]="wscp_send_input"  [frame]="frame" [frame_type]="frame.apps_frame_type"
-                            (LHSOnChange)="itemValueChange($event,rowindex,h,itemData)">
+                             (emitPass)="itemClicked($event,itemData,i,rowindex)" (LHSOnChange)="itemValueChange($event,rowindex,h,itemData)">
                           </app-items>
                       </ng-container>
                       <ng-template #notNum>
