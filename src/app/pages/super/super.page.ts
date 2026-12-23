@@ -11330,6 +11330,26 @@ export class SuperPage implements OnInit, OnDestroy {
     // }
 
 
+    if (value.toLowerCase().indexOf("s_msgbox(") > -1) {
+      var specialStr: any = this.extractMsgboxArguments_s(value, "s_msgbox")
+      if (specialStr && specialStr.length > 0) {
+        for (let l of specialStr) {
+
+          l = l.replace(";", " ")
+          l = l.replace(/\n+/g, '');
+          l = l.replace(/\)\s*$/, ')');
+          let m = l;
+          m = m.replace('s_msgbox(', 'AAmsgbox(AA')
+
+          let str = "await new Promise(async (resolve) => {await " + m + ".then(() => {if(event.rase){ supercomp?.doAfterRaise(event);throw new Error('Code Raised');}resolve('')});})";
+
+
+          //   let str = l + ";" + "this.globalobjects.alertTimer = false;await new Promise((resolve) => {let inter = setInterval(() => {if(this.globalobjects.alertTimer){clearInterval(inter);resolve('');}console.log('running');},1000)})";
+          value = value.replace(l, str);
+        }
+      }
+      value = value.replaceAll('AAmsgbox(AA', 'this.lhs_lib.s_mgbox(event,');
+    }
 
     if (value.toLowerCase().indexOf("msgbox(") > -1) {
       var specialStr: any = this.extractMsgboxArguments(value)
@@ -20275,5 +20295,36 @@ export class SuperPage implements OnInit, OnDestroy {
     }
 
     return this.isShortcutKeyActive(shortcutkey_count + 1, shortkey_name);
+  }
+
+   extractMsgboxArguments_s(code, word) {
+     const regex = new RegExp(`${word}\\(`, 'g');  // Look for "msgbox("
+     
+    let matches = [];
+    let match;
+
+    while ((match = regex.exec(code)) !== null) {
+      let startIndex = match.index + match[0].length;  // Skip "msgbox("
+      let parenthesesCount = 1;  // We’ve already encountered one "("
+      let endIndex = startIndex;
+
+      // Traverse through the string, counting parentheses
+      while (parenthesesCount > 0 && endIndex < code.length) {
+        if (code[endIndex] === '(') parenthesesCount++;
+        if (code[endIndex] === ')') parenthesesCount--;
+        endIndex++;
+      }
+
+      // Capture the argument inside msgbox (excluding the closing parenthesis)
+      matches.push(code.slice(startIndex, endIndex - 1).trim());
+    }
+    let matchdata = []
+    for (let matche of matches) {
+      matche = word + "(" + matche + ")";
+      matchdata.push(matche)
+    }
+
+
+    return matchdata;
   }
 }

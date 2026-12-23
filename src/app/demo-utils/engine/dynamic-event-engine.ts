@@ -215,6 +215,7 @@ export class DynamicEventEngine {
     encrypt_value: { target: 'lhs_lib.encrypt_value', awaitResult: true },
 
     msgbox: { target: 'lhs_lib.msgbox', prependEvent: true, awaitResult: true },
+    s_msgbox: { target: 'lhs_lib.s_mgbox', prependEvent: true, awaitResult: true },
     app_confirm_msg: { target: 'lhs_lib.app_confirm_msg', prependEvent: true, awaitResult: true },
 
     set_error_msg: { target: 'set_error_msg' },
@@ -241,6 +242,7 @@ export class DynamicEventEngine {
     output = output.replaceAll('supercomp.', '');
     output = output.replace(/\bevent\s*,/g, '');
     output = output.replace(/\balert\s*\(/gi, 'msgbox(');
+    output = output.replace(/\bs_msgbox\s*\(/gi, 's_msgbox(');
     output = output.replace(/\bAPP_/g, 'app_');
     output = output.replace(/\bparseint\s*\(/gi, 'parseInt(');
     output = output.replace(/\bparsefloat\s*\(/gi, 'parseFloat(');
@@ -578,7 +580,9 @@ export class DynamicEventEngine {
     if (name === 'msgbox' && ctx.event?.rase) {
       return this.handleRaise(ctx);
     }
-
+      if (name === 's_msgbox' && ctx.event?.rase) {
+      return this.handleRaise(ctx);
+    }
     if (name === 'app_required_record' && finalResult?.rase) {
       return this.handleRaise(ctx);
     }

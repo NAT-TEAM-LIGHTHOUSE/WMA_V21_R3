@@ -1,0 +1,41 @@
+<ion-content>
+  <div class="alert-box">
+    <div class="close-btn-box" (click)="close()">
+      <ion-icon name="close-outline"></ion-icon>
+    </div>
+    
+    <ion-row>
+      <ion-col size="12">
+        <div class="model-icon">
+          <ion-icon name="checkmark-circle-outline" style="color:#52ac32;"></ion-icon>
+        </div>
+      </ion-col>
+    </ion-row>
+
+    <div class="icon-msg">
+      <ion-icon name="fa-solid fa-spinner"></ion-icon>
+    </div>
+    <div class="model-msg text-center">
+      <h5>Success</h5>
+       <p style="font-size: 16px;max-height:30vh;overflow:auto;">{{msg}}</p> 
+    </div>
+
+
+    
+    
+    <div class="model-button text-center">
+       
+   
+      <form name="appkey" class="key-container" (submit)="close()">
+        <div style="width: 100%; text-align: center;" *ngIf="globalObjects.toggleDevloperMode()">
+          <ion-icon class="code-btn" name="information-circle-outline" color="" slot="end" color="primary"
+            (click)="showDeveloperData()"></ion-icon>
+        </div>
+      <ion-button class="box-btn"  tabindex="0" type="submit" tabindex="0" autofocus="true" #autofocus>
+        OK</ion-button>
+      </form>
+
+    </div>
+
+  </div>
+</ion-content>

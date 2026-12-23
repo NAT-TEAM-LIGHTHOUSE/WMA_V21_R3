@@ -22,6 +22,7 @@ import { SearchFilterRawPipe } from '../pipes/search-filter-raw-pipe';
 import { CdEngineService } from './cd-engine-service.service';
 import { MergeLevel5Pipe } from '../pipes/merge-level5-pipe';
 import { DomSanitizer } from '@angular/platform-browser';
+import { SucessMsgBoxComponent } from '../pages/sucess-msg-box/sucess-msg-box.component';
 // import { applyLoggingDecorator } from './decorator-application';
 
 @Injectable({
@@ -57,7 +58,7 @@ export class LhsLibService {
   private processDataServ: any;
 
   constructor(private globalObjects: GlobalObjectsService, private events: Events, private popOverCtrl: PopoverController, private batteryStatus: BatteryStatus, private pipemyRaw: SearchFilterRawPipe, private formatMastPipe: FormatMaskPipe, private formatMastNewPipe: InputFormatMaskPipe, private cdEngine: CdEngineService,
-    private pipemy: SearchfilterPipe, private colFilter: ColumnfilterPipe, private colRawFilter: FilterColumnDataPipe, private encryptDecrypt: EncryptionService, @Inject(PLATFORM_ID) private platformId: Object, private ngZone: NgZone, private mergelevel5: MergeLevel5Pipe,private sanitizer: DomSanitizer) {
+    private pipemy: SearchfilterPipe, private colFilter: ColumnfilterPipe, private colRawFilter: FilterColumnDataPipe, private encryptDecrypt: EncryptionService, @Inject(PLATFORM_ID) private platformId: Object, private ngZone: NgZone, private mergelevel5: MergeLevel5Pipe, private sanitizer: DomSanitizer) {
 
     if (!this.processDataServ) {
       this.processDataServ = new ProcessDataService(this, this.globalObjects, this.pipemy, this.pipemyRaw, this.cdEngine, this.colFilter, this.colRawFilter, this.formatMastNewPipe, this.ngZone);
@@ -840,7 +841,7 @@ export class LhsLibService {
 
   }
 
-  set_mirror_values(mitem,isActive?) {
+  set_mirror_values(mitem, isActive?) {
     let mirror_item = [];
     if (mitem.mirrored_items.indexOf(";") > -1) {
       mirror_item = mitem.mirrored_items.split(";");
@@ -872,7 +873,7 @@ export class LhsLibService {
         if (frame.apps_page_frame_seqid && (frame.apps_page_frame_seqid).charAt((frame.apps_page_frame_seqid).length - 1) == 'A' && !(frame.apps_page_frame_seqid).toLowerCase().includes("-para")) { }
         else {
 
-          
+
 
           if (frame.tableRows && frame.tableRows.length > 0) {
             let i = 0;
@@ -2167,7 +2168,7 @@ export class LhsLibService {
 
 
                 }
-                 if(paraName && paraName.toLowerCase() == "item_visible_flag" && frame.showTd && frame.showTd == "SHOW"){
+                if (paraName && paraName.toLowerCase() == "item_visible_flag" && frame.showTd && frame.showTd == "SHOW") {
                   // this.processDataServ.afterTableRows(frame,frame.from_record,frame.to_record);
                   this.seprateData_A(frame.canvasRows);
                 }
@@ -2379,10 +2380,10 @@ export class LhsLibService {
                   }
 
                 }
-                 if(paraName && paraName.toLowerCase() == "item_visible_flag" && frame.showTd && frame.showTd == "SHOW"){
+                if (paraName && paraName.toLowerCase() == "item_visible_flag" && frame.showTd && frame.showTd == "SHOW") {
                   // this.processDataServ.afterTableRows(frame,frame.from_record,frame.to_record);;bnhiu
                   // frame.canvasRows=this.seprateData(frame, tableRows);
-                        this.seprateData_A(frame.canvasRows);
+                  this.seprateData_A(frame.canvasRows);
                 }
                 if (frame.summary_flag) {
                   // let frameName = this.get_frame_config(frame.apps_page_frame_seqid);
@@ -4610,6 +4611,13 @@ export class LhsLibService {
                         return;
                       }
                     }, 2)
+                  } else {
+                    if (document.activeElement instanceof HTMLElement) {
+                      // this.dont_run_post = true;
+                      // document.activeElement?.blur();
+                      let itmName = document.activeElement?.id;
+                      this.go_item(frame.apps_page_frame_seqid + '.' + itmName, rowIndex, force, send);
+                    }
                   }
                 }
               }
@@ -6942,7 +6950,7 @@ export class LhsLibService {
       }
     }
 
-    if(item.item_type == 'EMBEDDED_LINK') {
+    if (item.item_type == 'EMBEDDED_LINK') {
       this.loadVideo(item)
     }
 
@@ -7458,6 +7466,7 @@ export class LhsLibService {
           this.globalObjects.isMsg = false;
           if (this.globalObjects.focusArrow) {
             // this.globalobjects.setFocus(true);
+            this.globalObjects.focusedItem = "";
             this.go_item(event.apps_page_frame_seqid + "." + event.item_name, event.itemIndex, true);
           }
         }
@@ -10550,38 +10559,40 @@ export class LhsLibService {
 
   seprateData_A(tableRows) {
     let a = 0;
-    for (let tableData of tableRows) {
-      for (let itemGroup of tableData) {
-        if (itemGroup.Level5 && itemGroup.Level5.length > 0) {
-          for (let item of itemGroup.Level5) {
-            if (item.item_type != "FRAME_BUTTON_ICON" && item.item_type != "FRAME_SEPARATOR") {
-              let val;
-              if (item.display_setting_str) {
-                if (typeof (item.display_setting_str) == 'object') {
-                  val = item.display_setting_str['width'];
-                } else {
-                  let strObj = JSON.parse(item.display_setting_str);
-                  val = strObj['width'];
+    if (tableRows && tableRows.length > 0) {
+      for (let tableData of tableRows) {
+        for (let itemGroup of tableData) {
+          if (itemGroup.Level5 && itemGroup.Level5.length > 0) {
+            for (let item of itemGroup.Level5) {
+              if (item.item_type != "FRAME_BUTTON_ICON" && item.item_type != "FRAME_SEPARATOR") {
+                let val;
+                if (item.display_setting_str) {
+                  if (typeof (item.display_setting_str) == 'object') {
+                    val = item.display_setting_str['width'];
+                  } else {
+                    let strObj = JSON.parse(item.display_setting_str);
+                    val = strObj['width'];
+                  }
                 }
-              }
 
-              if (val) { } else {
-                val = 100 + "px";
-              }
-              if (item.item_visible_flag == 'T') {
-                let freezTd = {
-                  "width": val,
-                  "min-width": val,
-                  "max-width": val,
-                  "left": a + "px",
-                  "z-index": "10",
-                  "position": "sticky",
-                  "top": "0"
+                if (val) { } else {
+                  val = 100 + "px";
                 }
-                // item.freezStyle = JSON.parse(JSON.stringify(freezTd));
-                item.freezStyle = { ...freezTd };
-                a = a + parseInt(val.replace("px", ""));
+                if (item.item_visible_flag == 'T') {
+                  let freezTd = {
+                    "width": val,
+                    "min-width": val,
+                    "max-width": val,
+                    "left": a + "px",
+                    "z-index": "10",
+                    "position": "sticky",
+                    "top": "0"
+                  }
+                  // item.freezStyle = JSON.parse(JSON.stringify(freezTd));
+                  item.freezStyle = { ...freezTd };
+                  a = a + parseInt(val.replace("px", ""));
 
+                }
               }
             }
           }
@@ -10591,9 +10602,9 @@ export class LhsLibService {
 
   }
 
-   loadVideo(item) {
-    if(item.value){
-      
+  loadVideo(item) {
+    if (item.value) {
+
       const videoId = this.extractVideoId(item.value);
       if (videoId) {
         const url = `https://www.youtube.com/embed/${videoId}?disablekb=1&controls=0`;
@@ -10602,14 +10613,71 @@ export class LhsLibService {
       } else {
         // this.videoUrlWithParams = undefined;
         item.videoUrlWithParams = this.sanitizer.bypassSecurityTrustResourceUrl(item.value);
-        
+
       }
     }
-    
+
   }
 
   private extractVideoId(url: string): string {
     const videoIdMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);
     return videoIdMatch ? videoIdMatch[1] : '';
+  }
+
+     async s_mgbox(event, msg) {
+    return new Promise(async (resolve) => {
+      // console.log(`comes in msgbox of lhs_lib component ${new Date().getMinutes()} - ${new Date().getSeconds()} - ${new Date().getMilliseconds()}=====> `, event.item_name);
+      
+
+      if (msg && typeof (msg) == 'string' && msg.toLowerCase().includes("amsg-")) {
+        let name = msg.match("-")[1];
+        let value = await this.get_item_value(`p_${name}`, 0);
+
+        if (value) {
+          let replaceArr = value.split(/:\s*(\S+)\s/g);
+
+          for (let i = 0; i < replaceArr.length; i++) {
+            value.replace(replaceArr[i], eval(`p${i}`));
+          }
+        }
+
+
+        msg = value;
+      }
+
+      let popUp = await this.popOverCtrl.create({
+        component: SucessMsgBoxComponent,
+        componentProps: {
+          msg: msg,
+          msgArr: [],
+          item: event
+        },
+        cssClass: "modelalert-box",
+        backdropDismiss: false,
+      });
+
+      popUp.onDidDismiss().then((res) => {
+
+        if (res.role == 'focus') {
+
+          // this.globalobjects.setFocus(true);
+          this.go_item(res.data.name, res.data.index, true);
+
+        } else {
+
+       
+
+          // if (event.rase && event.itemClicked == 'post') {
+          this.globalObjects.isMsg = false;
+          if (this.globalObjects.focusArrow) {
+            // this.globalobjects.setFocus(true);
+            this.go_item(event.apps_page_frame_seqid + "." + event.item_name, event.itemIndex, true);
+          }
+        }
+
+        resolve('');
+      })
+      await popUp.present();
+    })
   }
 }
