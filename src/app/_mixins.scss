@@ -1238,6 +1238,7 @@ app-my-tab{
                 left: 0;
                 background: linear-gradient(175deg,var(--blue-new), #ffffff) !important;
                 padding: 0px 0px !important;
+                padding-top: calc(41px + var(--safe-area-inset-top,0px)) !important;
                 .global-main-copy {
                     top: 7px !important;
                  }
@@ -1247,7 +1248,7 @@ app-my-tab{
     
                 .offcanvas-header{
                     // height:50px;
-                    padding: 40px 0px 10px 0px !important;
+                    padding: 10px 0px 10px 0px !important;
                     // margin-top: var(--safe-area-inset-top);
     
                     .titleCanvas,
@@ -1507,6 +1508,7 @@ app-frame-external-iframe:has(.active_fullscreen),
                 left: 0;
                   background: linear-gradient(175deg,var(--blue-new), #ffffff) !important;
                 padding: 0px 0px !important;
+                 padding-top: calc(41px + var(--safe-area-inset-top,0px)) !important;
                 .global-main-copy {
                     top: 60px !important;
                  }
@@ -1515,7 +1517,7 @@ app-frame-external-iframe:has(.active_fullscreen),
                 }
     
                 .offcanvas-header{
-                   padding: 40px 0px 10px 0px !important;
+                   padding: 10px 0px 10px 0px !important;
     
                     .titleCanvas,
                     #offcanvasTopLabel.offcanvas-title{
