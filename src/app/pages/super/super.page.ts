@@ -1132,6 +1132,10 @@ export class SuperPage implements OnInit, OnDestroy {
               this.afterParaFunc(reqData, objMast, 'I');
             }
 
+
+            if (objMast.after_get_object_config == "Y") {
+              await this.getLib(reqData);
+            }
             // else {
             //   this.afterGetObjectConfig(objMast, reqData, 'I');
             // }
