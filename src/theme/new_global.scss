@@ -7997,7 +7997,7 @@ app-frame-newcalender,
   }
 
   .effect-8 {
-    padding: 7px 14px 9px;
+    padding: 7px 5px 7px;
     transition: 0.4s;
   }
 
@@ -22793,6 +22793,7 @@ app-frame-canvas:has(.plan_canvas_frame){
 .ng-select.ng-select-multiple .ng-select-container .ng-value-container {
     flex-wrap: nowrap !important;
     overflow: auto;
+    position: relative;
 }
 
 
