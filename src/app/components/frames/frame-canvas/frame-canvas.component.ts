@@ -350,6 +350,9 @@ export class FrameCanvasComponent implements OnInit {
       if (((!event.click_events_str && event.itemClicked != 'pre') || event.itemClicked == 'post' || event.itemClicked == 'load') && this.frame.tableRows && this.frame.tableRows.length > 0) {
         event.wsdpcl = [];
         let newEvent = JSON.parse(JSON.stringify(event))
+         // Start -write arti for lov issue - deep copy issue- lovvalue not get on app_execute_item- "Whenever on input type value and tab button click that time deepcopy event occure and value on save on original item and not on lov item. So to avoid this issue we set the value on original item and lov item both."
+        newEvent.isGetItemPostEvent = true;
+         // End -write arti for lov issue - deep copy issue- lovvalue not get on app_execute_item- "Whenever on input type value and tab button click that time deepcopy event occure and value on save on original item and not on lov item. So to avoid this issue we set the value on original item and lov item both."
         newEvent.changeEvent = true;
         newEvent.tabRows = this.frame.tableRows[rowindex];
         event.itemIndex = rowindex;
