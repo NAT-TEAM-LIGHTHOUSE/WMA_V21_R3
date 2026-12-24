@@ -2373,27 +2373,34 @@
           <div class="card-section-container small row m-0 mt-1">
             <ion-col class="col-md-12 col-12 p-0"  *ngFor="let rows of frame.canvasRows; let j = index; trackBy: trackByFunction">
               <div class="card_main_body">
+                @let headercheckboxItem = getCardHeaderItem(rows, 'HEADER_CB_SELECT');
                 @let headerNameItem = getCardHeaderItem(rows, 'HEADER_ITEM_NAME');
                 @let headerCodeItem = getCardHeaderItem(rows, 'HEADER_ITEM_CODE');
                 @let headerUmItem = getCardHeaderItem(rows, 'HEADER_UM');
-                @let headerAmountItem = getCardHeaderItem(rows, 'HEADER_NET_AMOUNT');
+                @let headerAmountItem = getCardHeaderItem(rows, 'HEADER_NET_AMT');
 
                 <div class="card_main_body_header d-flex align-items-center justify-content-between">
                   <div class="left_body d-flex align-items-center gap-3">
-                    <ion-checkbox></ion-checkbox>
+                    @if(headercheckboxItem){
+                      <app-items [item]="headercheckboxItem" [wscp]="wscp" (emitPass)="itemClicked($event,j)"
+                                          [frame]="frame" (LHSOnChange)="itemValueChange($event,j)"></app-items>
+                    }
+                    <!-- <ion-checkbox></ion-checkbox> -->
+              
                     <div class="card_main_body_header_title">
                       <h6 class="m-0">{{headerNameItem?.value}}</h6>
                       <p class="m-0" *ngIf="headerCodeItem">{{headerCodeItem.value}}</p>
                     </div>
                   </div>
                   <div class="right_body d-flex align-items-center gap-3">
-                    <div class="text-right" *ngIf="headerUmItem">
-                      <h6 class="m-0">{{headerUmItem.value}}</h6>
-                      <p class="m-0">{{headerUmItem.prompt_name}}</p>
-                    </div>
+                  
                     <div class="text-right" *ngIf="headerAmountItem">
                       <h6 class="m-0">{{headerAmountItem.value}}</h6>
-                      <p class="m-0">{{headerAmountItem.prompt_name}}</p>
+                      <!-- <p class="m-0">{{headerAmountItem.prompt_name}}</p> -->
+                    </div>
+                      <div class="text-right" *ngIf="headerUmItem">
+                      <h6 class="m-0">{{headerUmItem.value}}</h6>
+                      <!-- <p class="m-0">{{headerUmItem.prompt_name}}</p> -->
                     </div>
                     <ion-button fill="clear" size="small" (click)="toggleCardCollapse(rows)"
                       [attr.aria-label]="rows.isCollapsed ? 'Collapse card' : 'Expand card'">
@@ -2408,10 +2415,13 @@
                             <ng-container *ngFor="let items of itemGroup.Level5;let i=index"> 
                                 @let input_item = items | mergeLevel5:frame.Level4;
                                <ion-row class="px-1 py-0" appFocusDirective
-                                 *ngIf="input_item.item_name != 'HEADER_ITEM_NAME' && input_item.item_name != 'HEADER_ITEM_CODE' && input_item.item_name != 'HEADER_UM'">
+                                 *ngIf="input_item.item_name != 'HEADER_ITEM_NAME' && input_item.item_name != 'HEADER_ITEM_CODE' && input_item.item_name != 'HEADER_UM' && input_item.item_name != 'HEADER_CB_SELECT'" >
                                   <ion-col class="px=1 py-0" [size]="itemGroup.groupCol ? itemGroup.groupCol[i] : 12 ">
                                     <div >
-                                 
+                                      @if(input_item.item_visible_flag == 'T'){
+
+                                        {{input_item.item_name}}
+                                      }
 
                                         <app-items [item]="input_item" [wscp]="wscp" (emitPass)="itemClicked($event,j)"
                                           [frame]="frame" (LHSOnChange)="itemValueChange($event,j)"></app-items>
