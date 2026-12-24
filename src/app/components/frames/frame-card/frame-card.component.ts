@@ -191,6 +191,22 @@ export class FrameCardComponent implements OnInit {
     }
   }
 
+  getCardHeaderItem(rows: any[], itemName: string): any {
+    for (const itemGroup of rows || []) {
+      for (const item of itemGroup?.Level5 || []) {
+        if (item?.item_name === itemName) {
+          return item;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  toggleCardCollapse(rows: any): void {
+    rows.isCollapsed = !rows.isCollapsed;
+  }
+
 
   ngOnInit() {
     if (this.platform.is('android') || this.platform.is('ios')) {
