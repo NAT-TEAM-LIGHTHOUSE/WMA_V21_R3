@@ -10557,42 +10557,40 @@ export class LhsLibService {
     // this.cdr.detectChanges();
   }
 
-  seprateData_A(tableRows) {
-    let a = 0;
-    if (tableRows && tableRows.length > 0) {
-      for (let tableData of tableRows) {
-        for (let itemGroup of tableData) {
-          if (itemGroup.Level5 && itemGroup.Level5.length > 0) {
-            for (let item of itemGroup.Level5) {
-              if (item.item_type != "FRAME_BUTTON_ICON" && item.item_type != "FRAME_SEPARATOR") {
-                let val;
-                if (item.display_setting_str) {
-                  if (typeof (item.display_setting_str) == 'object') {
-                    val = item.display_setting_str['width'];
-                  } else {
-                    let strObj = JSON.parse(item.display_setting_str);
-                    val = strObj['width'];
-                  }
+ seprateData_A(tableRows) {
+     for (let tableData of tableRows) {
+      let a = 0;
+      for (let itemGroup of tableData) {
+        if (itemGroup.Level5 && itemGroup.Level5.length > 0) {
+          for (let item of itemGroup.Level5) {
+            if (item.item_type != "FRAME_BUTTON_ICON" && item.item_type != "FRAME_SEPARATOR") {
+              let val;
+              if (item.display_setting_str) {
+                if (typeof (item.display_setting_str) == 'object') {
+                  val = item.display_setting_str['width'];
+                } else {
+                  let strObj = JSON.parse(item.display_setting_str);
+                  val = strObj['width'];
                 }
+              }
 
-                if (val) { } else {
-                  val = 100 + "px";
+              if (val) { } else {
+                val = 100 + "px";
+              }
+              if (item.item_visible_flag == 'T') {
+                let freezTd = {
+                  "width": val,
+                  "min-width": val,
+                  "max-width": val,
+                  "left": a + "px",
+                  "z-index": "10",
+                  "position": "sticky",
+                  "top": "0"
                 }
-                if (item.item_visible_flag == 'T') {
-                  let freezTd = {
-                    "width": val,
-                    "min-width": val,
-                    "max-width": val,
-                    "left": a + "px",
-                    "z-index": "10",
-                    "position": "sticky",
-                    "top": "0"
-                  }
-                  // item.freezStyle = JSON.parse(JSON.stringify(freezTd));
-                  item.freezStyle = { ...freezTd };
-                  a = a + parseInt(val.replace("px", ""));
+                // item.freezStyle = JSON.parse(JSON.stringify(freezTd));
+                item.freezStyle = { ...freezTd };
+                a = a + parseInt(val.replace("px", ""));
 
-                }
               }
             }
           }
