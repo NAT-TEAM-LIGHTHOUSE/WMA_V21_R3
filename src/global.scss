@@ -1060,7 +1060,12 @@ app-frame-tree-menu{
 
 .offcanvas .offcanvas-header{
 	display: flex;
-	justify-content: space-between;
+	justify-content:space-between;
+
+	.btn-close:has(ion-icon[name="arrow-back-outline"]){
+    display: none !important;
+	}
+
 }
 
 table td{ 
@@ -5129,6 +5134,15 @@ max-height: 34vh !important;
 	#deskcardCanvas ion-content{
 		height: 95vh !important;
 	}
+
+	.offcanvas .offcanvas-header{
+	.btn-close:has(ion-icon[name="close-outline"]){
+         display: none;
+	 }
+	 .btn-close:has(ion-icon[name="arrow-back-outline"]){
+     display: flex !important;
+	  }
+    }
 }
  @media only screen and (orientation: landscape)  {
 

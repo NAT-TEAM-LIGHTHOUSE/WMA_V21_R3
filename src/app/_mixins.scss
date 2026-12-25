@@ -1236,9 +1236,10 @@ app-my-tab{
                 top: 0 !important;
                 bottom: 0;
                 left: 0;
-                background: linear-gradient(175deg,var(--blue-new), #ffffff) !important;
+                background: var(--bgtheme-default);
+                //linear-gradient(175deg,var(--blue-new), #ffffff) !important;
                 padding: 0px 0px !important;
-                padding-top: calc(41px + var(--safe-area-inset-top,0px)) !important;
+                margin-top: calc(46px + var(--safe-area-inset-top,0px)) !important;
                 .global-main-copy {
                     top: 7px !important;
                  }
@@ -1253,8 +1254,8 @@ app-my-tab{
     
                     .titleCanvas,
                     #offcanvasTopLabel.offcanvas-title{
-                    color: #ffffff !important;
-                    padding-left: 15px;
+                    color: var(--text-dark) !important;
+                    // padding-left: 15px;
                     font-size: var(--font14) !important;
                     display: flex !important;
                     align-items: center !important;
@@ -1277,11 +1278,18 @@ app-my-tab{
                         }
                     }
                 .offcanvas-body{
-                    padding: 15px 15px !important;
-                    background: var(--white) !important;
-                    border-top-left-radius: 20px;
-                    border-top-right-radius: 20px;
-                    margin: 0px 0px !important;
+                    // padding: 15px 15px !important;
+                    // background: var(--white) !important;
+                    // border-top-left-radius: 20px;
+                    // border-top-right-radius: 20px;
+                    // margin: 0px 8px !important;
+
+                            padding: 15px 15px !important;
+        background: var(--white) !important;
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+        border-radius: 20px;
+        margin: 0px 8px !important;
                     .main-footer-area{
                         background: var(--white) !important;
                         border-left: 0px !important;
@@ -1300,8 +1308,8 @@ app-my-tab{
             display: flex;
             align-items: center;
             align-items: center;
-            color: #ffffff;
-            left: 15px !important;
+            color: var(--text-dark);
+            left: 55px !important;
             margin: 0px 0px;
             span{
                 display: flex;
@@ -1341,7 +1349,7 @@ app-my-tab{
             #offcanvasRightthemelink.offcanvasRight {
               // padding-top: 30px !important;
                .canavs_title {
-                   top: 50px !important;  //40
+                   top: 18px !important;  //40
                }
                
             }
@@ -1506,9 +1514,10 @@ app-frame-external-iframe:has(.active_fullscreen),
                         top: 0 !important;
                 bottom: 0;
                 left: 0;
-                  background: linear-gradient(175deg,var(--blue-new), #ffffff) !important;
+                 background: var(--bgtheme-default);
+                  //linear-gradient(175deg,var(--blue-new), #ffffff) !important;
                 padding: 0px 0px !important;
-                 padding-top: calc(41px + var(--safe-area-inset-top,0px)) !important;
+                 margin-top: calc(46px + var(--safe-area-inset-top,0px)) !important;
                 .global-main-copy {
                     top: 60px !important;
                  }
@@ -1545,11 +1554,17 @@ app-frame-external-iframe:has(.active_fullscreen),
                         }
                     }
                 .offcanvas-body{
-                    padding: 15px 15px !important;
-                    background: var(--white) !important;
-                    border-top-left-radius: 20px;
-                    border-top-right-radius: 20px;
-                    margin: 0px 0px !important;
+                    // padding: 15px 15px !important;
+                    // background: var(--white) !important;
+                    // border-top-left-radius: 20px;
+                    // border-top-right-radius: 20px;
+                    // margin: 0px 0px !important;
+                            padding: 15px 15px !important;
+        background: var(--white) !important;
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+        border-radius: 20px;
+        margin: 0px 8px !important;
                     .main-footer-area{
                         background: var(--white) !important;
                         border-left: 0px !important;
@@ -1904,8 +1919,8 @@ app-frame-external-iframe:has(.active_fullscreen),
     .offcanvas[id="offcanvasRightthemelink"] {
       height:100vh !important;
       .offcanvas-body {
-        height: calc(100vh - (50px + var(--ion-safe-area-bottom,0px))) ;
-        max-height: calc(100vh - (50px + var(--ion-safe-area-bottom,0px)));
+        height: calc(100vh - (115px + var(--ion-safe-area-bottom,0px))) ;
+        max-height: calc(100vh - (115px + var(--ion-safe-area-bottom,0px)));
       }
     }
 
@@ -2334,8 +2349,8 @@ app-frame-external-iframe:has(.active_fullscreen),
           width:100%;
           min-width:100% !important;
           .offcanvas-body {
-                    height: calc(100vh - (50px + var(--ion-safe-area-bottom,0px)));
-                     max-height: calc(100vh - (50px + var(--ion-safe-area-bottom,0px)));
+                    height: calc(100vh - (115px + var(--ion-safe-area-bottom,0px)));
+                     max-height: calc(100vh - (115px + var(--ion-safe-area-bottom,0px)));
           }
         }
         
@@ -2492,7 +2507,7 @@ app-frame-external-iframe:has(.active_fullscreen),
     }
         .addfavorite_menu {
                     //top: 85px !important;
-                    top:95px !important;
+                    top:calc(95px + var(--safe-area-inset-top,0px)) !important;
         right: 10px !important;
         left: 10px !important;
         width: auto !important;
@@ -3639,7 +3654,8 @@ ion-toolbar.ios ion-buttons[slot=end]{
 
     .primary-search-section-filer {
         height: 30px !important;
-        width: 150px !important;
+        width: 100% !important;
+        margin-left: 0px !important;
         min-width: 150px !important;
         background: var(--white);
     }

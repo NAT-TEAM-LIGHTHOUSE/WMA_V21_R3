@@ -287,7 +287,12 @@ export class CanvasModalService {
       // Add resizer-handle on appropriate side
       modalElement.innerHTML = `
       <div class="offcanvas-header">
+      <div class="d-flex"> 
+      <button type="button" class="btn-close text-reset closeModal ms-2" style="background: transparent;opacity: 1; margin-left: 10px !important;color: #000 !important;border: 1px solid gray;display: flex;align-items: center;justify-content: center;">
+         <ion-icon name="arrow-back-outline" style="font-size: 18px;color: #000 !important;"></ion-icon>
+        </button>
         <h5 id="offcanvasTopLabel" class="titleCanvas"></h5>
+        </div>
         <button type="button" class="btn-close text-reset closeModal">
           <ion-icon name="close-outline" class="closeModal"></ion-icon>
         </button>

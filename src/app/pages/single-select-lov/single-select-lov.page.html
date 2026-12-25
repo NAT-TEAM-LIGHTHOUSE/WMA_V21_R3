@@ -20,7 +20,7 @@
 </ion-toolbar> -->
 
 <ion-toolbar class="ion-toolbar popover-toolbar mobile_top_toolbar" >
-    <div class="d-flex align-items-center justify-content-between flex-wrap">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 w-100">
         <div class="d-flex align-items-center " >
         <ion-buttons slot="start" (click)="closeLov()">
             <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
@@ -42,7 +42,7 @@
                 <ion-icon name="close-outline" (click)="searchText='';filterColumn()"></ion-icon>
             </div>
         </div>
-        <ion-button slot="start" (click)="refreshBtn()">
+        <ion-button slot="start" (click)="refreshBtn()" style="background: var(--blue-new);--color:#ffffff;">
             Find
             <!-- <ion-icon class="mr-1" slot="icon-only" name="refresh" style="font-size:20px;cursor:pointer"></ion-icon> -->
         </ion-button>

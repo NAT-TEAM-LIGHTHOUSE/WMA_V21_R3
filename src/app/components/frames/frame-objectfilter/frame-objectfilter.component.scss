@@ -45,6 +45,9 @@
             li.active{
                  background:var(--blue-new);
                 color:#ffffff;
+                a{
+                     color:#ffffff !important;
+                }
             }
            
         }
@@ -56,7 +59,7 @@
     }
 
     .filter-button{
-        display: flex;
+    display: flex;
     text-align: right;
     float: right;
     padding: 0px 0px 0px 0px;
