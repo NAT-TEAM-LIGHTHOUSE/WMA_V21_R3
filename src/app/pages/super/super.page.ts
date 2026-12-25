@@ -12891,14 +12891,14 @@ export class SuperPage implements OnInit, OnDestroy {
                 }
                 // start -write arti for lov issue - deep copy issue- lovvalue not get on app_execute_item- "Whenever on input type value and tab button click that time deepcopy event occure and value on save on original item and not on lov item. So to avoid this issue we set the value on original item and lov item both."
 
-                let eventGetItem:any = "";
-                if(event.isGetItemPostEvent){
-                   eventGetItem=this.lhs_lib.get_item(event.apps_page_frame_seqid + "." + event.item_name, event.indexcount);
+                let eventGetItem: any = "";
+                if (event.isGetItemPostEvent) {
+                  eventGetItem = this.lhs_lib.get_item(event.apps_page_frame_seqid + "." + event.item_name, event.indexcount);
                 }
-                if(eventGetItem){
+                if (eventGetItem) {
                   eventGetItem.objLovData = datArr;
                 }
-                 // End -write arti for lov issue - deep copy issue- lovvalue not get on app_execute_item- "Whenever on input type value and tab button click that time deepcopy event occure and value on save on original item and not on lov item. So to avoid this issue we set the value on original item and lov item both."
+                // End -write arti for lov issue - deep copy issue- lovvalue not get on app_execute_item- "Whenever on input type value and tab button click that time deepcopy event occure and value on save on original item and not on lov item. So to avoid this issue we set the value on original item and lov item both."
                 event.objLovData = datArr;
                 if (objectList.length < 2) {
                   flag = false;
@@ -12920,7 +12920,7 @@ export class SuperPage implements OnInit, OnDestroy {
                     eventGetItem.Dvalue = objectList[0][objKey[0]];
                     eventGetItem.Ditems = objectList[0];
                   }
-                   // End -write arti for lov issue - deep copy issue- lovvalue not get on app_execute_item- "Whenever on input type value and tab button click that time deepcopy event occure and value on save on original item and not on lov item. So to avoid this issue we set the value on original item and lov item both."
+                  // End -write arti for lov issue - deep copy issue- lovvalue not get on app_execute_item- "Whenever on input type value and tab button click that time deepcopy event occure and value on save on original item and not on lov item. So to avoid this issue we set the value on original item and lov item both."
                   let itName = event.apps_page_frame_seqid + "." + event.item_name;
                   let index = event.itemIndex;
                   if (event.returnId) {
@@ -13466,7 +13466,7 @@ export class SuperPage implements OnInit, OnDestroy {
     }
 
     event.lovValue = event.value;
-     // start -write arti for lov issue - deep copy issue- lovvalue not get on app_execute_item- "Whenever on input type value and tab button click that time deepcopy event occure and value on save on original item and not on lov item. So to avoid this issue we set the value on original item and lov item both."
+    // start -write arti for lov issue - deep copy issue- lovvalue not get on app_execute_item- "Whenever on input type value and tab button click that time deepcopy event occure and value on save on original item and not on lov item. So to avoid this issue we set the value on original item and lov item both."
 
     if (event.isGetItemPostEvent) {
       let eventGetItem: any = this.lhs_lib.get_item(event.apps_page_frame_seqid + "." + event.item_name, event.indexcount);
@@ -13474,7 +13474,7 @@ export class SuperPage implements OnInit, OnDestroy {
         eventGetItem.lovValue = event.value;
       }
     }
-     // End -write arti for lov issue - deep copy issue- lovvalue not get on app_execute_item- "Whenever on input type value and tab button click that time deepcopy event occure and value on save on original item and not on lov item. So to avoid this issue we set the value on original item and lov item both."
+    // End -write arti for lov issue - deep copy issue- lovvalue not get on app_execute_item- "Whenever on input type value and tab button click that time deepcopy event occure and value on save on original item and not on lov item. So to avoid this issue we set the value on original item and lov item both."
 
 
     // commented code is for direct lov post event run
@@ -14910,6 +14910,10 @@ export class SuperPage implements OnInit, OnDestroy {
       fFrame = this.lhs_lib.get_frame_config(searchItem.apps_page_frame_seqid);
     } else {
       searchVal = from;
+    }
+
+    if (searchVal == undefined || searchVal == null || searchVal == "") {
+      searchVal = "$$null$$";
     }
 
     let to_val = this.lhs_lib.get_item_search(to);
@@ -20297,9 +20301,9 @@ export class SuperPage implements OnInit, OnDestroy {
     return this.isShortcutKeyActive(shortcutkey_count + 1, shortkey_name);
   }
 
-   extractMsgboxArguments_s(code, word) {
-     const regex = new RegExp(`${word}\\(`, 'g');  // Look for "msgbox("
-     
+  extractMsgboxArguments_s(code, word) {
+    const regex = new RegExp(`${word}\\(`, 'g');  // Look for "msgbox("
+
     let matches = [];
     let match;
 

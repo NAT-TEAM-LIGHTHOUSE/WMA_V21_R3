@@ -1,7 +1,7 @@
 import { Pipe, PipeTransform, Injectable } from '@angular/core';
 
 @Injectable({
-  providedIn: 'root'
+    providedIn: 'root'
 })
 @Pipe({
     name: 'columnfilter'
@@ -87,7 +87,7 @@ export class ColumnfilterPipe implements PipeTransform {
 
     //     });
     // }
-  transform(value: any, name, args?: any, cond?: any): any {
+    transform(value: any, name, args?: any, cond?: any): any {
         if (!args) return value;
 
         if (!value) return value;
@@ -113,9 +113,11 @@ export class ColumnfilterPipe implements PipeTransform {
                                 // if (array2.item_name == name && val && val.toLowerCase().includes(args.replaceAll("%", ""))) {
                                 //     return array2;
                                 // }
-                              
-                                // match with RegExp and return item for ex. (t%5T%t)like oracle plsql
-                                if (array2.item_name == name && val && val.toLowerCase().match(regex)) { 
+
+                                if ((val == null || val == undefined || val == "") && args == '$$null$$') {
+                                    return array2;
+                                } else if (array2.item_name == name && val && val.toLowerCase().match(regex)) {
+                                    // match with RegExp and return item for ex. (t%5T%t)like oracle plsql
                                     return array2;
                                 }
                             }
@@ -130,8 +132,11 @@ export class ColumnfilterPipe implements PipeTransform {
                                     // if (array2.item_name == name && val && val.toLowerCase().startsWith(args.replaceAll("%", ""))) {
                                     //     return array2;
                                     // }
+
                                     // match with RegExp and return item for ex. (t%5T%t)like oracle plsql
-                                    if (array2.item_name == name && val && val.toLowerCase().match(regex)) {
+                                    if ((val == null || val == undefined || val == "") && args == '$$null$$') {
+                                        return array2;
+                                    } else if (array2.item_name == name && val && val.toLowerCase().match(regex)) {
                                         return array2;
                                     }
                                 }
@@ -146,8 +151,12 @@ export class ColumnfilterPipe implements PipeTransform {
                                     // if (array2.item_name == name && val && val.toLowerCase().endsWith(args.replaceAll("%", ""))) {
                                     //     return array2;
                                     // }
+
                                     // match with RegExp and return item for ex. (t%5T%t)like oracle plsql
-                                    if (array2.item_name == name && val && val.toLowerCase().match(regex)) {
+
+                                    if ((val == null || val == undefined || val == "") && args == '$$null$$') {
+                                        return array2;
+                                    } else if (array2.item_name == name && val && val.toLowerCase().match(regex)) {
                                         return array2;
                                     }
                                 }
@@ -173,7 +182,10 @@ export class ColumnfilterPipe implements PipeTransform {
                     if (array.Level5) {
                         for (let array2 of array.Level5) {
                             let val = array2.value ? (typeof (array2.value) == 'string' ? array2.value : array2.value.toString()) : "";
-                            if (array2.item_name == name && val && val.toLowerCase() === args) {
+
+                            if (array2.item_name == name && (val == null || val == undefined || val == "") && args == '$$null$$') {
+                                return array2;
+                            } else if (array2.item_name == name && val && val.toLowerCase() === args) {
                                 return array2;
                             }
                         }
