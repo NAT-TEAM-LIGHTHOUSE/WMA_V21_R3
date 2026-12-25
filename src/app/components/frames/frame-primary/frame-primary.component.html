@@ -6,7 +6,7 @@
         <ion-col [size]="itemGroup.groupCol ? itemGroup.groupCol[i] : '12' " class="pr-2"  *ngFor="let item of itemGroup.Level5;let i=index" [hidden]="item.item_visible_flag!='T'">
           <div>
             <p>{{item.prompt_name}}</p>
-            <h5>{{item.value}}</h5>
+            <h5 [title]="item.value">{{item.value}}</h5>
           </div>
         </ion-col>
       </ion-row>

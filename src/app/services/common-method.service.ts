@@ -257,6 +257,27 @@ export class CommonMethodService {
       for (let itemGroup of thisData.frame.summary_rows) {
         if (itemGroup.Level5) {
           for (let input_item of itemGroup.Level5) {
+            if (input_item.containerRowss) {
+              for (let containerRows of input_item.containerRowss) {
+                for (let item of containerRows.Level5) {
+                  if(item.item_type == 'BT' || item.item_type == 'DISPLAY_PHOTO' || item.item_type == 'BUTTON_ICON' || item.item_type == 'DOWNLOAD_DOC' || item.item_type == 'FRAME_SEPARATOR' || item.item_type == 'FRAME_BUTTON_ICON' || item.item_type =='RIGHT_CLICK'){
+    
+                  }else if ((item.item_visible_flag == 'T')) {
+      
+                    // if(((!this.current_page_parameter.MODE) && (input_item.item_visible_flag && (input_item.item_visible_flag.indexOf(this.current_page_parameter.MODE)>-1)) )||input_item.item_visible_flag =='T' || !(input_item.item_type == 'ADD_ROW_BT') || !(input_item.item_type == 'DELETE_ROW_BT')){
+                    if (item.item_visible_flag == 'T') {
+                      console.log(item.summaryValue);
+                      if (item.summaryValue) {
+                        summaryRows.push(item.summaryValue);
+                      } else {
+                        summaryRows.push("");
+                      }
+                    }
+                  }
+                }
+              }
+            } else{
+
           if(input_item.item_type == 'BT' || input_item.item_type == 'DISPLAY_PHOTO' || input_item.item_type == 'BUTTON_ICON' || input_item.item_type == 'DOWNLOAD_DOC' || input_item.item_type == 'FRAME_SEPARATOR' || input_item.item_type == 'FRAME_BUTTON_ICON' || input_item.item_type =='RIGHT_CLICK'){
 
             }else if ((input_item.item_visible_flag == 'T')) {
@@ -271,6 +292,7 @@ export class CommonMethodService {
                 }
               }
             }
+          }
           }
         }
 
@@ -622,6 +644,44 @@ export class CommonMethodService {
       for (let itemGroup of thisData.frame.summary_rows) {
         if (itemGroup.Level5) {
           for (let input_item of itemGroup.Level5) {
+            if (input_item.containerRowss) {
+              for (let containerRows of input_item.containerRowss) {
+                for (let item of containerRows.Level5) {
+                  if (item.item_visible_flag == 'T') {
+                    if (item.item_type == 'BT' || item.item_type == 'DISPLAY_PHOTO' || item.item_type == 'BUTTON_ICON' || item.item_type == 'DOWNLOAD_DOC' || item.item_type == 'FRAME_SEPARATOR' || item.item_type == 'FRAME_BUTTON_ICON' || item.item_type == 'RIGHT_CLICK') {
+                    } else if ((item.item_visible_flag == 'T')) {
+                      // if(((!this.current_page_parameter.MODE) && (input_item.item_visible_flag && (input_item.item_visible_flag.indexOf(this.current_page_parameter.MODE)>-1)) )||input_item.item_visible_flag =='T' || !(input_item.item_type == 'ADD_ROW_BT') || !(input_item.item_type == 'DELETE_ROW_BT')){                
+                      console.log(item.summaryValue);
+                      if (item.summaryValue) {
+                        // summaryRows.push(input_item.summaryValue);
+                        if (item.format_mask) {
+                          summaryRows.push(this.formatMask(item.summaryValue, item.format_mask));
+                        } else {
+                          summaryRows.push(item.summaryValue);
+                        }
+                      } else {
+                        summaryRows.push("");
+                      }
+
+                    }
+                  } else {
+                    if (item.mirror_item_seqid) {
+                      // data.push(item.value + "~" + item.datatype);
+                      if (item.summaryValue) {
+                        // summaryRows.push(input_item.summaryValue);
+                        if (item.format_mask) {
+                          summaryRows.push(this.formatMask(item.summaryValue, item.format_mask));
+                        } else {
+                          summaryRows.push(item.summaryValue);
+                        }
+                      } else {
+                        summaryRows.push("");
+                      }
+                    }
+                  }
+                }
+              }
+            } else{
             if(input_item.item_visible_flag == 'T'){
               if(input_item.item_type == 'BT' || input_item.item_type == 'DISPLAY_PHOTO' || input_item.item_type == 'BUTTON_ICON' || input_item.item_type == 'DOWNLOAD_DOC' || input_item.item_type == 'FRAME_SEPARATOR' || input_item.item_type == 'FRAME_BUTTON_ICON' || input_item.item_type =='RIGHT_CLICK'){
               }else if ((input_item.item_visible_flag == 'T')) {
@@ -654,6 +714,7 @@ export class CommonMethodService {
                   }
               } 
             }
+          }
           }
         }
       }
