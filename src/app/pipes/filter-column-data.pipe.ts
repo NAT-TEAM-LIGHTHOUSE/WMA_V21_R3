@@ -53,7 +53,7 @@ export class FilterColumnDataPipe implements PipeTransform {
   //     }
   //   });
   // }
-transform(value: any, name, args?: any): any {
+  transform(value: any, name, args?: any): any {
     if (!args) return value;
 
     if (!value) return value;
@@ -100,7 +100,7 @@ transform(value: any, name, args?: any): any {
               // if (item[name] && item[name].toLowerCase().endsWith(args.replaceAll("%", ""))) {
               //   return item;
               // }
-              
+
               // match with RegExp and return item for ex. (t%5T%t)like oracle plsql
               if (item[name] && item[name].toLowerCase().match(regex)) {
                 return item;
@@ -111,7 +111,10 @@ transform(value: any, name, args?: any): any {
 
       } else {
         for (let x in item) {
-          if (item[name] && item[name].toLowerCase() === args) {
+
+          if ((item[name] == null || item[name] == undefined || item[name] == "") && args == '$$null$$') {
+            return item;
+          } else if (item[name] && item[name].toLowerCase() === args) {
             return item;
           }
         }

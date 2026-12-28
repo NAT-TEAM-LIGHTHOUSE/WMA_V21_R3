@@ -131,7 +131,7 @@ export class GlobalObjectsService {
   location_name: NativeGeocoderResult;
   batterySubscription: any;
   lvl: number;
-  public toggleDevloperMode = signal(false);
+  public toggleDevloperMode = signal(true);
   public refCursorMode: boolean = true;
   public noU2sFlag: boolean = false;
 
