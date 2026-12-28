@@ -143,6 +143,13 @@ async handleMessageEvent(event: MessageEvent) {
 
         for (let item of items.Level5) {
           if (item.item_name === childClickItemName) {
+            if(item.item_name =='PB_NEGOTIATE'){
+              let series = message.DATA;
+              for(let s of series){
+
+                item.value= s.SERIES;
+              }
+            }
             this.clickItem = item;
             console.log('Matched clickItem from child:', item);
             this.itemClicked();
@@ -207,7 +214,7 @@ try {
   let urlObj = new URL(fullUrl);
    this.url = `${urlObj.protocol}//${urlObj.hostname}:${urlObj.port}/QUOTATION`;
   // this.url = `${fullUrl}/QUOTATION`;
-  //this.url ="http://192.168.100.87:8102";
+  this.url ="http://192.168.101.109:8100";
   
 } catch (error) {
   console.error('Invalid URL:', error);
