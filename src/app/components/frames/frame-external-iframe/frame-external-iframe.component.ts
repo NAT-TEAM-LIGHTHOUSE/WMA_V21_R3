@@ -214,7 +214,7 @@ try {
   let urlObj = new URL(fullUrl);
    this.url = `${urlObj.protocol}//${urlObj.hostname}:${urlObj.port}/QUOTATION`;
   // this.url = `${fullUrl}/QUOTATION`;
-  this.url ="http://192.168.101.109:8100";
+  // this.url ="http://192.168.101.109:8100";
   
 } catch (error) {
   console.error('Invalid URL:', error);
