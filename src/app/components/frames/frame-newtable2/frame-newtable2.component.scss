@@ -2,8 +2,8 @@ table td.td-fixed-right {
   position: sticky;
   right: 0;
   z-index: 99;
-  width: auto;
-  min-width: auto;
+  width: 120px;
+  min-width: 120px;
 }
 
 table thead tr th {
@@ -724,6 +724,12 @@ margin:0px 0px !important;
         padding: 0px 0px;
         .td-fixed-left{
           padding: 0px 5px;
+          width: 120px;
+    min-width: 120px;
+    max-width: 120px;
+    th label{
+      width: 120px;
+    }
         }
       }
 
@@ -747,6 +753,11 @@ margin:0px 0px !important;
         width: 1.2px;
         z-index: 1;    
         background: var(--table-border);
+      }
+
+
+      &:has( > tr){
+        padding: 2px 0px !important;
       }
   }
 

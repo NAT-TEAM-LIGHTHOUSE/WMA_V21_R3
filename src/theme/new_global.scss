@@ -5056,6 +5056,7 @@ app-frame-external-iframe:has(.active_fullscreen),
           // background: var(--theadbg);
           background: #fff;
           padding: 2px 10px;
+          font-size: 14px;
         }
       }
     }
@@ -22794,6 +22795,7 @@ app-frame-canvas:has(.plan_canvas_frame){
     flex-wrap: nowrap !important;
     overflow: auto;
     position: relative;
+     height: 27px;
 }
 
 

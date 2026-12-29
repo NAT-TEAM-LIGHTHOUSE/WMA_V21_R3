@@ -814,7 +814,7 @@
                       [disabled]="frame.headers[i].Level5[0].item_enable_flag && frame.headers[i].Level5[0].item_enable_flag=='F'"
                       [hidden]="frame.headers[i].Level5[0].summary_flag == 'N'"
                       (ionChange)="frame.headers[i].Level5[0].touched=true;cbEvent(frame.headers[i].Level5[0].isChecked,frame.headers[i].Level5[0].item_name)"></ion-checkbox>
-                    <ion-label>{{frame.headers[i].Level5[0].prompt_name}}</ion-label>
+                    <ion-label [title]="frame.headers[i].Level5[0].prompt_name">{{frame.headers[i].Level5[0].prompt_name}}</ion-label>
                   </ion-item>
                   <ion-button class="table-home-btn-icon"
                     *ngIf="clickedHead.length > 1 ? (frame.headers[i].Level5[0].item_name==clickedHead[1].th && clickedHead[1].direction > 0) : (clickedHead.length > 0 ? frame.headers[i].Level5[0].item_name==clickedHead[0].th && clickedHead[0].direction > 0 : false)"><ion-icon
@@ -836,7 +836,7 @@
           [ngClass]="{'wrap-text': frame.isTextWrapped, 'nowrap-text': !frame.isTextWrapped}">
 
           <ion-item lines="none" class="ion-no-padding table-checkbox inline-flex">
-            <ion-label>{{frame.headers[i].Level5[0].prompt_name}}</ion-label>
+            <ion-label [title]="frame.headers[i].Level5[0].prompt_name">{{frame.headers[i].Level5[0].prompt_name}}</ion-label>
           </ion-item>
           <ion-button class="table-home-btn-icon"
             *ngIf="clickedHead.length > 1 ? (frame.headers[i].Level5[0].item_name==clickedHead[1].th && clickedHead[1].direction > 0) : (clickedHead.length > 0 ? frame.headers[i].Level5[0].item_name==clickedHead[0].th && clickedHead[0].direction > 0 : false)"><ion-icon
@@ -857,7 +857,7 @@
           [ngClass]="{'wrap-text': frame.isTextWrapped, 'nowrap-text': !frame.isTextWrapped}">
 
           <ion-item lines="none" class="ion-no-padding table-checkbox inline-flex">
-            <ion-label>{{frame.headers[i].Level5[0].prompt_name}}</ion-label>
+            <ion-label [title]="frame.headers[i].Level5[0].prompt_name">{{frame.headers[i].Level5[0].prompt_name}}</ion-label>
           </ion-item>
           <ion-button class="table-home-btn-icon"
             *ngIf="clickedHead.length > 1 ? (frame.headers[i].Level5[0].item_name==clickedHead[1].th && clickedHead[1].direction > 0) : (clickedHead.length > 0 ? frame.headers[i].Level5[0].item_name==clickedHead[0].th && clickedHead[0].direction > 0 : false)"><ion-icon
@@ -884,10 +884,12 @@
               *ngIf="input_item.item_type == 'TEXT_DISPLAY' || input_item.item_type == 'TEXT';else otherDataType ">
               <td [id]="frame.apps_page_frame_seqid + '--' + (itemGroup.Level5[0].indexcount)"
                 [class]="(itemGroup.Level5[0] && frame.active_row == itemGroup.Level5[0].indexcount) ? 'trow-active table-row' : 'table-row'"
-                [ngStyle]="input_item.display_setting_str"
+                [ngStyle]="input_item.finalStyle || input_item.display_setting_str"
+               
                 [hidden]="(current_page_parameter.MODE && !(input_item.item_visible_flag && (input_item.item_visible_flag.indexOf(current_page_parameter.MODE)>-1)) )||input_item.item_visible_flag=='F' || (input_item.item_type == 'ADD_ROW_BT') || (input_item.item_type == 'DELETE_ROW_BT')"
                 (dblclick)="dbClickpopover(true,tableData,ij)" (click)="itemClicked(input_item,tableData,ij)"
                 [ngClass]="{'wrap-text': frame.isTextWrapped, 'nowrap-text': !frame.isTextWrapped,'columnIsClickEventStr':input_item.orignal_click_events_str && !input_item.dimensionItem}">
+               
                 <app-para-text [itemInput]="input_item" [frame_type]="frame.apps_frame_type"
                   [frameSeqId]="frame.apps_page_frame_seqid">
                 </app-para-text>
@@ -899,12 +901,13 @@
             <ng-template #otherDataType>
               <td [id]="frame.apps_page_frame_seqid + '--' + (itemGroup.Level5[0].indexcount)"
                 [class]="(itemGroup.Level5[0] && frame.active_row == itemGroup.Level5[0].indexcount) ? 'trow-active table-row' : 'table-row'"
-                [ngStyle]="input_item.display_setting_str"
+              [ngStyle]="input_item.finalStyle || input_item.display_setting_str"
                 [hidden]="(current_page_parameter.MODE && !(input_item.item_visible_flag && (input_item.item_visible_flag.indexOf(current_page_parameter.MODE)>-1)) )||input_item.item_visible_flag=='F' || (input_item.item_type == 'ADD_ROW_BT') || (input_item.item_type == 'DELETE_ROW_BT')"
                 (dblclick)="dbClickpopover(true,tableData,ij)"
                 [ngClass]="{'wrap-text': frame.isTextWrapped, 'nowrap-text': !frame.isTextWrapped}">
                 <!-- <app-para-text [itemInput]="itm" [frame_type]="frame.apps_frame_type">
                                           </app-para-text>bbb -->
+                                       
                 <app-items [item]="input_item" [frame_type]="'ENTRY_TABLE'"
                   (emitPass)="itemClick(input_item,tableData,ij)" (LHSOnChange)="itemValueChange($event,ij,tableData)"
                   [frame]="frame">
@@ -932,10 +935,12 @@
             <!-- {{frame.summary_rows[i].Level5[0].summaryValue}} -->
 
             <ng-container
-              *ngIf="frame.summary_rows[i].Level5[0].input_pattern && frame.summary_rows[i].Level5[0].input_pattern.toLowerCase().includes('masked_field');else value">{{
-              getMaskedValue(frame.summary_rows[i].Level5[0].summaryValue) }}</ng-container>
+              *ngIf="frame.summary_rows[i].Level5[0].input_pattern && frame.summary_rows[i].Level5[0].input_pattern.toLowerCase().includes('masked_field');else value">
+             @let valueA=getMaskedValue(frame.summary_rows[i].Level5[0].summaryValue);
+              <span [title]="valueA">{{valueA}}</span></ng-container>
             <ng-template #value>
-              {{frame.summary_rows[i].Level5[0].summaryValue}}
+             @let valueA= frame.summary_rows[i].Level5[0].summaryValue;
+               <span [title]="valueA">{{valueA}}</span>
             </ng-template>
 
           </td>
@@ -952,12 +957,13 @@
               :frame.summary_rows[i].Level5[0].format_mask }} -->
 
               <ng-container
-              *ngIf="frame.summary_rows[i].Level5[0].input_pattern && frame.summary_rows[i].Level5[0].input_pattern.toLowerCase().includes('masked_field');else value">{{
-              getMaskedValue(frame.summary_rows[i].Level5[0].summaryValue) | formatMask
-              :frame.summary_rows[i].Level5[0].format_mask}}</ng-container>
+              *ngIf="frame.summary_rows[i].Level5[0].input_pattern && frame.summary_rows[i].Level5[0].input_pattern.toLowerCase().includes('masked_field');else value">
+              @let valueA=getMaskedValue(frame.summary_rows[i].Level5[0].summaryValue) | formatMask:frame.summary_rows[i].Level5[0].format_mask;
+               <span [title]="valueA">{{valueA}}</span>
+            </ng-container>
             <ng-template #value>
-             {{frame.summary_rows[i].Level5[0].summaryValue | formatMask
-              :frame.summary_rows[i].Level5[0].format_mask }}
+               @let valueA=frame.summary_rows[i].Level5[0].summaryValue | formatMask :frame.summary_rows[i].Level5[0].format_mask;
+               <span [title]="valueA">{{valueA}}</span>
             </ng-template>
 
 

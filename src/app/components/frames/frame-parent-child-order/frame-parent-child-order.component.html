@@ -189,10 +189,21 @@
         <table>
           <thead>
             <tr>
-              <ng-container *ngFor="let h1 of thead">
-                <th [ngStyle]="getParsedJson(h1.display_setting_str)">{{h1.prompt_name}}</th>
-              </ng-container>
-            </tr>
+              <!-- <ng-container *ngFor="let h1 of thead">
+                <th [ngStyle]="getParsedJson(h1.display_setting_str)"> Arti 1{{h1.prompt_name}}</th>
+              </ng-container> -->
+            
+             <ng-container *ngFor="let itemGroup of frame.headers">
+                      <ng-container *ngIf="itemGroup.Level5">
+                        <ng-container *ngFor="let input_item of itemGroup.Level5;">
+                          <th [ngStyle]="getParsedJson(input_item.display_setting_str)" *ngIf="input_item.item_sub_type != 'ONLY_VIEW_COUNT' && input_item.item_sub_type != 'ONLY_VIEW_PARENT' && input_item.item_visible_flag == 'T'">
+                            {{input_item.prompt_name}}</th>
+                        </ng-container>
+                      </ng-container>
+                    
+                
+                </ng-container>
+                </tr>
           </thead>
           <tbody>
 
