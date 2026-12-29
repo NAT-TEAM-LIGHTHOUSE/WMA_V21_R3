@@ -582,7 +582,7 @@
             </ion-col>
             <ion-col [size]="radioButton.prompt_name ? col2 : '12'">
               <ion-list style="align-items: center; margin: 0; padding: 0;">
-                <div style="font-size: 14px;padding: 3px 2px;">
+                <div style="font-size: 14px;padding: 0px 0px;">
                   <ng-container *ngFor="let c of radioButton.radioArray;let i = index">
                     <ion-checkbox color="primary" [(ngModel)]="c.isChecked" *ngIf="(i == 0 ? (c.val != '') : true)"
                       class="mr-1" [checked]="radioButton.value == 'Y' || radioButton.value == '1'"
@@ -615,7 +615,7 @@
               </div>
             </ion-col>
             <ion-col [size]="radioButton.prompt_name ? col2 : '12'" class="input-container">
-              <div class="bg-input" style="font-size: 14px;padding: 3px 2px;">
+              <div class="bg-input" style="font-size: 14px;padding: 0px 0px;">
                 <ng-container *ngFor="let c of radioButton.radioArray;let i = index">
                   <ion-checkbox color="primary" [(ngModel)]="c.isChecked" *ngIf="(i == 0 ? (c.val != '') : true)"
                     class="mr-1" [checked]="radioButton.value == 'Y' || radioButton.value == '1'"
@@ -652,7 +652,7 @@
     </ng-container>
     <ng-container *ngIf="radioButton.item_sub_type == 'UL_TOP'">
       <ion-label class="ul_top-check">{{radioButton.prompt_name}}</ion-label>
-      <div style="font-size: 14px;padding: 3px 2px;">
+      <div style="font-size: 14px;padding: 0px 0px;">
       <ng-container *ngFor="let c of radioButton.radioArray;let i = index">
         <ion-checkbox color="primary" [(ngModel)]="c.isChecked" *ngIf="(i == 0 ? (c.val != '') : true)" class="mr-1"
           [checked]="radioButton.value == 'Y' || radioButton.value == '1'" [ngStyle]="radioButton.display_setting_str"
@@ -791,7 +791,7 @@
             </ion-col>
             <ion-col [size]="radioButton.prompt_name ? col2 : '12'">
               <ion-list style="align-items: center; margin: 0; padding: 0;">
-                <div style="font-size: 14px;padding: 3px 2px;">
+                <div style="font-size: 14px;padding: 0px 0px;">
                   <ng-container *ngFor="let c of radioButton.radioArray;let i = index">
                     <div class="checkbox-card">
                     <ion-checkbox color="primary" [(ngModel)]="c.isChecked" *ngIf="(i == 0 ? (c.val != '') : true)"
@@ -826,7 +826,7 @@
               </div>
             </ion-col>
             <ion-col [size]="radioButton.prompt_name ? col2 : '12'" class="input-container">
-              <div class="bg-input" style="font-size: 14px;padding: 3px 2px;">
+              <div class="bg-input" style="font-size: 14px;padding: 0px 0px;">
                 <ng-container *ngFor="let c of radioButton.radioArray;let i = index">
                     <div class="checkbox-card">
                   <ion-checkbox color="primary" [(ngModel)]="c.isChecked" *ngIf="(i == 0 ? (c.val != '') : true)"
