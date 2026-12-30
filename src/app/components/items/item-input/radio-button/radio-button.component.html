@@ -585,7 +585,7 @@
                 <div style="font-size: 14px;padding: 0px 0px;">
                   <ng-container *ngFor="let c of radioButton.radioArray;let i = index">
                     <ion-checkbox color="primary" [(ngModel)]="c.isChecked" *ngIf="(i == 0 ? (c.val != '') : true)"
-                      class="mr-1" [checked]="radioButton.value == 'Y' || radioButton.value == '1'"
+                      class="" [checked]="radioButton.value == 'Y' || radioButton.value == '1'"
                       [ngStyle]="radioButton.display_setting_str" [disabled]="radioButton.item_enable_flag != 'T'"
                       (ionChange)="onChange(c);"  label-placement="end" justify="start">{{c.key}} &nbsp;
                     </ion-checkbox>
