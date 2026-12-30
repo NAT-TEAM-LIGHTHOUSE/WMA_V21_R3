@@ -85,7 +85,11 @@ export class UserauthenticationService {
           this.doLogin().then(() => {
             resolve("");
           }, (err) => {
-            reject();
+            this.isProcessing = false;
+            if (this.isProcessingLogin) {
+              this.isProcessingLogin = false;
+            }
+            reject(err);
           });
         }, err => {
           this.isProcessing = false;
@@ -148,10 +152,12 @@ export class UserauthenticationService {
           encyprtPassword = this.encryption.encryptData(this.loginCredentials.password);
         }
       }
-        let deviceName = this.globalObjects.device.model ? this.globalObjects.device.model : this.globalObjects.epaData.deviceName;
-     let deviceIP = this.globalObjects.epaData.physicalIp ? this.globalObjects.epaData.realIp : this.globalObjects.epaData.physicalIp;
-      let deviceId = this.globalObjects.device.uuid ? this.globalObjects.device.uuid : this.globalObjects.epaData.deviceId;
-let macAddress = this.globalObjects.epaData.mac;
+      const epaData = this.globalObjects.epaData || {};
+      const device = this.globalObjects.device;
+      let deviceName = device && device.model ? device.model : epaData.deviceName || "";
+      let deviceIP = epaData.physicalIp ? epaData.realIp : epaData.physicalIp || "";
+      let deviceId = device && device.uuid ? device.uuid : epaData.deviceId || "";
+      let macAddress = epaData.mac || "";
 
       let url = 'login?userId=' + (this.loginCredentials.user_code).trim() + '&password=' + encodeURIComponent(encyprtPassword) + '&deviceIp='+ encodeURIComponent(deviceIP)+
         '&deviceId=' + encodeURIComponent(deviceId) + '&deviceName=' + encodeURIComponent(deviceName) + '&macAddress='+ encodeURIComponent(macAddress)
