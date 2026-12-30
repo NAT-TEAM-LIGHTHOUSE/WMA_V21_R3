@@ -82,6 +82,9 @@ export class FrameParentChildOrderComponent implements OnInit {
 
     this.events.unsubscribe(this.frame.apps_page_frame_seqid);
     this.events.subscribe(this.frame.apps_page_frame_seqid, (res) => {
+      this.tableRows=[];
+      this.summaryRow=[];
+      this.parentRows=[]
       this.getDataNew();
 
       // this.getData();
@@ -137,6 +140,21 @@ export class FrameParentChildOrderComponent implements OnInit {
       }
       this.thead = theaddata;
 
+      let level4 = [];
+  if (this.frame.Level4 && this.frame.Level4.length > 0) {
+      level4[0] = JSON.parse(JSON.stringify(this.frame.Level4))
+      // let sepdata = this.lhs_lib.seprateData(this.frame, level4)
+      this.frame.headers = level4[0];
+      
+
+    }
+     for(let itemGroup of this.frame.headers){
+           for(let input_item of itemGroup.Level5) {
+            if(input_item.item_sub_type != 'ONLY_VIEW_COUNT' && input_item.item_sub_type != 'ONLY_VIEW_PARENT' && input_item.item_visible_flag == 'T'){
+             console.log(input_item.prompt_name);
+            }
+           }     
+           }
     })
   }
 

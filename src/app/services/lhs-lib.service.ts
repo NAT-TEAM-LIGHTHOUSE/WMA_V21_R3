@@ -2204,6 +2204,11 @@ export class LhsLibService {
 
                 frame.tHead = tHead;
 
+              }else if(frame.apps_frame_type== "ACCORIDION"){
+                if (frameLevel4 && frameLevel4.length > 0) {
+                 let level4 = JSON.parse(JSON.stringify(frameLevel4))
+                  frame.headers = level4;
+                }
               }
 
             }
@@ -2416,6 +2421,11 @@ export class LhsLibService {
 
                 frame.tHead = tHead;
 
+              }else if(frame.apps_frame_type== "ACCORIDION"){
+                if (frameLevel4 && frameLevel4.length > 0) {
+                 let level4 = JSON.parse(JSON.stringify(frameLevel4))
+                  frame.headers = level4;
+                }
               }
 
             } else {
@@ -6097,7 +6107,84 @@ export class LhsLibService {
 
     }
 
+
+
     if (frame.apps_frame_type == 'HORIZONTAL_TABLE') {
+      let frameFilterFlag = frame.frame_filter_flag ? frame.frame_filter_flag.split(";") : null;
+      if (frameFilterFlag) {
+        let freezeColIndex: any = {}
+        for (let x of frameFilterFlag) {
+          if (x.toUpperCase().includes('FREEZE(')) {
+            let a = x.split("(")
+            let freeze = a[1].replaceAll("(", "").replaceAll(")", "").split(",")
+            freezeColIndex = {
+              left: +freeze[0],
+              right: +freeze[1]
+            }
+          }
+          let isSummary=false;
+          outerLoop:
+           for (let itemGroup of tabRows[0]) {
+            for (let item of itemGroup.Level5) {
+              if (item.summary_flag || item.item_name.toLowerCase().startsWith("sum_")) {
+                isSummary=true
+                break outerLoop;
+              }
+              }
+           }
+          if (freezeColIndex.left) {
+            let left=120;
+            for (let i = 0; i < freezeColIndex.left; i++) {
+              if(tabRows[i]){
+                for (let itemGroup of tabRows[i]) {
+                  for (let item of itemGroup.Level5) {
+                    item.freezeCal = {
+                      "width": "120px",
+                      "min-width": "120px",
+                      "max-width": "120px",
+                      "left": left + "px",
+                      "z-index": "10",
+                      "position": "sticky",
+                      "background": "var(--table-bg-header) !important"
+                    }
+                    item.finalStyle = item.freezeCal
+                      ? Object.assign({}, item.display_setting_str, item.freezeCal)
+                      : item.display_setting_str;
+                  }
+                }
+                left+=120;
+              }else{
+                break;
+              }
+            }
+          }
+          if (freezeColIndex.right && tabRows.length>=freezeColIndex.right) {
+            let right=isSummary ? 120 :0;
+
+            for (let i = tabRows.length - 1; i >= tabRows.length - freezeColIndex.right; i--)  {
+              for (let itemGroup of tabRows[i]) {
+                for (let item of itemGroup.Level5) {
+                  item.freezeCal = {
+                    "width": "120px",
+                    "min-width": "120px",
+                    "max-width": "120px",
+                    "right": right + "px",
+                    "z-index": "10",
+                    "position": "sticky",
+                    "background": "var(--table-bg-header) !important"
+                  }
+                  item.finalStyle = item.freezeCal
+                    ? Object.assign({}, item.display_setting_str, item.freezeCal)
+                    : item.display_setting_str;
+                }
+              }
+              right+=120;
+            }
+          }
+
+        }
+        console.log(tabRows)
+      }
       frame.canvasRows = this.globalObjects.transpose(tabRows);
 
     } else {
@@ -9081,7 +9168,12 @@ export class LhsLibService {
 
         frame.tHead = tHead;
 
-      }
+      }else if(frame.apps_frame_type== "ACCORIDION"){
+                if (frameLevel4 && frameLevel4.length > 0) {
+                 let level4 = JSON.parse(JSON.stringify(frameLevel4))
+                  frame.headers = level4;
+                }
+              }
     }
 
 
@@ -9675,7 +9767,12 @@ export class LhsLibService {
 
                   frame.tHead = tHead;
 
+                }else if(frame.apps_frame_type== "ACCORIDION"){
+                if (frameLevel4 && frameLevel4.length > 0) {
+                 let level4 = JSON.parse(JSON.stringify(frameLevel4))
+                  frame.headers = level4;
                 }
+              }
 
               }
             }
@@ -10127,6 +10224,7 @@ export class LhsLibService {
         //       .map(key => group[key]);
         //   });
         // }
+
         this.cdEngine.detect(f);
       }
       this.refreshFrames = {}
@@ -10557,8 +10655,8 @@ export class LhsLibService {
     // this.cdr.detectChanges();
   }
 
- seprateData_A(tableRows) {
-     for (let tableData of tableRows) {
+  seprateData_A(tableRows) {
+    for (let tableData of tableRows) {
       let a = 0;
       for (let itemGroup of tableData) {
         if (itemGroup.Level5 && itemGroup.Level5.length > 0) {
@@ -10622,10 +10720,10 @@ export class LhsLibService {
     return videoIdMatch ? videoIdMatch[1] : '';
   }
 
-     async s_mgbox(event, msg) {
+  async s_mgbox(event, msg) {
     return new Promise(async (resolve) => {
       // console.log(`comes in msgbox of lhs_lib component ${new Date().getMinutes()} - ${new Date().getSeconds()} - ${new Date().getMilliseconds()}=====> `, event.item_name);
-      
+
 
       if (msg && typeof (msg) == 'string' && msg.toLowerCase().includes("amsg-")) {
         let name = msg.match("-")[1];
@@ -10663,7 +10761,7 @@ export class LhsLibService {
 
         } else {
 
-       
+
 
           // if (event.rase && event.itemClicked == 'post') {
           this.globalObjects.isMsg = false;

@@ -708,7 +708,8 @@ export class ProcessDataService {
                     'prompt_name': baseItem['prompt_name'],
                     'display_setting_str': baseItem['display_setting_str'],
                     'position':baseItem['position'],
-                    'mirrored_items':baseItem['mirrored_items'] 
+                    'mirrored_items':baseItem['mirrored_items'],
+                    'summary_flag':baseItem['summary_flag'] 
                   };
 
                   // for (const key of requiredKeys) {
@@ -1291,7 +1292,19 @@ export class ProcessDataService {
     if (frame.apps_frame_type == 'ENTRY_TABLE' || frame.apps_frame_type == 'TABLE' || frame.apps_frame_type == 'HORIZONTAL_TABLE' || (frame.temp_frame_type && frame.temp_frame_type == "ENTRY_TABLE")) {
       let extra_count = 0;
       let getlevel4 = frame.apexFrameLevel4 ??  frame?.Level4;
-      if (frame.display_no_of_records && parseInt(frame.display_no_of_records) > frame.tableRows.length && (getlevel4.length > 0)) {
+      let isExtrarowOnHorizontal=true;
+      if (frame.apps_frame_type == 'HORIZONTAL_TABLE') {
+        let frameFilterFlag = frame.frame_filter_flag ? frame.frame_filter_flag.split(";") : null;
+        if (frameFilterFlag) {
+          for (let x of frameFilterFlag) {
+            if (x.toUpperCase().includes('FREEZE(')) {
+              isExtrarowOnHorizontal=false;
+            }
+          }
+        }
+      }
+      
+      if (isExtrarowOnHorizontal && frame.display_no_of_records && parseInt(frame.display_no_of_records) > frame.tableRows.length && (getlevel4.length > 0)) {
         frame.to_record = frame.display_no_of_records;
         let len = parseInt(frame.display_no_of_records) - frame.tableRows.length;
 
