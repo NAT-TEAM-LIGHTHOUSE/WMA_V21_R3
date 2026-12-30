@@ -724,13 +724,16 @@ margin:0px 0px !important;
         padding: 0px 0px;
         .td-fixed-left{
           padding: 0px 5px;
-          width: 120px;
+          width: 120px; 
     min-width: 120px;
     max-width: 120px;
-    th label{
-      width: 120px;
-    }
+         
         }
+
+         th ion-label{
+                    width: 120px;
+    
+              }
       }
 
       &:after{
