@@ -14,7 +14,7 @@
 
 
       </div>
-      <div class="text-band back h-100" [ngStyle]="textband.display_setting_str">
+      <div class="text-band h-100" [ngStyle]="textband.display_setting_str" (click)="itemClick($event)" (contextmenu)="onRightClick($event)">
         <!-- [title]="textband.tool_tip?textband.tool_tip:''" -->
         <div class="inner-textband" (click)="itemClick($event)" (contextmenu)="onRightClick($event)">
          <div class="image_bg" [ngStyle]="{'background-color': bgColor}" *ngIf="baseImg">
@@ -59,7 +59,7 @@
           <ion-icon class="code-btn" color="primary" name="information-circle-outline"></ion-icon>
         </ion-button>
       </div>
-      <div class="text-band back h-100" [ngStyle]="textband.display_setting_str">
+      <div class="text-band h-100" [ngStyle]="textband.display_setting_str">
         <!-- title="textband.tool_tip"[title]="textband.tool_tip?textband.tool_tip:''" -->
         <div class="inner-textband" (click)="itemClick($event)" (contextmenu)="onRightClick($event)">
 
