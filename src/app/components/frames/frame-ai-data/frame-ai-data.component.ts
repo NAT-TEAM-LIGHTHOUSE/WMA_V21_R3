@@ -1530,23 +1530,11 @@ sessionDelete(){
   });
 }
 getpayload_identifier(){
-  // let payload_identifier:any={
-  //    "user_ref_no": "884f545-778ii",
-  //       "calling_app_name": "TABLE-GPT_TEST",
-  //       "group_code": "LHS",
-  //       "appkey": "lhsboost",
-  //       "user_code": "RO10",
-  //       "user_timestamp": "24-04-2025 18:14:24",
-  //       "client_ip": "192.128.100.172",
-  //       "client_hostname": "prathameshp",
-  //       "client_browser": "chrome"
-  // }
 
 let payload_identifier:any={};
-// payload_identifier.user_ref_no=this.user_ref_no;
 let user_details=JSON.parse(JSON.stringify(this.globalObject.getLocallData('userDetails')));
 if(user_details){
-let group_code=user_details.G_ENTITY_CODE;
+let group_code=this.globalObject.getLocallData('g_group_code');
 let appkey=user_details.appkey;
 let user_code=user_details.g_user_code ;
 let user_timestamp=this.get_timestamp();
@@ -1562,7 +1550,7 @@ payload_identifier={
         "group_code": group_code,
         "appkey": appkey,
         "user_code": user_code,
-        "user_timestamp": user_timestamp,
+        "timestamp": user_timestamp,
         "client_ip": client_ip,
         "client_hostname": client_hostname,
         "client_browser": client_browser
@@ -1702,8 +1690,6 @@ private retryWithFullData(userInput: string) {
     if (this.userDetailsNew && this.userDetailsNew["g_table_gpt_url_new"]) {
       urlfinal = this.userDetailsNew["g_table_gpt_url_new"];
     }
-
-
     const url =  urlfinal + '/chatbot/embed' ;
     console.log(this.userDetailsNew);
     //  const url = this.userdetails.g_help_ai_url? this.userdetails.g_help_ai_url : this.userdetails.G_HELP_AI_URL;
@@ -1714,18 +1700,18 @@ private retryWithFullData(userInput: string) {
       "payload_identifier": {
         user_ref_no: this.get_sessionid_wsseqid(),
         calling_app_name: "TABLE GPT",
-        "group_code": this.userDetailsNew.G_DIV_CODE,
+        "group_code": this.globalObject.getLocallData('g_group_code'),
         "appkey": this.userDetailsNew.appkey,
-        "wma_object_code": this.frame.object_code,
-        "app_page_frame_seqid": this.frame.apps_page_frame_seqid,
-        "iud_seqid": this.lhs_lib.object_mast.iud_seqid,
         "user_code": this.userDetailsNew.wma_user_code,
-        "user_timestamp": new Date().toISOString().slice(0, 19).replace('T', ' '),
+        "timestamp": new Date().toISOString().slice(0, 19).replace('T', ' '),
         "client_ip": this.userDetailsNew.client_address,
         "client_hostname": this.userDetailsNew.client_host_name,
         "client_browser": this.userDetailsNew.client_browser
       },
       "payload_data": {
+          "wma_object_code": this.frame.object_code,
+        "app_page_frame_seqid": this.frame.apps_page_frame_seqid,
+        "iud_seqid": this.lhs_lib.object_mast.iud_seqid,
         "table_context": this.frame.apps_page_frame_name,
         "custom_prompt": "You are helpfull assistant",
         "aiInputData": this.aiInputData,
