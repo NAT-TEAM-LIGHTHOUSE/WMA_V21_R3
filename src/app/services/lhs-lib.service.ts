@@ -265,6 +265,9 @@ export class LhsLibService {
           }
           if (flag) {
             this.processDataServ.afterTableRows(frame);
+            if (frame.tabAtive) {
+              this.toggleTable(frame, "header")
+            }
           }
         }
 
@@ -521,6 +524,9 @@ export class LhsLibService {
                   // this.setItemCount(frame.tableRows);
                   // this.getSepratorGrp(frame);
                   this.processDataServ.afterTableRows(frame);
+                  if (frame.tabAtive) {
+                    this.toggleTable(frame, "header")
+                  }
                   if (mainframe) {
                     mainframe.tempRows = frame.tableRows;
                   }
@@ -533,6 +539,9 @@ export class LhsLibService {
                   }
                   // this.getSepratorGrp(frame);
                   this.processDataServ.afterTableRows(frame);
+                  if (frame.tabAtive) {
+                    this.toggleTable(frame, "header")
+                  }
                 }
 
                 if (runEvent) {
@@ -2168,7 +2177,7 @@ export class LhsLibService {
 
 
                 }
-                if (paraName && paraName.toLowerCase() == "item_visible_flag" && frame.showTd && frame.showTd == "SHOW") {
+                if (paraName && paraName.toLowerCase() == "item_visible_flag" && frame.showTd && frame.showTd == "SHOW" && frame.canvasRows) {
                   // this.processDataServ.afterTableRows(frame,frame.from_record,frame.to_record);
                   this.seprateData_A(frame.canvasRows);
                 }
@@ -2385,7 +2394,7 @@ export class LhsLibService {
                   }
 
                 }
-                if (paraName && paraName.toLowerCase() == "item_visible_flag" && frame.showTd && frame.showTd == "SHOW") {
+                if (paraName && paraName.toLowerCase() == "item_visible_flag" && frame.showTd && frame.showTd == "SHOW" && frame.canvasRows) {
                   // this.processDataServ.afterTableRows(frame,frame.from_record,frame.to_record);;bnhiu
                   // frame.canvasRows=this.seprateData(frame, tableRows);
                   this.seprateData_A(frame.canvasRows);
@@ -2911,6 +2920,9 @@ export class LhsLibService {
               if (paraName == "apps_frame_type" && (paraValue == "TABLE" || paraValue == "ENTRY_TABLE" || paraValue == "HORIZONTAL_TABLE" || paraValue == "CARD")) {
                 frame[paraName.toLowerCase()] = paraValue;
                 this.processDataServ.afterTableRows(frame);
+                if (frame.tabAtive) {
+                  this.toggleTable(frame, "header")
+                }
                 return frame.apps_frame_type;
               } else {
                 return frame[paraName.toLowerCase()] = paraValue;
@@ -8756,6 +8768,9 @@ export class LhsLibService {
       }
 
       this.processDataServ.afterTableRows(frame);
+      if (frame.tabAtive) {
+          this.toggleTable(frame, "header")
+        }
     }
     return;
   }
@@ -8878,6 +8893,9 @@ export class LhsLibService {
         frame.tableRows = [];
         frame.tableRows[0] = JSON.parse(JSON.stringify(frame.Level4));
         this.processDataServ.afterTableRows(frame);
+         if (frame.tabAtive) {
+          this.toggleTable(frame, "header")
+        }
       }
       let rowIndex = this.get_current_record(index, frame);
       if (frame && frame.tableRows && frame.tableRows[rowIndex]) {

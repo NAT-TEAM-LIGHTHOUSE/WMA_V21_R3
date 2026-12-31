@@ -6427,6 +6427,9 @@ export class SuperPage implements OnInit, OnDestroy {
 
       this.cdEngine.shiftKeys(frame.apps_page_frame_seqid, frame.new_record_index, 'add');
       this.processData.afterTableRows(frame, null, null, null, true);
+      if (frame.tabAtive) {
+          this.lhs_lib.toggleTable(frame, "header")
+        }
       // console.log(frame);
       // this.ngZone.run(() => {
       //   this.cdr.detectChanges();
@@ -6493,6 +6496,9 @@ export class SuperPage implements OnInit, OnDestroy {
         delete frame['edit_record_index'];
         delete frame['searchableData'];
         delete frame['searchableRawData'];
+        if (frame.tabAtive) {
+          delete frame['tabAtive'];
+        }
         //  frame.headers = JSON.parse(JSON.stringify(frame.Level4));
         frame.search = ''
         let level4 = [];
@@ -11855,7 +11861,9 @@ export class SuperPage implements OnInit, OnDestroy {
         } else {
           this.processData.afterTableRows(tempFrame);
         }
-
+        if (tempFrame.tabAtive) {
+          this.lhs_lib.toggleTable(tempFrame, "header")
+        }
         // this.processData.afterTableRows(tempFrame);
       }
 
@@ -12022,7 +12030,13 @@ export class SuperPage implements OnInit, OnDestroy {
           }
 
           this.processData.afterTableRows(foFrame);
+          if (foFrame.tabAtive) {
+          this.lhs_lib.toggleTable(foFrame, "header")
+        }
           this.processData.afterTableRows(tframe);
+          if (tframe.tabAtive) {
+          this.lhs_lib.toggleTable(tframe, "header")
+        }
 
 
         } else {
@@ -12365,11 +12379,20 @@ export class SuperPage implements OnInit, OnDestroy {
         tempFrame.tableRows = tableRows;
         frame.tempRows = tableRows;
         this.processData.afterTableRows(frame);
+        if (frame.tabAtive) {
+          this.lhs_lib.toggleTable(frame, "header")
+        }
         this.processData.afterTableRows(tempFrame);
+        if (tempFrame.tabAtive) {
+          this.lhs_lib.toggleTable(tempFrame, "header")
+        }
       } else {
 
         frame.tableRows = tableRows;
         this.processData.afterTableRows(frame);
+        if (frame.tabAtive) {
+          this.lhs_lib.toggleTable(frame, "header")
+        }
       }
       frame.deletedRows = deletedRows;
     } else {
@@ -12444,6 +12467,9 @@ export class SuperPage implements OnInit, OnDestroy {
             this.processData.filterColumn(frame);
           }
           this.processData.afterTableRows(frame);
+          if (frame.tabAtive) {
+          this.lhs_lib.toggleTable(frame, "header")
+        }
 
         } else {
           // delete frame['edit_record_index'];
@@ -12474,8 +12500,17 @@ export class SuperPage implements OnInit, OnDestroy {
         }
         tFrame.canvasRows = [];
         this.processData.afterTableRows(tFrame);
+        if (tFrame.tabAtive) {
+          this.lhs_lib.toggleTable(tFrame, "header")
+        }
       }
 
+    }
+    if (frame && frame.tabAtive) {
+      this.lhs_lib.toggleTable(frame, "header")
+    }
+     if (tempFrame && tempFrame.tabAtive) {
+      this.lhs_lib.toggleTable(tempFrame, "header")
     }
   }
 
@@ -12578,6 +12613,7 @@ export class SuperPage implements OnInit, OnDestroy {
     if (!dont_refresh_rows) {
       // this.lhs_lib.getSepratorGrp(frame);
       this.processData.afterTableRows(frame);
+
     }
 
     return indexCnt;
