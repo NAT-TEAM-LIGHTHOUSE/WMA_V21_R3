@@ -1529,6 +1529,9 @@ columnResizeTable(){
     this.frame.display_no_of_records = this.frame.displayDataLen
     this.frame.rowCount=0
     this.processData.afterTableRows(this.frame);
+    if (this.frame.tabAtive) {
+        this.lhs_lib.toggleTable(this.frame, "header")
+      }
     this.parentDiv.nativeElement.scrollTop = 0;
   }
 

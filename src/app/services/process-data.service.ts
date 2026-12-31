@@ -1751,7 +1751,9 @@ export class ProcessDataService {
     }
 
     this.afterTableRows(frame, undefined, undefined, undefined, dont_set_active);
-
+    if (frame.tabAtive) {
+      this.lhs_lib.toggleTable(frame, "header")
+    }
     // let str = "";
     // if (frame.on_frame_load_str && frame.on_frame_load_str.indexOf('execute_json') > -1) {
     //   let strArr = frame.on_frame_load_str.split(";");
@@ -2701,6 +2703,9 @@ export class ProcessDataService {
     // this.processData.setPromptColTableRows(toFrame);
     toFrame.active_row = 0;
     this.afterTableRows(toFrame);
+     if (toFrame.tabAtive) {
+      this.lhs_lib.toggleTable(toFrame, "header")
+    }
   }
 
 }

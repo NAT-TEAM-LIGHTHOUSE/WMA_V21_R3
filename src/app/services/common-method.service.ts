@@ -1198,7 +1198,9 @@ excelDateSerial(jsDate: Date): number {
       frame.page_no = 1;
       frame.active_row = 0;
       processData.afterTableRows(frame);
-
+      if (frame.tabAtive) {
+        this.lhs_lib.toggleTable(frame, "header")
+      }
       if (frame.searchableData) {
         delete frame['active_row'];
         if (frame.searchableData && frame.searchableData.length > 0) {
@@ -1999,6 +2001,9 @@ excelDateSerial(jsDate: Date): number {
     let to = 1 * displayDataLen;
     let from = to - displayDataLen;
     this.processData.afterTableRows(frame);
+    if (frame.tabAtive) {
+      this.lhs_lib.toggleTable(frame, "header")
+    }
 
     if (frame.searchableData) {
       delete frame['active_row'];
@@ -2038,7 +2043,9 @@ excelDateSerial(jsDate: Date): number {
       frame.page_no = 1;
       frame.active_row = 0;
       this.processData.afterTableRows(frame);
-
+      if (frame.tabAtive) {
+        this.lhs_lib.toggleTable(frame, "header")
+      }
       if (frame.searchableData) {
         delete frame['active_row'];
         if (frame.searchableData && frame.searchableData.length > 0) {
@@ -2081,7 +2088,9 @@ filterColumnMultiFilter(frame,displayDataLen,item?) {
     frame.page_no = 1;
     frame.active_row = 0;
     this.processData.afterTableRows(frame);
-
+    if (frame.tabAtive) {
+      this.lhs_lib.toggleTable(frame, "header")
+    }
     if (frame.searchableData) {
       delete frame['active_row'];
       if (frame.searchableData && frame.searchableData.length > 0) {
@@ -2124,6 +2133,9 @@ paginate(a_current_page,frame,displayDataLen) {
     }
     frame.active_row = frame.from_record;
     this.processData.afterTableRows(frame, from, to, frame.page_no);
+    if (frame.tabAtive) {
+        this.lhs_lib.toggleTable(frame, "header")
+      }
   }
   /* End table pagination pagination */
   /* Start full Screen */

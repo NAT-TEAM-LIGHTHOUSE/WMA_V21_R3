@@ -43,6 +43,9 @@ export class PaginationComponent implements OnInit{
     this.frame.isClickedRowPerPageTable=true
     this.frame.display_no_of_records = this.frame.displayDataLen
     this.processData.afterTableRows(this.frame);
+    if (this.frame.tabAtive) {
+      this.lhs_lib.toggleTable(this.frame, "header")
+    }
     this.frame.rowCount=0
     this.rowCountChange.emit(this.rowCount)
     this.parentDiv.nativeElement.scrollTop = 0;
@@ -61,6 +64,9 @@ export class PaginationComponent implements OnInit{
     }
     this.frame.active_row = this.frame.from_record;
     this.processData.afterTableRows(this.frame, from, to, this.frame.page_no);
+    if (this.frame.tabAtive) {
+      this.lhs_lib.toggleTable(this.frame, "header")
+    }
     this.frame.rowCount=this.frame.from_record
     this.rowCountChange.emit(this.rowCount)
     this.parentDiv.nativeElement.scrollTop = 0;
