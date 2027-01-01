@@ -89,7 +89,7 @@ export class GlobalObjectsService {
   public fontype = "";
   public networkType: any;
   public networkSpeed: any;
-  public dataEncryptFlag: boolean = false;
+  public dataEncryptFlag: boolean = true;
   public epaCheckFlag : boolean = false;
   public developerAccessFlag: boolean = false;
   isRecording: boolean = false;
@@ -183,7 +183,7 @@ export class GlobalObjectsService {
   // parentAppkey = "KISCOESS";
   // parentAppkey = "NOVA";
   // parentAppkey ="VILV72";
-  parentAppkey = "D.WMANAT";
+  parentAppkey = "LV7JMA2";
   // parentAppkey = "TPCLCRM";
   //  parentAppkey = "METAERPPO";
 
